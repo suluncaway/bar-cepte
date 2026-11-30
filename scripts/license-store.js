@@ -86,6 +86,18 @@ function createFileStore(directory) {
         revokeSession: async token => {const file=path.join(directory,'sessions.json');const all=read(file,{});delete all[token];write(file,all);},
         getSubscription: async (uid,now) => Object.values(await store.getClaimed()).filter(c=>c.uid===uid && !c.needsReview &&
             (c.plan==='lifetime' && c.expiresAt===0 || c.expiresAt>now)).sort((a,b)=>(b.claimedAt||0)-(a.claimedAt||0))[0] || null,
+        // Auto-renewing subscriptions from the billing provider, keyed by "<provider>:<subscriptionId>".
+        // Webhooks can arrive out of order; an older update never replaces a newer one.
+        // shouldReplace(previous,next) decides; returns false when the update was not applied.
+        saveProviderSubscription: (record,shouldReplace) => {
+            const task=store.pending.then(()=>{
+                const file=path.join(directory,'subscriptions.json');const all=read(file,{});
+                const id=record.provider+':'+record.subscriptionId;
+                if(!shouldReplace(all[id]||null,record))return false;
+                all[id]=record;write(file,all);return true;
+            });store.pending=task.catch(()=>{});return task;
+        },
+        getProviderSubscriptions: async uid => Object.values(read(path.join(directory,'subscriptions.json'),{})).filter(row=>row.uid===uid),
         getBackup: async uid => read(path.join(directory,'backups.json'),{})[uid] || null,
         saveBackup: (uid,data,revision,updatedAt) => {
             const task=store.pending.then(()=>{
@@ -142,6 +154,9 @@ function createPostgresStore(connectionString) {
                             business_id TEXT NOT NULL REFERENCES barcepte_businesses(id), event_id TEXT NOT NULL,
                             seq BIGINT NOT NULL, payload JSONB NOT NULL, PRIMARY KEY(business_id,event_id), UNIQUE(business_id,seq));
                         CREATE INDEX IF NOT EXISTS barcepte_business_events_time ON barcepte_business_events (business_id, ((payload->>'createdAt')::bigint));
+                        CREATE TABLE IF NOT EXISTS barcepte_subscriptions (
+                            id TEXT PRIMARY KEY, uid TEXT NOT NULL, updated_at BIGINT NOT NULL, payload JSONB NOT NULL);
+                        CREATE INDEX IF NOT EXISTS barcepte_subscriptions_uid ON barcepte_subscriptions (uid);
                         CREATE TABLE IF NOT EXISTS barcepte_metrics (
                             day TEXT NOT NULL, name TEXT NOT NULL, count BIGINT NOT NULL, PRIMARY KEY(day, name));
                     `);
@@ -201,6 +216,28 @@ function createPostgresStore(connectionString) {
                 AND COALESCE(payload->>'needsReview','false')<>'true'
                 AND ((payload->>'plan'='lifetime' AND (payload->>'expiresAt')::bigint=0) OR (payload->>'expiresAt')::bigint>$2)
                 ORDER BY (payload->>'claimedAt')::bigint DESC NULLS LAST LIMIT 1`,[uid,now])).rows[0]?.payload || null;
+        },
+        // shouldReplace(previous,next) decides under a row lock; returns false when the update was not applied.
+        async saveProviderSubscription(record,shouldReplace) {
+            await store.ready();
+            const id=record.provider+':'+record.subscriptionId;
+            const client=await pool.connect();
+            try {
+                await client.query('BEGIN');
+                await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[id]);
+                const previous=(await client.query('SELECT payload FROM barcepte_subscriptions WHERE id=$1',[id])).rows[0]?.payload||null;
+                if(!shouldReplace(previous,record)) {await client.query('ROLLBACK');return false;}
+                await client.query(`INSERT INTO barcepte_subscriptions(id,uid,updated_at,payload) VALUES($1,$2,$3,$4::jsonb)
+                    ON CONFLICT(id) DO UPDATE SET updated_at=EXCLUDED.updated_at,payload=EXCLUDED.payload`,
+                    [id,record.uid,record.updatedAt||0,JSON.stringify(record)]);
+                await client.query('COMMIT');return true;
+            } catch(error) {
+                await client.query('ROLLBACK').catch(()=>{});throw error;
+            } finally {client.release();}
+        },
+        async getProviderSubscriptions(uid) {
+            await store.ready();
+            return (await pool.query('SELECT payload FROM barcepte_subscriptions WHERE uid=$1',[uid])).rows.map(row=>row.payload);
         },
         async bumpMetrics(day, counts) {
             await store.ready();

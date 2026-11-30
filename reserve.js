@@ -9,74 +9,56 @@
     // Keys issued into the server inventory: RESERVE-<PLAN>-<48 hex>.
     const ISSUED_KEY_PATTERN = /^RESERVE-(MTH1|ANN1|LIFE)-[0-9A-F]{48}$/;
 
+    // Polar charges one USD price everywhere (it is the seller and handles tax); keep these in
+    // sync with the Polar products. Cards in other currencies are converted by the bank.
     const PLANS_CONFIG = {
         monthly: {
-            title: 'Aylık Abonelik (Monthly Pass)',
-            price: '40 ₺',
+            title: 'Aylık Abonelik',
+            price: '$1,99',
             period: '/ ay',
             badge: 'AYLIK PLAN',
-            subtitle: '30 Gün Kesintisiz',
-            desc: 'Esnek aylık yenilenen barmenlik keyfi. İstediğin zaman uzat.',
-            checkoutLabel: 'Shopier ile Aylık Abone Ol',
+            subtitle: 'Her ay yenilenir',
+            desc: 'Her ay otomatik yenilenir, istediğin zaman iptal et. Kartından dolar olarak çekilir.',
+            checkoutLabel: 'Aylık Abone Ol ($1,99)',
             shopierUrl: 'https://www.shopier.com/Anawin/51736039'
         },
         annual: {
             title: 'Yıllık Abonelik',
-            price: '400 ₺',
-            period: '/ yıl (33,33 ₺/ay)',
-            badge: '%17 tasarruf',
-            subtitle: '365 gün erişim',
-            desc: 'Ayda 33,33 ₺. Bir yıl boyunca reklamsız kullanım ve Reserve rozeti.',
-            checkoutLabel: 'Shopier ile Yıllık Abone Ol',
+            price: '$14,99',
+            period: '/ yıl',
+            badge: '%37 tasarruf',
+            subtitle: 'Ayda yalnızca $1,25',
+            desc: 'Her yıl otomatik yenilenir, istediğin zaman iptal et. Kartından dolar olarak çekilir.',
+            checkoutLabel: 'Yıllık Abone Ol ($14,99)',
             shopierUrl: 'https://www.shopier.com/Anawin/51735632'
         }
     };
 
     const PLANS_CONFIG_EN = {
         monthly: {
-            title: 'Monthly Pass (30 Days)',
-            price: '$2.99',
+            title: 'Monthly Subscription',
+            price: '$1.99',
             period: '/ month',
-            badge: 'MONTHLY PASS',
-            subtitle: '30 Days Full Access',
-            desc: 'Flexible monthly home bartending enjoyment. Cancel anytime.',
-            checkoutLabel: 'Secure Checkout via Shopier ($2.99)',
+            badge: 'MONTHLY PLAN',
+            subtitle: 'Renews every month',
+            desc: 'Renews automatically every month. Cancel anytime.',
+            checkoutLabel: 'Subscribe monthly ($1.99)',
             shopierUrl: 'https://www.shopier.com/Anawin/51736039'
         },
         annual: {
-            title: 'Annual Pass',
+            title: 'Annual Subscription',
             price: '$14.99',
-            period: '/ year ($1.25/mo)',
-            badge: 'Save 58%',
-            subtitle: '365 days of access',
-            desc: '$1.25 a month. One year ad-free, with the Reserve badge.',
-            checkoutLabel: 'Secure Checkout via Shopier ($14.99)',
+            period: '/ year',
+            badge: 'Save 37%',
+            subtitle: 'Only $1.25 a month',
+            desc: 'Renews automatically every year. Cancel anytime.',
+            checkoutLabel: 'Subscribe yearly ($14.99)',
             shopierUrl: 'https://www.shopier.com/Anawin/51735632'
         }
     };
 
-    const PLANS_CONFIG_EUR = {
-        monthly: {
-            title: 'Monthly Pass (30 Days)',
-            price: '€2.99',
-            period: '/ month',
-            badge: 'MONTHLY PASS',
-            subtitle: '30 Days Full Access',
-            desc: 'Flexible monthly home bartending enjoyment. Cancel anytime.',
-            checkoutLabel: 'Secure Checkout via Shopier (€2.99)',
-            shopierUrl: 'https://www.shopier.com/Anawin/51736039'
-        },
-        annual: {
-            title: 'Annual Pass',
-            price: '€13.99',
-            period: '/ year (€1.16/mo)',
-            badge: 'Save 60%',
-            subtitle: '365 days of access',
-            desc: '€1.16 a month. One year ad-free, with the Reserve badge.',
-            checkoutLabel: 'Secure Checkout via Shopier (€13.99)',
-            shopierUrl: 'https://www.shopier.com/Anawin/51735632'
-        }
-    };
+    // Kept for older callers; checkout is in USD only, so EUR shows the same prices.
+    const PLANS_CONFIG_EUR = PLANS_CONFIG_EN;
 
     let currentSelectedPlan = 'annual';
     let currentCurrency = 'usd'; // 'usd' | 'eur'
@@ -246,10 +228,12 @@
                 plan: subscription.plan,
                 key: subscription.key || null,
                 expiresAt: subscription.expiresAt,
-                daysLeft
+                daysLeft,
+                provider: subscription.provider || null,
+                autoRenew: subscription.autoRenew === true
             };
         }
-        return { active: false, expired, plan: null, key: null, expiresAt: 0, daysLeft: null };
+        return { active: false, expired, plan: null, key: null, expiresAt: 0, daysLeft: null, provider: null, autoRenew: false };
     }
 
     function isReserveActive() {
@@ -524,22 +508,12 @@
         const planAnnual = document.querySelector('[data-plan="annual"]');
         if (planAnnual) planAnnual.innerText = isEn ? 'Annual' : 'Yıllık';
 
-        // Para birimi seçici çubuğu (Currency Bar - USD $ / EUR €)
+        // Para birimi seçici çubuğu (USD/EUR): ödeme tek para biriminde olduğu için gizli
         const currencyBar = document.getElementById('reserve-currency-bar');
         if (currencyBar) {
-            if (isEn) {
-                currencyBar.classList.remove('hidden');
-                currencyBar.classList.add('flex');
-                document.querySelectorAll('.reserve-currency-btn').forEach(btn => {
-                    const isTarget = btn.dataset.currency === currentCurrency;
-                    btn.className = isTarget
-                        ? 'reserve-currency-btn px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black cursor-pointer'
-                        : 'reserve-currency-btn px-2 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer';
-                });
-            } else {
-                currencyBar.classList.add('hidden');
-                currencyBar.classList.remove('flex');
-            }
+            // One checkout currency (USD): the USD/EUR switch is no longer shown.
+            currencyBar.classList.add('hidden');
+            currencyBar.classList.remove('flex');
         }
 
         // Aktivasyon kodu başlık & buton
@@ -588,15 +562,147 @@
                 if (durationEl) {
                     if (subInfo.plan === 'lifetime') {
                         durationEl.textContent = isEn ? 'Lifetime VIP (Unlimited)' : 'Ömür Boyu (Sınırsız)';
+                    } else if (subInfo.provider && subInfo.autoRenew) {
+                        const date = new Date(subInfo.expiresAt).toLocaleDateString(isEn ? 'en-GB' : 'tr-TR');
+                        durationEl.textContent = isEn ? `Renews on ${date}` : `${date} tarihinde yenilenir`;
                     } else if (subInfo.daysLeft !== null) {
-                        durationEl.textContent = isEn ? `⏳ ${subInfo.daysLeft} Days Left` : `⏳ ${subInfo.daysLeft} Gün Kaldı`;
+                        durationEl.textContent = subInfo.provider
+                            ? (isEn ? `⏳ Cancelled, ${subInfo.daysLeft} days left` : `⏳ İptal edildi, ${subInfo.daysLeft} gün kaldı`)
+                            : (isEn ? `⏳ ${subInfo.daysLeft} Days Left` : `⏳ ${subInfo.daysLeft} Gün Kaldı`);
                     }
                 }
+                // Renewing subscriptions are cancelled or changed in the provider's portal, not on the device.
+                const manageBtn = document.getElementById('btn-manage-subscription');
+                if (manageBtn) {
+                    manageBtn.classList.toggle('hidden', !subInfo.provider);
+                    if (!manageBtn.disabled) manageBtn.textContent = isEn ? 'Manage subscription' : 'Aboneliği yönet';
+                }
+                if (deactivateBtn) deactivateBtn.classList.toggle('hidden', Boolean(subInfo.provider));
             } else {
                 statusInactive.classList.remove('hidden');
                 statusActive.classList.add('hidden');
             }
         }
+    }
+
+    // --- Auto-renewing subscription (checkout on the billing provider's page) ---
+    let checkoutPending = false;
+
+    function showMessage(el, text, tone) {
+        if (!el) return;
+        el.textContent = text;
+        el.className = tone === 'error' ? 'text-xs text-rose-400 font-semibold break-words'
+            : tone === 'ok' ? 'text-xs text-emerald-400 font-bold break-words'
+            : 'text-xs text-amber-400 font-medium break-words';
+    }
+
+    function currentPlanConfig() {
+        const isEn = getCurrentLang() === 'en';
+        const dict = isEn ? (currentCurrency === 'eur' ? PLANS_CONFIG_EUR : PLANS_CONFIG_EN) : PLANS_CONFIG;
+        return dict[currentSelectedPlan] || dict.annual;
+    }
+
+    // Leaves the app for the provider's page; Android and the desktop app open it in the system browser.
+    function goTo(url) {
+        if (typeof url !== 'string' || !/^https:\/\//.test(url)) return;
+        root.location.assign(url);
+    }
+
+    async function startCheckout() {
+        const isEn = getCurrentLang() === 'en';
+        const msgEl = document.getElementById('reserve-key-msg');
+        const auth = getAuth();
+        if (!auth || typeof auth.billingRequest !== 'function') return;
+        showMessage(msgEl, isEn ? 'Opening secure checkout…' : 'Güvenli ödeme sayfası açılıyor…');
+        const result = await auth.billingRequest('checkout', currentSelectedPlan);
+        if (result.needsSignIn) {
+            showMessage(msgEl, isEn
+                ? 'Your subscription is linked to your account. Please sign in with Google first.'
+                : 'Abonelik hesabına bağlanır. Önce Google ile giriş yap.', 'error');
+            if (typeof auth.openAuthModal === 'function') auth.openAuthModal();
+            return;
+        }
+        if (result.success && result.url) {
+            checkoutPending = true;
+            showMessage(msgEl, isEn
+                ? 'Complete the payment, then come back here. Reserve turns on automatically.'
+                : 'Ödemeyi tamamlayıp buraya dön. Reserve otomatik açılır.');
+            goTo(result.url);
+            return;
+        }
+        // Billing not switched on yet on the server: the one-time Shopier pass still works.
+        if (result.status === 503) {
+            const opened = root.open ? root.open(currentPlanConfig().shopierUrl, '_blank', 'noopener') : null;
+            if (!opened) goTo(currentPlanConfig().shopierUrl);
+            showMessage(msgEl, '');
+            return;
+        }
+        showMessage(msgEl, result.reason || (isEn ? 'Checkout could not be opened. Please try again.' : 'Ödeme sayfası açılamadı. Tekrar dene.'), 'error');
+    }
+
+    async function openPortal() {
+        const isEn = getCurrentLang() === 'en';
+        const msgEl = document.getElementById('reserve-manage-msg');
+        const btn = document.getElementById('btn-manage-subscription');
+        const auth = getAuth();
+        if (!auth || typeof auth.billingRequest !== 'function') return;
+        if (btn) { btn.disabled = true; btn.textContent = isEn ? 'Opening…' : 'Açılıyor…'; }
+        try {
+            const result = await auth.billingRequest('portal');
+            if (result.success && result.url) {
+                checkoutPending = true;
+                goTo(result.url);
+                return;
+            }
+            showMessage(msgEl, result.reason || (isEn ? 'The subscription page could not be opened.' : 'Abonelik sayfası açılamadı.'), 'error');
+        } finally {
+            if (btn) { btn.disabled = false; btn.textContent = isEn ? 'Manage subscription' : 'Aboneliği yönet'; }
+        }
+    }
+
+    // The provider tells our server by webhook; it can take a few seconds after the payment page closes.
+    async function waitForSubscription(attempts = [2000, 4000, 8000, 15000, 30000]) {
+        const auth = getAuth();
+        if (!auth || typeof auth.refreshAccount !== 'function') return false;
+        for (const delay of attempts) {
+            await new Promise(resolve => setTimeout(resolve, delay));
+            await auth.refreshAccount().catch(() => {});
+            if (isReserveActive()) return true;
+        }
+        return false;
+    }
+
+    function openReserveModal() {
+        const modal = document.getElementById('reserve-modal');
+        if (!modal) return;
+        applyReserveUI();
+        selectPlan(currentSelectedPlan);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    // Back from the payment page (?reserve=success) or the portal (?reserve=open).
+    function handleCheckoutReturn() {
+        let state = null;
+        try { state = new URL(root.location.href).searchParams.get('reserve'); } catch { return; }
+        if (state !== 'success' && state !== 'open') return;
+        try {
+            const url = new URL(root.location.href);
+            url.searchParams.delete('reserve');
+            url.searchParams.delete('checkout_id');
+            root.history.replaceState(root.history.state, '', url.pathname + url.search + url.hash);
+        } catch {}
+        openReserveModal();
+        if (state !== 'success') return;
+        const isEn = getCurrentLang() === 'en';
+        const msgEl = document.getElementById('reserve-key-msg');
+        showMessage(msgEl, isEn ? 'Payment received. Activating your subscription…' : 'Ödemen alındı. Aboneliğin etkinleştiriliyor…');
+        waitForSubscription().then(active => {
+            if (active) applyReserveUI();
+            else showMessage(msgEl, isEn
+                ? 'Your payment is being processed. Reserve will turn on shortly; sign in with the same Google account.'
+                : 'Ödemen işleniyor. Reserve birazdan açılır; aynı Google hesabıyla giriş yaptığından emin ol.', 'error');
+        });
     }
 
     function init() {
@@ -654,13 +760,26 @@
         }
 
         if (openBtn && modal) {
-            openBtn.addEventListener('click', () => {
-                applyReserveUI();
-                selectPlan(currentSelectedPlan);
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+            openBtn.addEventListener('click', openReserveModal);
+        }
+
+        const checkoutBtn = document.getElementById('btn-shopier-checkout');
+        if (checkoutBtn) {
+            checkoutBtn.addEventListener('click', event => {
+                event.preventDefault();
+                startCheckout();
             });
         }
+        const manageBtn = document.getElementById('btn-manage-subscription');
+        if (manageBtn) manageBtn.addEventListener('click', openPortal);
+
+        // Android and the desktop app pay in the system browser; check again when the user comes back.
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState !== 'visible' || !checkoutPending) return;
+            checkoutPending = false;
+            waitForSubscription([500, 4000, 10000]).then(() => applyReserveUI());
+        });
+        handleCheckoutReturn();
 
         if (closeBtn && modal) {
             closeBtn.addEventListener('click', () => {
@@ -783,7 +902,9 @@
         setCurrency,
         getCurrency,
         applyReserveUI,
-        selectPlan
+        selectPlan,
+        startCheckout,
+        openPortal
     };
     root.refreshReserveUI = function() {
         applyReserveUI();

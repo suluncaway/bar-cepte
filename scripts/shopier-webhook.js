@@ -54,7 +54,17 @@ const licenseStore = createLicenseStore();
 const {createGoogleVerifier} = require('./google-identity');
 const {createAccountService} = require('./account-service');
 const googleClientId=process.env.GOOGLE_CLIENT_ID || require('../firebase-config').googleClientId;
-const accounts=createAccountService({store:licenseStore,verifyGoogle:createGoogleVerifier({clientId:googleClientId})});
+const {createBillingService,providerFromEnv}=require('./billing/service');
+// Auto-renewing subscriptions (Polar). Without its environment variables billing stays off.
+let billingProvider=null;
+try {billingProvider=providerFromEnv();}catch(error){console.error('Billing disabled: '+error.message);}
+function makeBilling(store,authenticate,provider=billingProvider,now=Date.now) {
+    return createBillingService({store,provider,authenticate:req=>authenticate(req),readJsonBody,now,
+        successUrl:process.env.BILLING_SUCCESS_URL||undefined,returnUrl:process.env.BILLING_RETURN_URL||undefined});
+}
+let accountsRef=null;
+const billing=makeBilling(licenseStore,req=>accountsRef.authenticate(req));
+const accounts=accountsRef=createAccountService({store:licenseStore,billing,verifyGoogle:createGoogleVerifier({clientId:googleClientId})});
 const businesses=require('./business-service').createBusinessService({store:licenseStore,authenticate:accounts.authenticate});
 const { createAIAssistant } = require('./ai-assistant');
 const aiAssistant = createAIAssistant();
@@ -326,6 +336,7 @@ async function handleRequest(req, res, ctx) {
     const requestPath = new URL(req.url, 'http://localhost').pathname;
     if(await ctx.accounts.handle(req,res,requestPath,readJsonBody)) return;
     if(await ctx.businesses.handle(req,res,requestPath,readJsonBody)) return;
+    if(ctx.billing && await ctx.billing.handle(req,res,requestPath)) return;
     const adminPaths = ['/licenses', '/dashboard', '/api/resend-license', '/resend', '/api/export-licenses', '/api/metrics/summary'];
     if (adminPaths.includes(requestPath) && !authorizeAdmin(req)) {
         res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="Bar Cepte Admin", charset="UTF-8"' });
@@ -407,6 +418,7 @@ async function handleRequest(req, res, ctx) {
             businessReportsVersion: 1,
             service: 'Bar Cepte Shopier Otomatik Lisans Servisi',
             apiConnected: !!SHOPIER_API_TOKEN,
+            billing: ctx.billing && ctx.billing.enabled ? ctx.billing.providerName + ':' + ctx.billing.server : null,
             shopierStatus: shopier.state.status,
             shopierLastSuccess: shopier.state.lastSuccess,
             storage: ctx.store.kind,
@@ -870,15 +882,20 @@ async function handleRequest(req, res, ctx) {
 }
 // Builds the HTTP API. Tests and tools can pass their own license store and clock; a store
 // from scripts/backend/store.js (the CLI inventory) is adapted to the license routes.
-function createServer({store = licenseStore, now = Date.now} = {}) {
+function createServer({store = licenseStore, now = Date.now, billingProvider: provider, verifyGoogle} = {}) {
     const isBackendStore = store && typeof store.transaction === 'function' && typeof store.claim !== 'function';
     const routeStore = isBackendStore ? createLicenseApi(store) : store;
     const ctx = {store: routeStore, now};
-    if (routeStore === licenseStore) {
+    if (routeStore === licenseStore && provider === undefined && !verifyGoogle) {
         ctx.accounts = accounts;
         ctx.businesses = businesses;
+        ctx.billing = billing;
     } else {
-        ctx.accounts = createAccountService({store: routeStore, verifyGoogle: createGoogleVerifier({clientId: googleClientId}), clock: now});
+        let local = null;
+        // The CLI inventory store keeps no accounts, so it never serves subscriptions.
+        ctx.billing = isBackendStore ? null : makeBilling(routeStore, req => local.authenticate(req), provider === undefined ? billingProvider : provider, now);
+        ctx.accounts = local = createAccountService({store: routeStore, billing: ctx.billing,
+            verifyGoogle: verifyGoogle || createGoogleVerifier({clientId: googleClientId}), clock: now});
         ctx.businesses = require('./business-service').createBusinessService({store: routeStore, authenticate: ctx.accounts.authenticate});
     }
     return http.createServer((req, res) => {

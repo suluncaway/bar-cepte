@@ -3,14 +3,22 @@ const {randomBytes,createHash}=require('node:crypto');
 const security=require('../security');
 const hash=token=>createHash('sha256').update(token).digest('hex');
 const SESSION_MS=30*86400000;
-function createAccountService({store,verifyGoogle,clock=Date.now}) {
+function createAccountService({store,verifyGoogle,clock=Date.now,billing=null}) {
     async function authenticate(req) {
         const header=req.headers.authorization||'';
         if(!/^Bearer [a-f0-9]{64}$/.test(header)) return null;
         const session=await store.getSession(hash(header.slice(7)));
         return session && session.expiresAt>clock()?session.user:null;
     }
-    async function subscription(user) {return user?store.getSubscription(user.uid,clock()):null;}
+    // A redeemed license key or an auto-renewing provider subscription; the one that lasts longer wins.
+    async function subscription(user) {
+        if(!user)return null;
+        const license=await store.getSubscription(user.uid,clock());
+        if(license && license.plan==='lifetime' && license.expiresAt===0)return license;
+        const renewing=billing?await billing.activeSubscription(user.uid):null;
+        if(!renewing)return license;
+        return !license || renewing.expiresAt>=license.expiresAt?renewing:license;
+    }
     function json(res,status,value) {res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));}
     async function handle(req,res,path,readBody) {
         if(!['/api/auth/google','/api/auth/logout','/api/account','/api/account/backup'].includes(path))return false;
