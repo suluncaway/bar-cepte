@@ -373,6 +373,7 @@
             if(['monthly','annual','lifetime'].includes(plan) && typeof expiresAt==='number' && Number.isFinite(expiresAt) &&
                 (plan==='lifetime'?expiresAt===0:expiresAt>Date.now())) {
                 accountSubscription={plan,expiresAt,key:sanitizeText(String(subscription.key||''),80),owner:user.uid,token:sessionToken,
+                    provider:subscription.provider==='polar'?'polar':'',autoRenew:subscription.autoRenew===true,
                     monotonicStart:monotonicNow(),remainingMs:expiresAt?expiresAt-Date.now():Infinity};
             }
         }
@@ -470,9 +471,17 @@
         showAlert(getCurrentLang()==='en'?`Welcome, ${googleUser.name}!`: `Hoş geldin, ${googleUser.name}!`);
     }
     async function restoreSession() {
-        if(!sessionToken)return;
+        if(!sessionToken)return {success:false};
         const result=await accountRequest('/api/account');
         if(result.success){saveUser({...result.user,lastSync:getCurrentUser()?.lastSync||0});applyServerSubscription(result.subscription);}
+        return result;
+    }
+    // Auto-renewing Reserve: the server opens a checkout or the subscription portal for this account.
+    async function billingRequest(kind,plan) {
+        const user=getCurrentUser();
+        if(!sessionToken || !user || user.provider!=='google')return {success:false,needsSignIn:true};
+        if(kind!=='checkout' && kind!=='portal')return {success:false};
+        return accountRequest('/api/billing/'+kind,{method:'POST',body:JSON.stringify(kind==='checkout'?{plan}:{})});
     }
 
     // --- Demo / Misafir Girişi (Test & Hızlı Kullanım) ---
@@ -811,6 +820,9 @@
         getDeviceId,
         getIdToken,
         getAccountSubscription,
+        refreshAccount: restoreSession,
+        billingRequest,
+        openAuthModal,
         canUseLicenseKey,
         claimLicenseKey,
         markLicenseClaimedLocally,
