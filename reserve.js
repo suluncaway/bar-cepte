@@ -9,74 +9,56 @@
     // Keys issued into the server inventory: RESERVE-<PLAN>-<48 hex>.
     const ISSUED_KEY_PATTERN = /^RESERVE-(MTH1|ANN1|LIFE)-[0-9A-F]{48}$/;
 
+    // Polar charges one USD price everywhere (it is the seller and handles tax); keep these in
+    // sync with the Polar products. Cards in other currencies are converted by the bank.
     const PLANS_CONFIG = {
         monthly: {
-            title: 'Aylık Abonelik (Monthly Pass)',
-            price: '40 ₺',
+            title: 'Aylık Abonelik',
+            price: '$1,99',
             period: '/ ay',
             badge: 'AYLIK PLAN',
-            subtitle: '30 Gün Kesintisiz',
-            desc: 'Her ay otomatik yenilenir. İstediğin zaman iptal et.',
-            checkoutLabel: 'Aylık Abone Ol',
+            subtitle: 'Her ay yenilenir',
+            desc: 'Her ay otomatik yenilenir, istediğin zaman iptal et. Kartından dolar olarak çekilir.',
+            checkoutLabel: 'Aylık Abone Ol ($1,99)',
             shopierUrl: 'https://www.shopier.com/Anawin/51736039'
         },
         annual: {
             title: 'Yıllık Abonelik',
-            price: '400 ₺',
-            period: '/ yıl (33,33 ₺/ay)',
-            badge: '%17 tasarruf',
-            subtitle: '365 gün erişim',
-            desc: 'Ayda 33,33 ₺. Her yıl otomatik yenilenir, istediğin zaman iptal et.',
-            checkoutLabel: 'Yıllık Abone Ol',
+            price: '$14,99',
+            period: '/ yıl',
+            badge: '%37 tasarruf',
+            subtitle: 'Ayda yalnızca $1,25',
+            desc: 'Her yıl otomatik yenilenir, istediğin zaman iptal et. Kartından dolar olarak çekilir.',
+            checkoutLabel: 'Yıllık Abone Ol ($14,99)',
             shopierUrl: 'https://www.shopier.com/Anawin/51735632'
         }
     };
 
     const PLANS_CONFIG_EN = {
         monthly: {
-            title: 'Monthly Pass (30 Days)',
-            price: '$2.99',
+            title: 'Monthly Subscription',
+            price: '$1.99',
             period: '/ month',
-            badge: 'MONTHLY PASS',
-            subtitle: '30 Days Full Access',
-            desc: 'Flexible monthly home bartending enjoyment. Cancel anytime.',
-            checkoutLabel: 'Subscribe monthly ($2.99)',
+            badge: 'MONTHLY PLAN',
+            subtitle: 'Renews every month',
+            desc: 'Renews automatically every month. Cancel anytime.',
+            checkoutLabel: 'Subscribe monthly ($1.99)',
             shopierUrl: 'https://www.shopier.com/Anawin/51736039'
         },
         annual: {
-            title: 'Annual Pass',
+            title: 'Annual Subscription',
             price: '$14.99',
-            period: '/ year ($1.25/mo)',
-            badge: 'Save 58%',
-            subtitle: '365 days of access',
-            desc: '$1.25 a month. Renews yearly, cancel anytime.',
+            period: '/ year',
+            badge: 'Save 37%',
+            subtitle: 'Only $1.25 a month',
+            desc: 'Renews automatically every year. Cancel anytime.',
             checkoutLabel: 'Subscribe yearly ($14.99)',
             shopierUrl: 'https://www.shopier.com/Anawin/51735632'
         }
     };
 
-    const PLANS_CONFIG_EUR = {
-        monthly: {
-            title: 'Monthly Pass (30 Days)',
-            price: '€2.99',
-            period: '/ month',
-            badge: 'MONTHLY PASS',
-            subtitle: '30 Days Full Access',
-            desc: 'Flexible monthly home bartending enjoyment. Cancel anytime.',
-            checkoutLabel: 'Subscribe monthly (€2.99)',
-            shopierUrl: 'https://www.shopier.com/Anawin/51736039'
-        },
-        annual: {
-            title: 'Annual Pass',
-            price: '€13.99',
-            period: '/ year (€1.16/mo)',
-            badge: 'Save 60%',
-            subtitle: '365 days of access',
-            desc: '€1.16 a month. Renews yearly, cancel anytime.',
-            checkoutLabel: 'Subscribe yearly (€13.99)',
-            shopierUrl: 'https://www.shopier.com/Anawin/51735632'
-        }
-    };
+    // Kept for older callers; checkout is in USD only, so EUR shows the same prices.
+    const PLANS_CONFIG_EUR = PLANS_CONFIG_EN;
 
     let currentSelectedPlan = 'annual';
     let currentCurrency = 'usd'; // 'usd' | 'eur'
@@ -526,22 +508,12 @@
         const planAnnual = document.querySelector('[data-plan="annual"]');
         if (planAnnual) planAnnual.innerText = isEn ? 'Annual' : 'Yıllık';
 
-        // Para birimi seçici çubuğu (Currency Bar - USD $ / EUR €)
+        // Para birimi seçici çubuğu (USD/EUR): ödeme tek para biriminde olduğu için gizli
         const currencyBar = document.getElementById('reserve-currency-bar');
         if (currencyBar) {
-            if (isEn) {
-                currencyBar.classList.remove('hidden');
-                currencyBar.classList.add('flex');
-                document.querySelectorAll('.reserve-currency-btn').forEach(btn => {
-                    const isTarget = btn.dataset.currency === currentCurrency;
-                    btn.className = isTarget
-                        ? 'reserve-currency-btn px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black cursor-pointer'
-                        : 'reserve-currency-btn px-2 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer';
-                });
-            } else {
-                currencyBar.classList.add('hidden');
-                currencyBar.classList.remove('flex');
-            }
+            // One checkout currency (USD): the USD/EUR switch is no longer shown.
+            currencyBar.classList.add('hidden');
+            currencyBar.classList.remove('flex');
         }
 
         // Aktivasyon kodu başlık & buton

@@ -80,7 +80,7 @@ test('All opening modals, panels, and reserve plans have comprehensive English l
 
     // Reserve plans EN
     assert.ok(reserveJs.includes('PLANS_CONFIG_EN'), 'PLANS_CONFIG_EN must exist');
-    assert.ok(reserveJs.includes('$2.99'), 'Monthly USD pricing in reserve.js');
+    assert.ok(reserveJs.includes('$1.99'), 'Monthly USD pricing in reserve.js');
     assert.ok(reserveJs.includes('$14.99'), 'Annual USD pricing in reserve.js');
     assert.ok(!reserveJs.includes('$29.99'), 'Lifetime plan is no longer sold');
 
@@ -125,7 +125,8 @@ test('Reserve UI dynamically translates all modal content and sets USD prices on
     assert.ok(reserveJs.includes("selectPlan(currentSelectedPlan);"), 'selectPlan called on init in reserve.js');
 });
 
-test('Reserve UI supports USD ($) and EUR (€) multi-currency options with strict CSP', () => {
+// Polar checks out in USD only: the EUR option shows the same USD prices and the switch stays hidden.
+test('Reserve UI keeps the currency API but prices every plan in the single USD checkout currency', () => {
     const reserveJs = fs.readFileSync(path.resolve(__dirname, '../reserve.js'), 'utf8');
 
     assert.ok(indexHtml.includes('id="reserve-currency-bar"'), 'reserve-currency-bar exists');
@@ -134,9 +135,11 @@ test('Reserve UI supports USD ($) and EUR (€) multi-currency options with stri
     assert.ok(!indexHtml.includes('onclick="setCurrency'), 'Strict CSP: no onclick on currency buttons');
 
     assert.ok(reserveJs.includes('PLANS_CONFIG_EUR'), 'PLANS_CONFIG_EUR exists');
-    assert.ok(reserveJs.includes('€2.99'), 'EUR monthly price exists');
-    assert.ok(reserveJs.includes('€13.99'), 'EUR annual price exists');
+    assert.ok(!reserveJs.includes('€'), 'No EUR price is shown: checkout charges USD');
     const BarReserve = require('../reserve.js');
+    assert.strictEqual(BarReserve.PLANS_CONFIG_EUR.monthly.price, BarReserve.PLANS_CONFIG_EN.monthly.price);
+    assert.strictEqual(BarReserve.PLANS_CONFIG.monthly.price, '$1,99');
+    assert.strictEqual(BarReserve.PLANS_CONFIG.annual.price, '$14,99');
     assert.strictEqual(typeof BarReserve.setCurrency, 'function');
     assert.strictEqual(typeof BarReserve.getCurrency, 'function');
 });
