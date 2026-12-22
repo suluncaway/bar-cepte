@@ -1,6 +1,8 @@
 {
-  "name": "Bar Cepte Premium",
+  "name": "Bar Cepte",
   "short_name": "BarCepte",
+  "description": "Evindeki malzemelerle yapabileceğin kokteylleri bul.",
+  "lang": "tr",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#092328",

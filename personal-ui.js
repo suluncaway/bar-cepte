@@ -3,7 +3,7 @@
     'use strict';
     const PKEY = 'personalPreferences', HKEY = 'preparationHistory', IKEY = 'barInventory';
     let returningUser = false;
-    try {returningUser = ['selectedIngredients','favoriteCocktails','customRecipes','shoppingList','bar_cepte_lang','barcepte_auth_user'].some(key=>localStorage.getItem(key)!==null);} catch {}
+    try {returningUser = ['selectedIngredients','favoriteCocktails','customRecipes','shoppingList','bar_cepte_lang'].some(key=>localStorage.getItem(key)!==null);} catch {}
     let dialog, host, mode = '', step = 0, draft, draftSelected = [], feedbackId = '';
     let returnFocus = null, manualEvent = null, nextInlineId = 0;
     const en = () => currentLang === 'en';
@@ -179,7 +179,7 @@
             t('Henüz hazır tarif yok. Bunlar için eksik malzemeler:', 'No recipes are ready yet. Missing ingredients for these recipes:')}</p>
             <div class="personal-grid">${rows.map(row=>`<article class="personal-mini">
                 ${BarSecurity.safeImage(row.drink.strDrinkThumb) ? `<img class="personal-photo" src="${e(BarSecurity.displayImage(row.drink.strDrinkThumb))}" alt="${e(row.drink.strDrink)}" loading="lazy" data-image-fallback>` : '<span class="personal-photo personal-photo-fallback" aria-hidden="true"><i class="bci bci-martini" aria-hidden="true"></i></span>'}
-                <h4>${e(row.drink.strDrink)}</h4>
+                <h3${row.drink.isCustom?'':' lang="en"'}>${e(row.drink.strDrink)}</h3>
                 <p>${row.missing.length ? `${t('Eksik / stok yetersiz', 'Missing / insufficient stock')}: ${row.missing.map(name=>e(en()?name:translateIngredientName(name))).join(', ')}` :
                     row.explicit ? t(`${tasteName(row.taste)} tatları sevdiğin ve malzemelerin hazır olduğu için.`, `Because you like ${tasteName(row.taste)} flavours and have the ingredients.`) :
                     row.learned ? t('Beğendiğin tariflerin tat profiline uyuyor; malzemelerin hazır.', 'Matches recipes you liked; your ingredients are ready.') :
@@ -195,6 +195,9 @@
         if (host.closest('.hidden')) { if (dialog.open && mode==='guide' && step===3) renderGuide(); return; }
         const stockOpen=host.querySelector('.personal-stock')?.open;
         const records = history();
+        // An empty bar starts with the setup guide; afterwards the bar itself comes first.
+        const board=host.parentElement, guideFirst=!selectedIngredients.length;
+        if(board&&(board.firstElementChild===host)!==guideFirst) board[guideFirst?'prepend':'append'](host);
         host.innerHTML = `<section class="personal-panel" aria-labelledby="personal-welcome-title">
             <h2 id="personal-welcome-title">${t('Barını sana göre düzenle', 'Make this bar yours')}</h2>
             <p>${t('Tercihlerini seç, elindekileri ekle ve ilk uygun tarifini bul. Hesap gerekmez.', 'Choose your tastes, add your ingredients and find your first recipe. No account needed.')}</p>

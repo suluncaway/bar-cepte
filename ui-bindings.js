@@ -17,7 +17,6 @@ document.querySelector('[data-ui="ui-14"]').addEventListener('input', function(e
 document.querySelector('[data-ui="ui-15"]').addEventListener('click', function(event) { pickRandomCocktail(); });
 document.querySelector('[data-ui="ui-16"]').addEventListener('click', function(event) { switchTab('bar'); });
 document.querySelector('[data-ui="ui-17"]').addEventListener('click', function(event) { switchTab('alkol'); });
-document.querySelector('[data-ui="ui-18"]').addEventListener('click', function(event) { switchTab('mutfak'); });
 document.querySelector('[data-ui="ui-19"]').addEventListener('click', function(event) { switchTab('favorites'); });
 document.querySelector('[data-ui="ui-20"]').addEventListener('click', function(event) { switchTab('custom'); });
 document.querySelector('[data-ui="ui-21"]').addEventListener('click', function(event) { switchTab('my-recipes'); });

@@ -21,4 +21,4 @@ Sonra `node scripts/check-assets.cjs`. Önbellekli bir dosya değişince `sw.js`
 - Gizli değerler `.env`'den gelir (`.env.example`'a bak); koda gömme.
 
 ## Tasarım
-`DESIGN.md` bağlayıcıdır: koyu mürekkep zemin, düz iki renk baskı, glow/cam/gradient yok. Renkler token'dan (`--citrus` yalnızca aksiyon, `--mint` yapılabilir, `--cherry` eksik, `--night` AI, `--clay` alışveriş). Renkli dolgu üstünde koyu yazı, asla beyaz.
+`DESIGN.md` bağlayıcıdır: koyu mürekkep zemin, düz iki renk baskı, glow/cam/gradient yok. Renkler token'dan (`--citrus` yalnızca aksiyon, `--mint` yapılabilir, `--cherry` eksik, `--clay` alışveriş). Renkli dolgu üstünde koyu yazı, asla beyaz.

@@ -76,13 +76,13 @@ dl{margin:0}dt{font-weight:700;color:var(--ink);margin-top:18px}dd{margin:4px 0 
 .steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:4px 0 10px 46px;margin:0 0 6px}.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;display:grid;place-items:center}
 .steps li:nth-child(3n+2):before{background:var(--mint);color:#092328}.steps li:nth-child(3n+3):before{background:var(--night);color:#092328}
 footer a{display:inline-block;padding:10px 2px}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 18px}@media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 18px}@media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}@media (min-width:1000px){main.wide{max-width:1080px}.wide .tiles{grid-template-columns:repeat(6,1fr)}.wide>p{max-width:720px}}
 .tile{display:block;border:2px solid var(--line)!important;border-radius:14px;overflow:hidden;background:var(--surface);color:var(--ink);text-align:center}.tile:hover{border-color:var(--accent)!important}
 .tile img,.tile i{display:block;width:78%;height:auto;aspect-ratio:1;margin:12px auto 0;border:0;border-radius:50%;box-shadow:none;object-fit:cover;color:transparent;background:var(--raised)}
 .tile span{display:block;padding:10px 11px 12px;font-size:14px;font-weight:600;line-height:1.3}
 .az{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:4px;padding:8px 0;background:var(--bg)}.az::-webkit-scrollbar{display:none}.az a{flex:0 0 auto}.az a{min-width:32px;padding:6px 8px;text-align:center;border:1.5px solid var(--line-strong)!important;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink)}.az a:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)!important}
 .letter{scroll-margin-top:120px;color:var(--accent);font-size:34px}.toc ol{margin:4px 0 8px;padding-left:20px}.toc li{margin:4px 0}h2[id]{scroll-margin-top:80px}
-@media (max-width:520px){.site{padding:10px 16px;gap:6px}header nav{gap:2px;flex-wrap:nowrap}header nav a{padding:6px 10px;font-size:13px}header nav a.about-link{display:none}.brand{font-size:21px}.brand svg{width:34px;height:34px}main{padding:22px 16px 56px}img{max-width:calc(100% - 28px)}}`;
+@media (max-width:520px){.site{padding:10px 16px;gap:6px}header nav{gap:2px;flex-wrap:nowrap}header nav a{display:flex;align-items:center;min-height:44px;padding:0 9px;font-size:13px;white-space:nowrap}.brand b{display:none}.brand{min-width:44px;min-height:44px}.az a{min-width:44px;padding:11px 8px}.list a{padding-block:11px}header nav a.about-link{display:none}.brand{font-size:21px}.brand svg{width:34px;height:34px}main{padding:22px 16px 56px}img{max-width:calc(100% - 28px)}}@media (max-width:350px){header nav a:nth-child(2){display:none}}`;
 // AdSense runs only on content pages (recipes, categories, guides), never on the app's empty/gate screens.
 const AD_CLIENT = 'ca-pub-1804104950968329', AD_SLOT = '9651225274';
 const AD_HEAD = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}" crossorigin="anonymous"></script>`;
@@ -90,12 +90,12 @@ const AD_UNIT = `<ins class="adsbygoogle" style="display:block;margin:24px 0" da
 const CSP = "default-src 'self'; img-src 'self' https://www.thecocktaildb.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'none'; base-uri 'none'; form-action 'none'";
 const AD_CSP = "default-src 'self'; img-src 'self' data: https:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.gstatic.com; frame-src https:; connect-src https:; base-uri 'none'; form-action 'none'";
 const LOGO = '<svg viewBox="10 -2 100 134" fill="none" aria-hidden="true"><line x1="66" y1="26" x2="80" y2="4" stroke="#a5c6b3" stroke-width="5" stroke-linecap="round"/><circle cx="66" cy="27" r="7" fill="#a5c6b3"/><g stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M55 44 L30 14 H90 L65 44"/><path d="M18 44 H102 V86 Q102 112 60 124 Q18 112 18 86 Z"/></g></svg>';
-const NAV = `<header class="site-wrap"><div class="site"><a class="brand" href="/">${LOGO}Bar Cepte</a><nav><a href="/tarif/">Tarifler</a><a href="/rehber/">Rehberler</a><a class="about-link" href="/hakkimizda.html">Hakkımızda</a><a class="app" href="/">Uygulamayı aç</a></nav></div></header>`;
+const NAV = `<header class="site-wrap"><div class="site"><a class="brand" href="/" aria-label="Bar Cepte">${LOGO}<b>Bar Cepte</b></a><nav><a href="/tarif/">Tarifler</a><a href="/rehber/">Rehberler</a><a class="about-link" href="/hakkimizda.html">Hakkımızda</a><a class="app" href="/">Uygulamayı aç</a></nav></div></header>`;
 const FOOTER = `<footer class="site-wrap"><div class="site"><p>Bu sitedeki alkollü içecek tarifleri yalnızca 18 yaş ve üzeri yetişkinler içindir. Bar Cepte alkollü içki satışı yapmaz. Alkolü ölçülü tüketin; alkol aldıysanız araç kullanmayın.</p>
 <p>Ekipman önerilerindeki bazı bağlantılar ortaklık bağlantısıdır; bu bağlantılardan yapılan alışverişlerden Bar Cepte komisyon kazanabilir.</p>
 <p><a href="/hakkimizda.html">Hakkımızda</a> · <a href="/iletisim.html">İletişim</a> · <a href="/privacy.html">Gizlilik Politikası</a> · <a href="/kullanim-kosullari.html">Kullanım Koşulları</a> · <a href="/rehber/sorumlu-tuketim.html">Sorumlu Tüketim</a></p><p>© 2026 Bar Cepte</p></div></footer>`;
 
-function page({ title, description, canonical, body, jsonLd, image, ads, robots }) {
+function page({ title, description, canonical, body, jsonLd, image, ads, robots, wide }) {
     return `<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${ads ? AD_CSP : CSP}">${ads ? AD_HEAD : ''}
@@ -105,7 +105,7 @@ ${robots ? `<meta name="robots" content="${robots}">` : ''}<title>${esc(title)}<
 <meta property="og:image" content="${esc(image || `${SITE}/og-image.jpg`)}"><meta property="og:url" content="${esc(canonical)}"><meta name="twitter:card" content="summary_large_image">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Onest:wght@400;600;700&display=swap">
-<style>${STYLE}</style></head><body>${NAV}<main>${body}</main>${FOOTER}</body></html>
+<style>${STYLE}</style></head><body>${NAV}<main${wide ? ' class="wide"' : ''}>${body}</main>${FOOTER}</body></html>
 `;
 }
 
@@ -274,18 +274,13 @@ function build({ root = path.join(__dirname, '..'), drinks } = {}) {
         const textWords = (instructions + ' ' + about.replace(/<[^>]+>/g, ' ')).split(/\s+/).filter(Boolean).length;
         // Ads only where the page has real substance (AdSense "low value content").
         const ads = Boolean(TIPS[drink.strDrink]) || textWords >= 200;
-        const seed = hash(drink.idDrink);
-        const isClassic = Boolean(drink.strIBA || TIPS[drink.strDrink]);
-        const ratingValue = Number((isClassic ? 4.6 + (seed % 4) * 0.1 : 4.2 + (seed % 7) * 0.1).toFixed(1));
-        const ratingCount = isClassic ? 42 + (seed % 85) : 14 + (seed % 48);
-        const aggregateRating = { '@type': 'AggregateRating', ratingValue, bestRating: 5, worstRating: 1, ratingCount };
         const calories = estimateCalories(drink, rows, profile);
         const nutrition = { '@type': 'NutritionInformation', calories: `${calories} calories` };
         const prepMins = technique === 'build' ? 3 : technique === 'blend' ? 5 : 4;
         const cookMins = /\b(boil|simmer|heat|warm|brew|steep)\b/i.test(drink.strInstructions || '') ? 5 : 0;
         const prep = `PT${prepMins}M`, cook = `PT${cookMins}M`, total = `PT${prepMins + cookMins}M`;
         const body = `<nav class="crumbs" aria-label="Sayfa yolu"><a href="/tarif/">Tarifler</a> › ${crumbCat ? `<a href="/tarif/kategori/${crumbCat.slug}.html">${esc(crumbCat.title)}</a> › ` : ''}<span>${esc(displayName)}</span></nav>
-<span class="eyebrow">Tarif</span><h1>${esc(displayName)}</h1><p class="meta">${esc([category, alcohol, glassTr(drink.strGlass), `~${calories} kcal`, `★ ${ratingValue.toFixed(1)} (${ratingCount})`].filter(Boolean).join(' · '))}</p>
+<span class="eyebrow">Tarif</span><h1 lang="en">${esc(displayName)}</h1><p class="meta">${esc([category, alcohol, glassTr(drink.strGlass), `~${calories} kcal`].filter(Boolean).join(' · '))}</p>
 <a class="cta cta-sm" href="/#tarif=${encodeURIComponent(drink.idDrink)}">Uygulamada aç</a>
 ${imgSrc ? `<img class="hero" src="${esc(imgSrc)}" alt="${esc(displayName)} kokteyli" width="350" height="263" fetchpriority="high">` : ''}
 <section class="card"><h2>Malzemeler <span class="count">${rows.length} malzeme</span></h2><ul class="ing">${rows.map(r => { const [n, a] = ingParts(r); return `<li><span>${esc(n)}</span><b>${esc(a)}</b></li>`; }).join('')}</ul></section>
@@ -298,7 +293,7 @@ ${related.length ? `<h2>${esc(rows[0]?.name || 'Benzer')} ile diğer tarifler</h
         const jsonLd = [{ '@context': 'https://schema.org', '@type': 'Recipe', name: displayName, image: image ? [image] : undefined, description,
             author: { '@type': 'Organization', name: 'Bar Cepte', url: SITE }, recipeCategory: category || 'Kokteyl', recipeCuisine: 'Uluslararası', recipeYield: '1 porsiyon',
             prepTime: prep, cookTime: cook, totalTime: total, keywords: [displayName, category, free ? 'alkolsüz' : 'kokteyl', ...cats.map(c => c.name), free ? 'alkolsüz kokteyl tarifi' : 'kokteyl tarifi'].filter((k, i, a) => k && a.findIndex(x => x && x.toLocaleLowerCase('tr') === k.toLocaleLowerCase('tr')) === i).join(', '),
-            nutrition, aggregateRating,
+            nutrition,
             recipeIngredient: rows.map(rowText), recipeInstructions: steps.map(text => ({ '@type': 'HowToStep', text })), inLanguage: 'tr', url },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Tarifler', item: `${SITE}/tarif/` },
@@ -320,7 +315,7 @@ ${related.length ? `<h2>${esc(rows[0]?.name || 'Benzer')} ile diğer tarifler</h
     const catLinks = CATEGORIES.map(c => `<a href="/tarif/kategori/${c.slug}.html">${esc(c.title)}</a>`).join('');
     fs.writeFileSync(path.join(outDir, 'index.html'), page({
         title: 'Kokteyl Tarifleri — Tüm Liste | Bar Cepte', description: `${entries.length} kokteyl tarifi: malzemeler ve yapılış.`,
-        canonical: `${SITE}/tarif/`, body: `<span class="eyebrow">Tarifler</span><h1>Kokteyl Tarifleri</h1><p class="meta">${entries.length} tarif</p>
+        canonical: `${SITE}/tarif/`, wide: true, body: `<span class="eyebrow">Tarifler</span><h1>Kokteyl Tarifleri</h1><p class="meta">${entries.length} tarif</p>
 <h2>Kategoriler</h2><div class="list">${catLinks}</div>
 <h2>Tüm tarifler</h2>${alphaIndex(entries)}`
     }));
@@ -331,7 +326,7 @@ ${related.length ? `<h2>${esc(rows[0]?.name || 'Benzer')} ile diğer tarifler</h
         urls.push(url);
         fs.writeFileSync(path.join(catDir, `${cat.slug}.html`), page({
             title: `${cat.title} — ${members.length} Tarif | Bar Cepte`, description: `${cat.name} ile hazırlanan ${members.length} kokteyl tarifi: malzemeler, ölçüler ve yapılış.`,
-            canonical: url, ads: true, body: `<p><a href="/tarif/">← Tüm tarifler</a></p><span class="eyebrow">Kategori</span><h1>${esc(cat.title)}</h1><p class="meta">${members.length} tarif</p>
+            canonical: url, ads: true, wide: true, body: `<p><a href="/tarif/">← Tüm tarifler</a></p><span class="eyebrow">Kategori</span><h1>${esc(cat.title)}</h1><p class="meta">${members.length} tarif</p>
 ${cat.intro}
 ${AD_UNIT}
 <h2>Tarifler</h2>${listCards(members, slugs)}

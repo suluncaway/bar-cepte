@@ -6,14 +6,14 @@ const path = require('path');
 
 test('anonymous usage counters accept only allow-listed events and are readable by the admin', async t => {
     const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-metrics-'));
-    const previous = { dir: process.env.LICENSE_DATA_DIR, admin: process.env.ADMIN_TOKEN };
-    process.env.LICENSE_DATA_DIR = dataDir;
+    const previous = { dir: process.env.METRICS_DATA_DIR, admin: process.env.ADMIN_TOKEN };
+    process.env.METRICS_DATA_DIR = dataDir;
     process.env.ADMIN_TOKEN = 'metrics-admin';
-    const { server } = require('../scripts/shopier-webhook');
+    const { server } = require('../scripts/server');
     t.after(async () => {
         await new Promise(resolve => server.close(resolve));
         fs.rmSync(dataDir, { recursive: true, force: true });
-        if (previous.dir === undefined) delete process.env.LICENSE_DATA_DIR; else process.env.LICENSE_DATA_DIR = previous.dir;
+        if (previous.dir === undefined) delete process.env.METRICS_DATA_DIR; else process.env.METRICS_DATA_DIR = previous.dir;
         if (previous.admin === undefined) delete process.env.ADMIN_TOKEN; else process.env.ADMIN_TOKEN = previous.admin;
     });
     await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });

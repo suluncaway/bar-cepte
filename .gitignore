@@ -15,6 +15,7 @@ local.properties
 .env
 .env.*
 !/.env.example
+.data/
 keys/*
 !keys/.gitkeep
 

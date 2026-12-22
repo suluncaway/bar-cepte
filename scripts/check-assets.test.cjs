@@ -30,9 +30,9 @@ test('bundle checker rejects stale bytes, missing dependencies, and secret extra
     for (const name of names) fs.copyFileSync(path.join(root, name), path.join(temporary, name));
     assert.doesNotThrow(() => checkBundle(root, temporary, names));
 
-    fs.appendFileSync(path.join(temporary, 'auth.js'), '\n// stale Android copy');
-    assert.throws(() => checkBundle(root, temporary, names), /Stale bundled asset: auth.js/);
-    fs.copyFileSync(path.join(root, 'auth.js'), path.join(temporary, 'auth.js'));
+    fs.appendFileSync(path.join(temporary, 'game.js'), '\n// stale Android copy');
+    assert.throws(() => checkBundle(root, temporary, names), /Stale bundled asset: game.js/);
+    fs.copyFileSync(path.join(root, 'game.js'), path.join(temporary, 'game.js'));
 
     fs.unlinkSync(path.join(temporary, 'security.js'));
     assert.throws(() => checkBundle(root, temporary, names), /missing or unexpected/);

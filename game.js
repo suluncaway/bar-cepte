@@ -56,24 +56,24 @@ const I18N = {
         exploreDrinks: 'Tarifler',
         homePage: 'Ana sayfa',
         ingredientsPage: 'Malzemelerim',
-        kitchen: 'Mutfak',
         favorites: 'Favoriler',
         addRecipe: '+ Tarif ekle',
         myRecipes: 'Tariflerim',
         shopping: 'Alışveriş',
         backup: 'Yedekleme',
         heroEyebrow: 'EVDEKİ BARIN, BİR ADIM ÖTEDE',
-        shortcutTiles: [['Malzemelerim', 'Elindekileri seç'], ['Tarifler', 'Ara, filtrele, keşfet'], ['Favoriler', 'Kaydettiklerin'], ['AI Barmen', 'Sana özel öneri']],
+        shortcutTiles: [['Malzemelerim', 'Elindekileri seç'], ['Tarifler', 'Ara, filtrele, keşfet'], ['Favoriler', 'Kaydettiklerin']],
         ingredientsEyebrow: 'MALZEMELERİM',
         ingredientsHeading: 'Senin barında ne var?',
         ingredientsAside: 'Elindekileri seç, tarifler sana göre şekillensin.',
         seeRecipes: 'Tarifleri gör',
-        dailyCocktail: 'BUGÜNÜN KOKTEYLİ',
+        dailyCocktail: 'Günün kokteyli',
         openRecipe: 'Tarifi aç',
         moreTabs: 'Daha fazla',
         heroHeading: 'Bu akşam, barmen sensin.',
         heroDesc: 'Elindeki şişeleri seç; neyi hemen yapabileceğini, neyin eksik olduğunu gör.',
         heroBuildBar: 'Barımı oluştur',
+        heroAddIngredients: 'Malzeme ekle',
         heroSurprise: 'Bana bir tarif öner',
         heroNote: '<span class="status-dot"></span> Alkollü & alkolsüz tarifler <span class="note-divider"></span> Tamamen senin zevkin',
         heroCaptionSpan: 'BAR CEPTE SEÇKİSİ',
@@ -105,6 +105,7 @@ const I18N = {
         readyTitle: 'Hemen Yapabileceklerin',
         missingTitle: 'Yaklaştığın Tarifler (1-4 Eksik)',
         missingSearchTitle: 'Arama Sonuçları (Eksik Malzemeli)',
+        readyFavTitle: 'Favorilerim (Hazır)',
         missingFavTitle: 'Favorilerim (Eksik Malzemeli)',
         emptyDiscovery: 'Yukarıdan malzeme seçerek veya kokteyl adı aratarak kokteylleri keşfedebilirsin.',
         noSelectedIng: 'Henüz seçili malzeme yok.',
@@ -133,7 +134,7 @@ const I18N = {
         availableCocktails: 'Yapılabilen Kokteyl',
         ingredientsInBar: 'Barındaki Malzemeler:',
         emptyBarBtn: 'Barı Boşalt',
-        affiliateLabel: 'ÖNERİ',
+        affiliateLabel: 'Öneri',
         affiliateTitle: 'Paslanmaz Shaker & Bar Seti',
         affiliateDesc: 'Evde kokteyl hazırlamak için gereken tüm temel ekipmanlar',
         affiliateBtn: 'İncele',
@@ -141,22 +142,22 @@ const I18N = {
         footerBarware: 'Bar Ekipmanları',
         footerPrivacy: 'Gizlilik & 18+ Yasal Uyarı',
         footer18Title: 'Yasal bilgilendirme ve sorumlu tüketim',
-        footer18Text: 'Bar Cepte içerisindeki tüm kokteyl tarifleri, rehberler ve yayınlanan reklamlar yalnızca <strong>18 yaş ve üzeri</strong> yetişkinler içindir. 18 yaşından küçüklerin alkol tüketimi ve satın alması yasalara aykırıdır. Sağlığınız için lütfen ölçülü ve sorumlu tüketiniz.',
+        footer18Text: 'Bar Cepte içerisindeki tüm kokteyl tarifleri, rehberler ve yayınlanan reklamlar yalnızca <strong>18 yaş ve üzeri</strong> yetişkinler içindir. 18 yaşından küçüklerin alkol tüketimi ve satın alması yasalara aykırıdır. Lütfen ölçülü ve sorumlu tüket.',
         emptyBarDesc: "Henüz barına malzeme eklemedin. 'Kokteyl keşfet' veya 'Mutfak' sekmesinden malzeme seçebilirsin.",
         alcoholsLiquors: "Alkoller & Likörler",
         kitchenMixers: "Mutfak & Mikserler",
-        emptyShoppingList: "Alışveriş listeniz boş. Eksik malzemelerden 'Alışverişe Ekle' butonuna basarak liste oluşturabilirsiniz.",
+        emptyShoppingList: "Alışveriş listen boş. Tarif kartlarındaki eksik malzemeleri buraya ekleyebilirsin.",
         bought: "Aldım",
         remove: "Sil",
-        noCustomRecipes: "Henüz kendi özel tarifini eklemedin. 'Tarif Ekle' sekmesinden ekleyebilirsin.",
+        noCustomRecipes: "Henüz kendi tarifini eklemedin. Eklediklerin burada durur.",
         customTitle: "Yeni Kokteyl Tarifi Ekle",
         myRecipesTitle: "Kendi Eklediğim Özel Tarifler",
         shoppingTitle: "Eksik Malzeme Alışveriş Listesi",
         clearAll: "Hepsini Sil",
         syncTitle: "Veri Yedekleme & Aktarım",
-        syncDesc: "Favori kokteyllerinizi ve kendi tariflerinizi başka bir cihaza taşımak için kodu kopyalayın veya yapıştırın.",
+        syncDesc: "Barını, favorilerini ve kendi tariflerini başka bir cihaza taşımak için kodu kopyala ya da yapıştır.",
         copyBackup: "Yedekleme Kodunu Kopyala",
-        pasteBackupPlaceholder: "Başka cihazdan aldığınız yedekleme kodunu buraya yapıştırın...",
+        pasteBackupPlaceholder: "Başka cihazdan aldığın yedekleme kodunu buraya yapıştır…",
         restoreBackup: "Yedeği Geri Yükle",
         updateDb: "Kokteyl Veritabanını Güncelle",
         checkUpdates: "Yeni Sürüm Kontrolü Yap",
@@ -173,7 +174,7 @@ const I18N = {
         optShot: "Shot Bardağı",
         optFlute: "Şampanya Kadehi",
         optCopper: "Bakır Kupa (Mule)",
-        photoLabel: "Kokteyl Fotoğrafı:",
+        photoLabel: "Fotoğraf (isteğe bağlı)",
         saveRecipeBtn: "Tarifi Kaydet",
         syncOnlineDbNote: "Çevrimiçi veritabanından yeni kokteylleri kontrol et:",
         updateTitle: "YENİ SÜRÜM MEVCUT!",
@@ -193,34 +194,8 @@ const I18N = {
         mixPrev: "Önceki",
         mixNext: "Sonraki adım",
         mixFinish: "Tamamla & Kapat",
-        reserveExclusiveClub: "ÖZEL SEÇKİ KULÜBÜ",
-        reserveBullet1: "<strong>%100 Reklamsız Deneyim:</strong> Sıfır reklam, kesintisiz hız.",
-        reserveBullet2: "<strong>Gizli Speakeasy Seçkisi:</strong> Usta barmenlerin imza kokteylleri ve şurup rehberleri.",
-        reserveBullet3: "<strong>Parti & Porsiyon Modu:</strong> 10-50 kişilik davetler için tam malzeme hesabı.",
-        reserveBullet4: "<strong>Reserve rozeti:</strong> Hesabında görünür, öncelikli destek dahil.",
-        reserveHaveKey: "Zaten bir aktivasyon kodun var mı?",
-        reserveActivateBtn: "Aktive Et",
-        reserveActiveHeading: "Reserve Üyeliğiniz Aktif!",
-        reserveActiveDesc: "Tüm ayrıcalıklar, gizli kokteyller ve reklamsız deneyim bu cihazda devrede.",
-        reserveActiveNote: "Keyifli akşamlar dileriz. Tezgâhın kontrolü sizde!",
-        reserveDeactivateBtn: "Bu cihazdan üyeliği kaldır",
-        authH3: "BARMEN KULÜBÜ",
-        authDesc: "Google hesabınla bağlan, bar dolabını ve VIP ayrıcalıklarını tüm cihazlarına eşitle.",
-        authBullet1: "<strong class=\"text-white\">Bulut Senkronizasyonu:</strong> Favori kokteyllerin, bar dolabın ve tariflerin asla silinmez.",
-        authBullet2: "<strong class=\"text-white\">Çoklu Cihaz:</strong> Telefondan veya bilgisayardan açtığında tüm seçimlerin anında karşında.",
-        authBullet3: "<strong class=\"text-white\">Tek Kullanımlık Lisans Koruma:</strong> Satın aldığın Shopier kodun hesabına mühürlenir.",
-        authGuestBtn: "Veya Misafir Barmen Olarak Devam Et",
-        authSyncTitle: "Bulut Senkronizasyonu",
-        authSyncActive: "● Devrede",
-        authSyncDesc: "Favorileriniz, bar dolabınız ve özel tarifleriniz Google hesabınızla güvenle eşitleniyor.",
-        authLastSyncLabel: "Son Eşitleme:",
-        authSyncNowBtn: "Şimdi Eşitle ⟳",
-        authLinkTitle: "Shopier Kodunu Hesabına Bağla",
-        authLinkDesc: "Shopier'dan aldığın aktivasyon anahtarını hesabına mühürle; tüm cihazlarında kod yazmadan VIP ol.",
-        authLinkBtn: "Bağla",
-        authLogoutBtn: "Hesaptan Çıkış Yap",
         supportTitle: "Bar Cepte’ye destek",
-        supportDesc: "Destek sayfamız henüz hazır değil. Bağlantı doğrulandığında buradan güvenle ulaşabileceksiniz. İlginiz için teşekkür ederiz.",
+        supportDesc: "Destek sayfamız henüz hazır değil. Bağlantı doğrulandığında buradan güvenle ulaşabileceksin. İlgin için teşekkür ederiz.",
         supportClose: "Tamam"
     },
     en: {
@@ -238,24 +213,24 @@ const I18N = {
         exploreDrinks: 'Recipes',
         homePage: 'Home',
         ingredientsPage: 'My Ingredients',
-        kitchen: 'Kitchen',
         favorites: 'Favorites',
         addRecipe: '+ Add Recipe',
         myRecipes: 'My Recipes',
         shopping: 'Shopping List',
         backup: 'Backup & Sync',
         heroEyebrow: 'YOUR HOME BAR, ONE STEP AWAY',
-        shortcutTiles: [['My Ingredients', 'Pick what you have'], ['Recipes', 'Search, filter, explore'], ['Favorites', 'Your saved drinks'], ['AI Bartender', 'Suggestions for you']],
+        shortcutTiles: [['My Ingredients', 'Pick what you have'], ['Recipes', 'Search, filter, explore'], ['Favorites', 'Your saved drinks']],
         ingredientsEyebrow: 'MY INGREDIENTS',
         ingredientsHeading: "What's in your bar?",
         ingredientsAside: 'Pick what you have and recipes adapt to you.',
         seeRecipes: 'See recipes',
-        dailyCocktail: "TODAY'S COCKTAIL",
+        dailyCocktail: "Today's cocktail",
         openRecipe: 'Open recipe',
         moreTabs: 'More',
         heroHeading: 'Tonight, you\'re the bartender.',
         heroDesc: 'Pick the bottles you have; see what you can make now and what is missing.',
         heroBuildBar: 'Build My Bar',
+        heroAddIngredients: 'Add ingredients',
         heroSurprise: 'Surprise Me',
         heroNote: '<span class="status-dot"></span> Alcoholic & non-alcoholic recipes <span class="note-divider"></span> Crafted for your taste',
         heroCaptionSpan: 'POCKET BAR SELECTION',
@@ -287,6 +262,7 @@ const I18N = {
         readyTitle: 'Ready to Make Right Now',
         missingTitle: 'Almost Ready (Missing 1-4)',
         missingSearchTitle: 'Search Results (Missing Ingredients)',
+        readyFavTitle: 'Favorites (Ready)',
         missingFavTitle: 'Favorites (Missing Ingredients)',
         emptyDiscovery: 'Select ingredients above or search by cocktail name to discover drinks.',
         noSelectedIng: 'No ingredients selected yet.',
@@ -315,22 +291,22 @@ const I18N = {
         availableCocktails: 'Available Cocktails',
         ingredientsInBar: 'Ingredients in Your Bar:',
         emptyBarBtn: 'Empty Bar',
-        affiliateLabel: 'STAFF PICK',
+        affiliateLabel: 'Suggested',
         affiliateTitle: 'Stainless Steel Cocktail Shaker Set',
         affiliateDesc: 'Essential bar tools for crafting premium cocktails at home',
         affiliateBtn: 'View',
         footerTitle: 'Pocket Bar — Smart Home Bar & Cocktail Assistant',
         footerBarware: 'Bar Tools & Equipment',
-        footerPrivacy: 'Privacy & 21+ Notice',
+        footerPrivacy: 'Privacy & 18+ Notice',
         footer18Title: 'Legal notice and responsible drinking',
-        footer18Text: 'All cocktail recipes and contents in Pocket Bar are strictly intended for adults of legal drinking age (21+ in the US). Please enjoy responsibly and in moderation.',
+        footer18Text: 'All cocktail recipes and contents in Pocket Bar are intended only for adults aged 18 and over (21 and over in the US). Please enjoy responsibly and in moderation.',
         emptyBarDesc: "No ingredients in your bar yet. Select ingredients from 'Explore Drinks' or 'Kitchen' tab.",
         alcoholsLiquors: "Spirits & Liqueurs",
         kitchenMixers: "Kitchen & Mixers",
         emptyShoppingList: "Your shopping list is empty. Add missing items from recipe cards.",
         bought: "Got It",
         remove: "Delete",
-        noCustomRecipes: "No custom recipes added yet. Tap '+ Add Recipe' to create one.",
+        noCustomRecipes: "No recipes of your own yet. The ones you add stay here.",
         customTitle: "Add Custom Cocktail Recipe",
         myRecipesTitle: "My Custom Recipes",
         shoppingTitle: "Shopping List",
@@ -355,7 +331,7 @@ const I18N = {
         optShot: "Shot Glass",
         optFlute: "Champagne Flute",
         optCopper: "Copper Mug (Mule)",
-        photoLabel: "Cocktail Photo:",
+        photoLabel: "Photo (optional)",
         saveRecipeBtn: "Save Recipe",
         syncOnlineDbNote: "Check for new cocktails from online database:",
         updateTitle: "NEW VERSION AVAILABLE!",
@@ -375,32 +351,6 @@ const I18N = {
         mixPrev: "Previous",
         mixNext: "Next step",
         mixFinish: "Finish",
-        reserveExclusiveClub: "EXCLUSIVE CURATION CLUB",
-        reserveBullet1: "<strong>100% Ad-Free Experience:</strong> Zero ads, pure speed.",
-        reserveBullet2: "<strong>Secret Speakeasy Curation:</strong> Master bartenders' signature cocktails & syrup guides.",
-        reserveBullet3: "<strong>Party & Batch Calculator:</strong> Exact ingredient scaling for 10-50 guests.",
-        reserveBullet4: "<strong>Reserve badge:</strong> Shown on your account, with priority support.",
-        reserveHaveKey: "Already have an activation code?",
-        reserveActivateBtn: "Activate",
-        reserveActiveHeading: "Your Reserve Membership is Active!",
-        reserveActiveDesc: "All privileges, secret cocktails, and ad-free experience are active on this device.",
-        reserveActiveNote: "Enjoy your evening. You run the bar tonight!",
-        reserveDeactivateBtn: "Remove membership from this device",
-        authH3: "BARTENDER CLUB",
-        authDesc: "Connect with your Google account to sync your bar cabinet and VIP privileges across all devices.",
-        authBullet1: "<strong class=\"text-white\">Cloud Sync:</strong> Your favorite cocktails, home bar cabinet, and recipes are safely stored.",
-        authBullet2: "<strong class=\"text-white\">Multi-Device:</strong> Instantly access all your ingredients and drinks on phone, tablet, or PC.",
-        authBullet3: "<strong class=\"text-white\">Protected VIP License:</strong> Your purchased VIP code is permanently sealed to your account.",
-        authGuestBtn: "Or Continue as Guest Bartender",
-        authSyncTitle: "Cloud Sync",
-        authSyncActive: "● Active",
-        authSyncDesc: "Your favorites, bar cabinet, and custom recipes are securely synced with your Google account.",
-        authLastSyncLabel: "Last Synced:",
-        authSyncNowBtn: "Sync Now ⟳",
-        authLinkTitle: "Link License Key to Account",
-        authLinkDesc: "Seal your activation key to your account; enjoy VIP status across all devices without re-typing codes.",
-        authLinkBtn: "Link",
-        authLogoutBtn: "Sign Out",
         supportTitle: "Support Pocket Bar",
         supportDesc: "Our support page is being updated. You will be able to access verified support links shortly. Thank you for your support.",
         supportClose: "OK"
@@ -408,6 +358,43 @@ const I18N = {
 };
 
 let popularIngredients = [...baseIngredients];
+// Accounts and memberships were removed. Runs once: clears their leftovers and, when nobody was signed in and a
+// signed-out account's backup is the only data here, brings it back so nobody loses a bar by having logged out.
+(function retireLegacyAccounts() {
+    const DONE = 'barcepte_accounts_retired';
+    try {
+        if (localStorage.getItem(DONE)) return;
+        // Another person's backup must never appear in a signed-in user's empty bar.
+        const signedIn = Boolean(localStorage.getItem('barcepte_auth_user'));
+        ['barcepte_auth_user', 'barcepte_claimed_licenses', 'barcepte_device_id', 'barcepte_data_owner', 'barcepte_reserve_license',
+            'barcepte_reserve_currency', 'barcepte_reserve_active', 'barcepte_reserve_plan', 'barcepte_reserve_expires_at'].forEach(key => localStorage.removeItem(key));
+        const backups = Object.keys(localStorage).filter(key => key.startsWith('barcepte_cloud_data_'));
+        const lists = { favorites: 'favoriteCocktails', customs: 'customRecipes', shopping: 'shoppingList', selected: 'selectedIngredients' };
+        const listsEmpty = Object.values(lists).every(key => ['[]', null].includes(localStorage.getItem(key)));
+        if (!signedIn && listsEmpty && backups.length === 1) {
+            const data = BarSecurity.backup(JSON.parse(localStorage.getItem(backups[0])).data);
+            const keys = { ...lists, preferences: 'personalPreferences', history: 'preparationHistory', inventory: 'barInventory' };
+            const previous = {};
+            let complete = true;
+            try {
+                for (const [field, value] of Object.entries(data)) {
+                    const key = keys[field], current = localStorage.getItem(key), next = JSON.stringify(value);
+                    if (current === next) continue;
+                    if (current !== null && current !== '[]') { complete = false; continue; } // newer local data wins
+                    previous[key] = current;
+                    localStorage.setItem(key, next);
+                }
+            } catch (error) {
+                for (const [key, value] of Object.entries(previous)) {
+                    if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value);
+                }
+                throw error;
+            }
+            if (complete) localStorage.removeItem(backups[0]);
+        }
+        localStorage.setItem(DONE, '1');
+    } catch { /* Storage blocked or full, or a damaged backup: start with what is there and keep the backup. */ }
+})();
 let selectedIngredients = BarSecurity.readStored('selectedIngredients', BarSecurity.stringList);
 let favoriteCocktails = BarSecurity.readStored('favoriteCocktails', BarSecurity.stringList);
 let customRecipes = BarSecurity.readStored('customRecipes', BarSecurity.recipes);
@@ -691,6 +678,8 @@ function safeImageSrc(src) {
 }
 
 // Bardak Tipi Sözlüğü
+const categoryTranslations = { 'Ordinary Drink': 'Klasik kokteyl', Cocktail: 'Kokteyl', Shot: 'Shot', 'Punch / Party Drink': 'Parti içkisi', 'Other / Unknown': 'Diğer',
+    'Coffee / Tea': 'Kahve / çay', Shake: 'Shake', Beer: 'Bira', 'Soft Drink': 'Alkolsüz içecek', 'Homemade Liqueur': 'Ev yapımı likör', Cocoa: 'Kakao' };
 const glassTranslations = {
     "highball glass": "Uzun Bardak (Highball)",
     "cocktail glass": "Martini Kadehi",
@@ -1301,7 +1290,7 @@ async function toggleWakeLock() {
             wakeLock = null;
         }
     } else {
-        alert(currentLang === 'en' ? "Your browser does not support Screen Wake Lock API." : "Tarayıcınız Ekran Uyanık Tutma (Screen Wake Lock) API'sini desteklemiyor.");
+        alert(currentLang === 'en' ? "Your browser does not support Screen Wake Lock API." : "Tarayıcın ekranı açık tutmayı desteklemiyor.");
     }
 }
 
@@ -1564,13 +1553,56 @@ function enableIngredientWheelScroll() {
 }
 enableIngredientWheelScroll();
 
+// Back walks through the visited pages. Anything opened on top of a page closes first.
+let shownPage = 'home';
+function rememberPage(page) {
+    if (page === shownPage) return;
+    // A shared recipe link is used up once opened; keeping its hash would reopen the recipe on the way back.
+    history.replaceState({ page: shownPage, y: window.scrollY }, '', location.pathname + location.search);
+    history.pushState({ page }, '', location.pathname + location.search);
+    shownPage = page;
+}
+function closeTopLayer() {
+    const isOpen = id => !(document.getElementById(id)?.classList.contains('hidden') ?? true);
+    const dialog = document.querySelector('dialog[open]');
+    if (dialog) {
+        if (dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close();
+    } else if (isOpen('shaker-timer-modal')) closeTimerModal();
+    else if (isOpen('mix-mode-modal')) closeMixMode();
+    else if (isOpen('update-modal')) closeUpdateModal();
+    else {
+        const card = document.querySelector('.cocktail-card:has(.details-section.open) .toggle-icon');
+        if (!card) return false;
+        card.click();
+    }
+    return true;
+}
+window.addEventListener('popstate', event => {
+    const page = event.state?.page;
+    if (!page || page === shownPage) return;
+    // Stay on this page: undo the step instead of adding an entry, which browsers may skip.
+    if (closeTopLayer()) { history.forward(); return; }
+    shownPage = page;
+    switchTab(page);
+    window.scrollTo({ top: event.state.y || 0, behavior: 'instant' });
+});
+history.replaceState({ page: shownPage }, '');
+
 function switchTab(tab) {
     // "home" and "ingredients" are pages of the cocktail explorer; data logic keeps using the "alkol" tab.
     const page = tab;
+    rememberPage(page);
     track('tab', page);
     if (tab === 'home' || tab === 'ingredients') tab = 'alkol';
     currentTab = tab;
-    ['tab-home', 'tab-ingredients', 'tab-bar', 'tab-alkol', 'tab-mutfak', 'tab-favorites', 'tab-custom', 'tab-my-recipes', 'tab-shop', 'tab-sync', 'tab-ai'].forEach(t => {
+    // Favourites-only belongs to its own page. Leaving it must not keep hiding recipes on Home, My Bar or in the counts.
+    const leavingFavorites = onlyFavoritesFilter && tab !== 'favorites';
+    onlyFavoritesFilter = tab === 'favorites';
+    if (leavingFavorites) {
+        updateFavoritesFilterUI();
+        if (page !== 'alkol') filterCocktails();
+    }
+    ['tab-home', 'tab-ingredients', 'tab-bar', 'tab-alkol', 'tab-favorites', 'tab-custom', 'tab-my-recipes', 'tab-shop', 'tab-sync'].forEach(t => {
         const el = document.getElementById(t);
         if(el) {
             el.className = "text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white";
@@ -1583,7 +1615,7 @@ function switchTab(tab) {
         activeTab.className = "bg-amber-500/15 text-amber-400 border border-amber-500/30 py-1.5 px-3 rounded-xl shrink-0 transition-all font-bold";
         activeTab.setAttribute('aria-current', 'page');
     }
-    const showsRecipes = ['alkol', 'mutfak', 'favorites'].includes(page);
+    const showsRecipes = ['alkol', 'favorites'].includes(page);
     document.getElementById('editorial-hero')?.classList.toggle('hidden', page !== 'home');
     document.getElementById('home-shortcuts')?.classList.toggle('hidden', page !== 'home');
     document.getElementById('discovery-controls')?.classList.toggle('hidden', !showsRecipes);
@@ -1591,20 +1623,11 @@ function switchTab(tab) {
         document.getElementById('smart-recommendation-banner')?.classList.add('hidden');
     }
 
-    const sections = ['bar-dashboard', 'ingredients-section', 'custom-recipe-panel', 'my-recipes-panel', 'shopping-list-panel', 'sync-panel', 'ai-assistant-panel', 'recipes-display-sections'];
+    const sections = ['bar-dashboard', 'ingredients-section', 'custom-recipe-panel', 'my-recipes-panel', 'shopping-list-panel', 'sync-panel', 'recipes-display-sections'];
     sections.forEach(id => {
         const el = document.getElementById(id);
         if(el) el.classList.add('hidden');
     });
-
-    const subcatsEl = document.getElementById('kitchen-subcategories');
-    if (subcatsEl) {
-        if (page === 'mutfak') {
-            subcatsEl.classList.remove('hidden');
-        } else {
-            subcatsEl.classList.add('hidden');
-        }
-    }
 
     const alcSubcatsEl = document.getElementById('alcohol-subcategories');
     if (alcSubcatsEl) {
@@ -1615,10 +1638,7 @@ function switchTab(tab) {
         }
     }
 
-    if (tab === 'ai') {
-        document.getElementById('ai-assistant-panel')?.classList.remove('hidden');
-        window.BarAI?.onOpen();
-    } else if (tab === 'bar') { 
+    if (tab === 'bar') { 
         document.getElementById('bar-dashboard').classList.remove('hidden'); 
         renderDashboard(); 
     } else if (tab === 'custom') {
@@ -1632,17 +1652,14 @@ function switchTab(tab) {
     } else if (tab === 'sync') {
         document.getElementById('sync-panel').classList.remove('hidden');
     } else if (tab === 'favorites') {
-        onlyFavoritesFilter = true;
         document.getElementById('recipes-display-sections').classList.remove('hidden');
         updateFavoritesFilterUI();
         filterCocktails();
     } else {
-        onlyFavoritesFilter = false;
-        // Ingredient shelf: "ingredients" page and kitchen tab. Recipes: "alkol" and kitchen tab.
-        if (page === 'ingredients' || page === 'mutfak') {
+        if (page === 'ingredients') {
             document.getElementById('ingredients-section').classList.remove('hidden');
         }
-        if (page === 'alkol' || page === 'mutfak') {
+        if (page === 'alkol') {
             document.getElementById('recipes-display-sections').classList.remove('hidden');
         }
         if (page !== 'home') {
@@ -1670,7 +1687,7 @@ function setKitchenSubCategory(subCat, btnEl) {
 }
 
 function matchesKitchenSubCategory(ing) {
-    if (currentTab !== 'mutfak' || currentKitchenSubCat === 'all') return true;
+    if (currentAlcoholSubCat !== 'mutfak' || currentKitchenSubCat === 'all') return true;
     const lower = (ing.id + ' ' + ing.name).toLowerCase();
     if (currentKitchenSubCat === 'meyve') {
         return /(lemon|lime|orange|grapefruit|apple|cranberry|pineapple|juice|cherry|peach|apricot|fruit|limon|portakal|elma|kızılcık|ananas|meyve|greyfurt|çilek|vişne|şeftali)/i.test(lower);
@@ -1710,7 +1727,7 @@ function setAlcoholSubCategory(subCat, btnEl) {
 function wordPattern(words) {
     return new RegExp(`(?<![a-zçğıöşü])(${words})(?![a-zçğıöşü])`, 'i');
 }
-const ALCOHOL_WORDS = wordPattern('vodka|rum|gin|tequila|mezcal|pisco|whiske?y|whisky|bourbon|scotch|brandy|cognac|liqueur|schnapps|amaretto|aperol|campari|vermouth|triple sec|sambuca|absinthe|wine|champagne|prosecco|beer|ale|stout|cider|sherry|port|sake|everclear|firewater|rumple minze|jägermeister|jagermeister|goldschlager|apfelkorn|advocaat|southern comfort|yukon jack|rakı|raki|votka|cin|rom|viski|konyak|likör|bira|şarap|şampanya');
+const ALCOHOL_WORDS = wordPattern('vodka|rum|gin|tequila|mezcal|pisco|whiske?y|whisky|bourbon|scotch|brandy|cognac|liqueur|schnapps|amaretto|aperol|campari|vermouth|triple sec|sambuca|absinthe|wine|champagne|prosecco|beer|ale|stout|cider|sherry|port|sake|everclear|firewater|rumple minze|jägermeister|jagermeister|goldschlager|apfelkorn|advocaat|southern comfort|yukon jack|rakı|raki|votka|cin|rom|viski|konyak|likör|bira|şarap|şampanya|absolut|amaro|anis|anisette|applejack|bacardi|baileys|irish cream|benedictine|cachaca|cachaça|cherry heering|cointreau|corona|lager|cr[eè]me de [a-z]+|crown royal|curacao|curaçao|drambuie|dubonnet|frangelico|galliano|grain alcohol|grand marnier|chartreuse|hot damn|jack daniels?|jim beam|johnnie walker|wild turkey|kahlua|lillet|ouzo|passoa|pernod|pisang ambon|ricard|st\\.? germain|tia maria|zima');
 const NON_ALCOHOLIC = /ginger (ale|beer)|root beer|alkolsüz|non-alcoholic|syrup|şurup/i;
 function isAlcoholicIngredientName(name) {
     const lower = String(name || '').toLowerCase();
@@ -1718,11 +1735,11 @@ function isAlcoholicIngredientName(name) {
 }
 const ALC_GROUPS = [
     // Flavoured brandies (peach, apricot, blackberry, cherry…) are liqueurs, so liqueurs are checked first.
-    ['likor-aperitif', wordPattern('liqueur|likör|likörü|schnapps|triple sec|cointreau|curacao|curaçao|amaretto|campari|aperol|kahlua|baileys|sambuca|ouzo|absinthe|chartreuse|drambuie|frangelico|galliano|midori|malibu|passoa|(?:apricot|peach|blackberry|cherry|coffee|apple) brandy')],
-    ['votka-cin', wordPattern('vodka|votka|gin|cin')],
-    ['viski-konyak', wordPattern('whiske?y|whisky|bourbon|scotch|rye|viski|viskisi|brandy|cognac|konyak|brendi|pisco')],
-    ['tekila-rom', wordPattern('tequila|tekila|mezcal|rum|rom|cachaca|cachaça')],
-    ['sarap-bira', wordPattern('wine|şarap|vermouth|vermut|champagne|prosecco|şampanya|beer|bira|ale|stout|cider')]
+    ['likor-aperitif', wordPattern('liqueur|likör|likörü|schnapps|triple sec|cointreau|curacao|curaçao|amaretto|campari|aperol|kahlua|baileys|sambuca|ouzo|absinthe|chartreuse|drambuie|frangelico|galliano|midori|malibu|passoa|amaro|anis|anisette|irish cream|benedictine|cherry heering|cr[eè]me de [a-z]+|grand marnier|hot damn|pernod|pisang ambon|ricard|st\\.? germain|tia maria|(?:apricot|peach|blackberry|cherry|coffee|apple) brandy')],
+    ['votka-cin', wordPattern('vodka|votka|gin|cin|absolut')],
+    ['viski-konyak', wordPattern('whiske?y|whisky|bourbon|scotch|rye|viski|viskisi|brandy|cognac|konyak|brendi|pisco|applejack|crown royal|jack daniels?|jim beam|johnnie walker|wild turkey')],
+    ['tekila-rom', wordPattern('tequila|tekila|mezcal|rum|rom|cachaca|cachaça|bacardi')],
+    ['sarap-bira', wordPattern('wine|şarap|vermouth|vermut|champagne|prosecco|şampanya|beer|bira|ale|stout|cider|lager|corona|lillet|dubonnet')]
 ];
 function getAlcoholGroup(ing) {
     if (ing.cat === 'mutfak') return 'mutfak';
@@ -1837,7 +1854,7 @@ function renderDashboard() {
                                 return `
                                     <span class="bg-slate-900/90 text-amber-300 border border-amber-500/20 px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-2 font-medium break-words text-xs">
                                         <span><i class="bci bci-bottle" aria-hidden="true"></i> ${escapeHTML(ingDisplayName)} <span class="text-[10px] text-amber-400/70 font-semibold">(${escapeHTML(grpLabel)})</span></span>
-                                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-amber-400/60 hover:text-rose-400 font-bold text-xs ml-0.5 hover:scale-110 transition-transform" title="${titleLabel}"><i class="bci bci-x" aria-hidden="true"></i></button>
+                                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-amber-400/60 hover:text-rose-400 font-bold text-xs ml-0.5 hover:scale-110 transition-transform" title="${titleLabel}" aria-label="${escapeHTML(ingDisplayName)}: ${titleLabel}"><i class="bci bci-x" aria-hidden="true"></i></button>
                                     </span>
                                 `;
                             }).join('')}
@@ -1859,7 +1876,7 @@ function renderDashboard() {
                                 return `
                                     <span class="bg-slate-900/90 text-emerald-300 border border-emerald-500/20 px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-2 font-medium break-words text-xs">
                                         <span><i class="bci bci-citrus" aria-hidden="true"></i> ${escapeHTML(ingDisplayName)}</span>
-                                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-emerald-400/60 hover:text-rose-400 font-bold text-xs ml-0.5 hover:scale-110 transition-transform" title="${titleLabel}"><i class="bci bci-x" aria-hidden="true"></i></button>
+                                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-emerald-400/60 hover:text-rose-400 font-bold text-xs ml-0.5 hover:scale-110 transition-transform" title="${titleLabel}" aria-label="${escapeHTML(ingDisplayName)}: ${titleLabel}"><i class="bci bci-x" aria-hidden="true"></i></button>
                                     </span>
                                 `;
                             }).join('')}
@@ -1953,10 +1970,25 @@ function matchesVibeFilter(d) {
     }
 }
 
+function updateHeroAction() {
+    const button = document.getElementById('hero-build-bar');
+    if (button) button.textContent = selectedIngredients.length ? I18N[currentLang].heroAddIngredients : I18N[currentLang].heroBuildBar;
+}
+
+// Phones show the bar as one scrolling line; the toggle wraps it into the full list.
+function updateTrayToggle() {
+    const button = document.getElementById('btn-tray-toggle');
+    if (!button) return;
+    const open = document.getElementById('selected-ingredients-tray').classList.contains('is-open');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? (currentLang === 'en' ? 'Show less' : 'Daralt') : (currentLang === 'en' ? 'Show all' : 'Tümünü gör');
+}
+
 function renderIngredients() {
     const container = document.getElementById('ingredients-container');
     if (!container) return;
     container.innerHTML = '';
+    updateHeroAction();
     const summary = document.getElementById('selection-summary');
     if (summary) {
         if (selectedIngredients.length) {
@@ -1994,8 +2026,9 @@ function renderIngredients() {
             badgeCount.textContent = selectedIngredients.length;
             const trayLabel = tray.querySelector('.text-amber-400.font-bold');
             if (trayLabel) {
-                trayLabel.innerHTML = `<span><i class="bci bci-martini" aria-hidden="true"></i></span> ${currentLang === 'en' ? 'Ingredients in Your Bar' : 'Barındaki Malzemeler'} (<span id="selected-badge-count">${selectedIngredients.length}</span>)`;
+                trayLabel.innerHTML = `<span><i class="bci bci-martini" aria-hidden="true"></i></span> <span>${currentLang === 'en' ? 'Ingredients in Your Bar' : 'Barındaki Malzemeler'} (<span id="selected-badge-count">${selectedIngredients.length}</span>)</span>`;
             }
+            updateTrayToggle();
             const clearAllBtn = tray.querySelector('[data-action="clear-all-ingredients"]');
             if (clearAllBtn) {
                 clearAllBtn.innerHTML = `<span><i class="bci bci-trash" aria-hidden="true"></i></span> ${currentLang === 'en' ? 'Empty bar' : 'Barı boşalt'}`;
@@ -2009,7 +2042,7 @@ function renderIngredients() {
                 return `
                     <span class="inline-flex items-center gap-1.5 bg-amber-500/15 text-amber-200 border border-amber-500/35 px-2.5 py-1 rounded-xl text-xs font-semibold shadow-sm transition-all hover:border-amber-400">
                         <span>${escapeHTML(name)}</span>
-                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-amber-400/80 hover:text-rose-400 font-bold ml-1 text-xs w-4 h-4 flex items-center justify-center rounded-full hover:bg-white/10" title="${currentLang === 'en' ? 'Remove from Bar' : 'Barından Çıkar'}"><i class="bci bci-x" aria-hidden="true"></i></button>
+                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-amber-400/80 hover:text-rose-400 font-bold ml-1 text-xs w-4 h-4 flex items-center justify-center rounded-full hover:bg-white/10" title="${currentLang === 'en' ? 'Remove from Bar' : 'Barından Çıkar'}" aria-label="${escapeHTML(name)}: ${currentLang === 'en' ? 'Remove from Bar' : 'Barından Çıkar'}"><i class="bci bci-x" aria-hidden="true"></i></button>
                     </span>
                 `;
             }).join('');
@@ -2031,7 +2064,7 @@ function renderIngredients() {
         alcSubcatsEl.classList.toggle('hidden', !!searchVal || currentTab !== 'alkol');
     }
     if (kitchenSubcatsEl) {
-        kitchenSubcatsEl.classList.toggle('hidden', !!searchVal || currentTab !== 'mutfak');
+        kitchenSubcatsEl.classList.toggle('hidden', !!searchVal || currentTab !== 'alkol' || currentAlcoholSubCat !== 'mutfak');
     }
     
     const filtered = popularIngredients
@@ -2052,14 +2085,11 @@ function renderIngredients() {
             }
             if (currentTab === 'alkol') {
                 if (currentAlcoholSubCat === 'mutfak') {
-                    if (i.cat !== 'mutfak') return false;
+                    if (i.cat !== 'mutfak' || !matchesKitchenSubCategory(i)) return false;
                 } else {
                     if (i.cat !== 'alkol') return false;
                     if (!matchesAlcoholSubCategory(i)) return false;
                 }
-            } else if (currentTab === 'mutfak') {
-                if (i.cat !== 'mutfak') return false;
-                if (!matchesKitchenSubCategory(i)) return false;
             } else if (i.cat !== currentTab) {
                 return false;
             }
@@ -2099,7 +2129,7 @@ function renderIngredients() {
             noResult.innerHTML = `
                 <span class="text-2xl"><i class="bci bci-search" aria-hidden="true"></i></span>
                 <p class="font-medium text-slate-300">"${escapeHTML(searchVal)}" ${currentLang === 'en' ? 'no matching ingredients found.' : 'ile eşleşen malzeme bulunamadı.'}</p>
-                <p class="text-[11px] text-slate-500">${currentLang === 'en' ? 'Try searching in Turkish or English (e.g. mint, limon, rom)' : 'Türkçe veya İngilizce isim deneyebilirsiniz (örn: nane, limon, rom)'}</p>
+                <p class="text-[11px] text-slate-500">${currentLang === 'en' ? 'Try searching in Turkish or English (e.g. mint, limon, rom)' : 'Türkçe veya İngilizce isim deneyebilirsin (örn: nane, limon, rom)'}</p>
             `;
         } else {
             noResult.innerHTML = `
@@ -2764,7 +2794,10 @@ function openMixMode(drinkId, servings = 1) {
 
     const titleEl = document.getElementById('mix-modal-title');
     const subtitleEl = document.getElementById('mix-modal-subtitle');
-    if (titleEl) titleEl.textContent = d.strDrink;
+    if (titleEl) {
+        titleEl.textContent = d.strDrink;
+        titleEl.lang = d.isCustom ? currentLang : 'en';
+    }
     if (subtitleEl) subtitleEl.textContent = `${glass} • ${getTasteLabel(d.computedTaste)}`;
     renderMixStep();
 
@@ -3273,7 +3306,7 @@ function filterCocktails() {
 
     const readySectionH2 = document.querySelector('#ready-section h2');
     if (readySectionH2) {
-        readySectionH2.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> ${I18N[currentLang].readyTitle} <span id="count-ready" class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20 font-bold">${readyMatches.length}</span>`;
+        readySectionH2.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> ${onlyFavoritesFilter ? I18N[currentLang].readyFavTitle : I18N[currentLang].readyTitle} <span id="count-ready" class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20 font-bold">${readyMatches.length}</span>`;
     }
 
     const titleMissing = document.getElementById('title-missing');
@@ -3307,7 +3340,10 @@ function filterCocktails() {
 
     // With no search or filter active, an empty list means the bar is too small, not that filters hid everything.
     const filtersActive = Boolean(cocktailSearch) || onlyFavoritesFilter || currentVibeFilter !== 'all' || tasteFilter !== 'all' || alcoholFilter !== 'all';
-    renderLists(readyMatches, readyContainer, false, filtersActive ? '' : emptyBarHtml('ready', missingMatches.length));
+    const otherFilters = Boolean(cocktailSearch) || currentVibeFilter !== 'all' || tasteFilter !== 'all' || alcoholFilter !== 'all';
+    const plainFavorites = onlyFavoritesFilter && !otherFilters;
+    if (plainFavorites) document.getElementById('missing-section')?.classList.toggle('hidden', !missingMatches.length);
+    renderLists(readyMatches, readyContainer, false, plainFavorites ? emptyFavoritesHtml(missingMatches.length) : filtersActive ? '' : emptyBarHtml('ready', missingMatches.length));
     renderLists(missingMatches, missingContainer, true, filtersActive ? '' : emptyBarHtml('missing', 0));
     
     updateSmartAdvice(missingMatches);
@@ -3346,7 +3382,7 @@ function renderHomeBar(readyMatches, missingMatches) {
         const status = ready ? (en ? 'Ready' : 'Hazır') : `${en ? 'Missing' : 'Eksik'}: ${x.missing.map(ingName).join(', ')}`;
         const thumb = x.drink.strDrinkThumb && safeImageSrc(x.drink.strDrinkThumb)
             ? `<img class="coaster-photo" src="${escapeHTML(BarSecurity.displayImage(x.drink.strDrinkThumb))}" alt="" loading="lazy" decoding="async" data-image-fallback>` : '';
-        return `<li><button type="button" class="coaster${ready ? ' is-ready' : ''}${thumb ? ' has-photo' : ''}" data-home-drink="${i}">${thumb}<span class="coaster-name">${escapeHTML(x.drink.strDrink)}</span><span class="coaster-status">${status}</span>${ready ? '<span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : ''}</button></li>`;
+        return `<li><button type="button" class="coaster${ready ? ' is-ready' : ''}${thumb ? ' has-photo' : ''}" data-home-drink="${i}">${thumb}<span class="coaster-name"${x.drink.isCustom ? '' : ' lang="en"'}>${escapeHTML(x.drink.strDrink)}</span><span class="coaster-status">${status}</span>${ready ? '<span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : ''}</button></li>`;
     }).join('');
     const striker = best ? `<div class="home-striker"><p><span class="match">+${best[1]}</span> ${en
             ? `Add <b>${ingName(best[0])}</b> to unlock ${best[1] === 1 ? 'one more cocktail' : `${best[1]} more cocktails`}`
@@ -3373,7 +3409,7 @@ function renderMyRecipes() {
     if (!container) return;
     
     if (customRecipes.length === 0) {
-        container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-xs">${I18N[currentLang].noCustomRecipes}</div>`;
+        container.innerHTML = `<div class="empty-state col-span-full">${I18N[currentLang].noCustomRecipes}<button type="button" data-action="add-recipe" class="text-action">${currentLang === 'en' ? 'Add a recipe' : 'Tarif ekle'}</button></div>`;
         return;
     }
     
@@ -3471,7 +3507,7 @@ function createCocktailCardElement(item, isMissingList) {
                 ? `<img src="${escapeHTML(BarSecurity.displayImage(d.strDrinkThumb))}" class="w-full h-40 object-contain bg-black/30 rounded-2xl mb-3 shadow-inner" loading="lazy" data-image-fallback>`
                 : `<div class="w-full h-40 bg-black/30 rounded-2xl mb-3 flex items-center justify-center text-slate-600"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8-7-8ZM12 12v7M8 20h8"/></svg></div>`}
             
-            <button data-action="favorite" data-value="${escapeHTML(drinkIdEncoded)}" class="pill-btn absolute top-6 right-6 bg-slate-950/80 p-2 rounded-full border border-white/10 text-sm z-10 shadow-lg hover:border-rose-500/50" aria-pressed="${isFav ? 'true' : 'false'}">${isFav ? '<i class="bci bci-heart-fill" aria-hidden="true"></i>' : '<i class="bci bci-heart" aria-hidden="true"></i>'}</button>
+            <button data-action="favorite" data-value="${escapeHTML(drinkIdEncoded)}" class="pill-btn absolute top-6 right-6 bg-slate-950/80 p-2 rounded-full border border-white/10 text-sm z-10 shadow-lg hover:border-rose-500/50" aria-label="${currentLang === 'en' ? 'Favorite' : 'Favori'}: ${safeDrinkName}" aria-pressed="${isFav ? 'true' : 'false'}">${isFav ? '<i class="bci bci-heart-fill" aria-hidden="true"></i>' : '<i class="bci bci-heart" aria-hidden="true"></i>'}</button>
             
             ${d.isCustom ? `
             <button data-action="share" data-value="${escapeHTML(drinkIdEncoded)}" class="pill-btn absolute top-6 left-6 bg-slate-950/80 p-2 rounded-full border border-white/10 text-sm z-10 shadow-lg hover:border-amber-500"><i class="bci bci-share" aria-hidden="true"></i></button>
@@ -3484,7 +3520,7 @@ function createCocktailCardElement(item, isMissingList) {
                         <span class="text-[10px] font-bold bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-lg border border-amber-500/20 uppercase tracking-wider">${escapeHTML(getTasteLabel(d.computedTaste))}</span>
                         ${abvBadge}
                     </div>
-                    <h3 class="font-extrabold text-white text-base leading-snug break-words hyphens-auto text-title-responsive">${safeDrinkName}</h3>
+                    <h3 class="font-extrabold text-white text-base leading-snug break-words hyphens-auto text-title-responsive"${d.isCustom ? '' : ' lang="en"'}>${safeDrinkName}</h3>
                     <p class="rc-meta">${glassBadge}</p>
                 </div>
                 <span class="text-amber-400 text-xs font-bold toggle-icon shrink-0 pl-1 pt-1">${currentLang === 'en' ? 'Details ▼' : 'Detay ▼'}</span>
@@ -3603,6 +3639,12 @@ function emptyBarHtml(list, missingCount) {
         text = en ? 'Add a few ingredients to see which drinks are close.' : 'Birkaç malzeme ekle; hangi tariflere yaklaştığını burada gör.';
     }
     return `<div class="empty-state col-span-full">${text}${list === 'ready' && missingCount && !emptyBar ? '' : action}</div>`;
+}
+
+function emptyFavoritesHtml(missingCount) {
+    const en = currentLang === 'en';
+    if (missingCount) return `<div class="empty-state col-span-full">${en ? 'None of your favourites are ready with your bar yet.' : 'Favorilerinden barınla hazır olan henüz yok.'}</div>`;
+    return `<div class="empty-state col-span-full">${en ? 'No favourites yet. Tap the heart on a recipe to keep it here.' : 'Henüz favorin yok. Bir tarifin kalbine dokun, burada dursun.'}<button type="button" data-action="show-all-recipes" class="text-action">${en ? 'Browse recipes' : 'Tariflere göz at'}</button></div>`;
 }
 
 function renderLists(items, container, isMissingList, emptyHtml = '') {
@@ -3735,7 +3777,7 @@ function toggleShoppingList(item, event) {
 
 function clearShoppingList() {
     if (shoppingList.length === 0) return;
-    if (confirm(currentLang === 'en' ? "Are you sure you want to clear all items from the shopping list?" : "Alışveriş listesindeki tüm malzemeleri silmek istediğinize emin misiniz?")) {
+    if (confirm(currentLang === 'en' ? "Are you sure you want to clear all items from the shopping list?" : "Alışveriş listesindeki tüm malzemeleri silmek istediğine emin misin?")) {
         shoppingList = [];
         try { localStorage.setItem('shoppingList', JSON.stringify(shoppingList)); } catch(e) {}
         renderShoppingList();
@@ -3746,8 +3788,9 @@ function clearShoppingList() {
 function renderShoppingList() {
     const container = document.getElementById('shopping-list-container');
     if (!container) return;
+    document.querySelector('#shopping-list-panel [data-ui="ui-33"]')?.classList.toggle('hidden', shoppingList.length === 0);
     if (shoppingList.length === 0) {
-        container.innerHTML = `<p class="text-center py-8 text-slate-500 text-xs">${I18N[currentLang].emptyShoppingList}</p>`;
+        container.innerHTML = `<div class="empty-state">${I18N[currentLang].emptyShoppingList}<button type="button" data-action="show-all-recipes" class="text-action">${currentLang === 'en' ? 'Browse recipes' : 'Tariflere göz at'}</button></div>`;
         return;
     }
     container.innerHTML = "";
@@ -3908,14 +3951,14 @@ async function exportUserData() {
         if (input) {
             input.value = encrypted;
             input.select();
-            alert(currentLang === 'en' ? "Backup code written to the box below. You can copy it from there." : "Yedekleme kodu aşağıdaki kutuya yazıldı. Buradan kopyalayabilirsiniz.");
+            alert(currentLang === 'en' ? "Backup code written to the box below. You can copy it from there." : "Yedekleme kodu aşağıdaki kutuya yazıldı. Buradan kopyalayabilirsin.");
         }
     }
 }
 
 async function importUserData() {
     const input = document.getElementById('sync-data-input')?.value.trim();
-    if(!input) return alert(currentLang === 'en' ? "Please paste a valid backup code." : "Lütfen geçerli bir yedekleme kodu yapıştırın.");
+    if(!input) return alert(currentLang === 'en' ? "Please paste a valid backup code." : "Lütfen geçerli bir yedekleme kodu yapıştır.");
     try {
         if (input.length > BarSecurity.MAX_BACKUP_LENGTH) throw new Error('Yedek çok büyük');
         let parsedRaw;
@@ -3972,8 +4015,8 @@ async function importUserData() {
 
 function pickRandomCocktail() {
     const pool = [...customRecipes, ...allCocktails];
-    if (pool.length === 0) return alert(currentLang === 'en' ? "Recipes not loaded yet, please wait." : "Tarifler henüz yüklenmedi, lütfen bekleyin.");
-    openCocktail(pool[Math.floor(Math.random() * pool.length)]);
+    if (pool.length === 0) return alert(currentLang === 'en' ? "Recipes not loaded yet, please wait." : "Tarifler henüz yüklenmedi, biraz bekle.");
+    openCocktail(pool[crypto.getRandomValues(new Uint32Array(1))[0] % pool.length]);
 }
 
 // Same drink for everyone on a given day, from the built-in recipes that have a photo.
@@ -3990,8 +4033,9 @@ function renderDailyCocktail() {
     const t = I18N[currentLang];
     box.querySelector('#home-daily-img').src = BarSecurity.displayImage(drink.strDrinkThumb);
     box.querySelector('#home-daily-title').textContent = drink.strDrink;
-    box.querySelector('#home-daily-meta').textContent = [drink.strGlass, drink.strCategory].filter(Boolean).join(' · ');
-    box.querySelector('#home-daily-eyebrow').textContent = t.dailyCocktail;
+    box.querySelector('#home-daily-meta').textContent = currentLang === 'en'
+        ? [t.dailyCocktail, drink.strGlass, drink.strCategory].filter(Boolean).join(' · ')
+        : [t.dailyCocktail, glassTranslations[(drink.strGlass || '').trim().toLowerCase()] || drink.strGlass, categoryTranslations[drink.strCategory] || drink.strCategory].filter(Boolean).join(' · ');
     box.querySelector('#home-daily-open').textContent = t.openRecipe;
     return true;
 }
@@ -4074,8 +4118,9 @@ function applyLanguage() {
     const t = I18N[currentLang];
     if (!t) return;
 
-    // Document title
+    // Document title and language (the language decides whether CSS uppercases i to I or İ)
     document.title = t.title;
+    document.documentElement.lang = currentLang;
 
     // Brand title in header
     const brandTitle = document.getElementById('brand-title');
@@ -4115,7 +4160,6 @@ function applyLanguage() {
         'tab-ingredients': t.ingredientsPage,
         'tab-bar': t.myBar,
         'tab-alkol': t.exploreDrinks,
-        'tab-mutfak': t.kitchen,
         'tab-favorites': t.favorites,
         'tab-custom': t.addRecipe,
         'tab-my-recipes': t.myRecipes,
@@ -4152,12 +4196,9 @@ function applyLanguage() {
     if (heroHeading) heroHeading.innerHTML = t.heroHeading;
     const heroDesc = document.querySelector('#editorial-hero p');
     if (heroDesc) heroDesc.innerHTML = t.heroDesc;
-    const heroBuildBar = document.getElementById('hero-build-bar');
-    if (heroBuildBar) heroBuildBar.textContent = t.heroBuildBar;
+    updateHeroAction();
     const heroSurprise = document.getElementById('hero-surprise');
     if (heroSurprise) heroSurprise.textContent = t.heroSurprise;
-    const heroBusiness = document.getElementById('hero-business-entry');
-    if (heroBusiness) heroBusiness.textContent = currentLang === 'en' ? 'Run a bar? Open the business panel →' : 'Bir bar mı yönetiyorsun? İşletme panelini aç →';
     const heroNote = document.querySelector('#editorial-hero .hero-note');
     if (heroNote) heroNote.innerHTML = t.heroNote;
     const heroCaption = document.querySelector('#editorial-hero figcaption');
@@ -4296,14 +4337,25 @@ function applyLanguage() {
     }
     const trayLabel = document.querySelector('#selected-ingredients-tray span.text-amber-400');
     if (trayLabel) {
-        trayLabel.innerHTML = `<span><i class="bci bci-martini" aria-hidden="true"></i></span> ${currentLang === 'en' ? 'Ingredients in Your Bar' : 'Barındaki Malzemeler'} (<span id="selected-badge-count">${selectedIngredients.length}</span>)`;
+        trayLabel.innerHTML = `<span><i class="bci bci-martini" aria-hidden="true"></i></span> <span>${currentLang === 'en' ? 'Ingredients in Your Bar' : 'Barındaki Malzemeler'} (<span id="selected-badge-count">${selectedIngredients.length}</span>)</span>`;
     }
 
     // Panels
     const customH2 = document.querySelector('#custom-recipe-panel h2');
     if (customH2) customH2.innerText = t.customTitle;
-    const customNameInput = document.getElementById('custom-name');
-    if (customNameInput) customNameInput.placeholder = currentLang === 'en' ? 'Cocktail Name (e.g., Strawberry Margarita)' : 'Kokteyl Adı (Örn: Çilekli Margarita)';
+    const english = currentLang === 'en';
+    for (const [id, label, example] of [
+        ['custom-name', english ? 'Cocktail name' : 'Kokteylin adı', english ? 'Strawberry Margarita' : 'Çilekli Margarita'],
+        ['custom-alcoholic', english ? 'Type' : 'Tür'],
+        ['custom-glass', english ? 'Glass' : 'Bardak'],
+        ['custom-ingredients', english ? 'Ingredients, separated by commas' : 'Malzemeler (virgülle ayır)', english ? '2 oz Vodka, 1 oz Lemon Juice, Ice' : '50 ml Votka, 25 ml Limon Suyu, Buz'],
+        ['custom-instructions', english ? 'Method' : 'Hazırlanışı', english ? 'Add ice, shake for 15 seconds, strain.' : 'Buzla 15 saniye çalkala, süz.'],
+        ['custom-serving', english ? 'Serving and garnish (optional)' : 'Servis ve süs (isteğe bağlı)', english ? 'Salt rim, lime wedge' : 'Tuzlu kenar, misket limonu dilimi']
+    ]) {
+        const labelEl = document.querySelector(`label[for="${id}"]`), input = document.getElementById(id);
+        if (labelEl) labelEl.textContent = label;
+        if (input && example) input.placeholder = example;
+    }
     const optAlc = document.querySelector('#custom-alcoholic option[value="Alcoholic"]');
     if (optAlc) optAlc.innerText = t.optAlcoholic;
     const optMock = document.querySelector('#custom-alcoholic option[value="Non_Alcoholic"]');
@@ -4320,14 +4372,8 @@ function applyLanguage() {
     if (optFlute) optFlute.innerText = t.optFlute;
     const optCopper = document.querySelector('#custom-glass option[value="Copper Mug"]');
     if (optCopper) optCopper.innerText = t.optCopper;
-    const photoLabel = document.querySelector('#custom-recipe-panel label');
+    const photoLabel = document.querySelector('label[for="custom-image-input"]');
     if (photoLabel) photoLabel.innerText = t.photoLabel;
-    const customIngsInput = document.getElementById('custom-ingredients');
-    if (customIngsInput) customIngsInput.placeholder = currentLang === 'en' ? 'Ingredients (comma separated: 2 oz Vodka, 1 oz Lemon Juice, Ice)' : 'Malzemeler (Virgülle ayırın: 50 ml Votka, 25 ml Limon Suyu, Buz)';
-    const customInstrInput = document.getElementById('custom-instructions');
-    if (customInstrInput) customInstrInput.placeholder = currentLang === 'en' ? 'Preparation Steps (e.g., Add ice to shaker, shake vigorously for 15s...)' : 'Hazırlanış Adımları (Örn: Shaker\'a buz ekleyin, 15 saniye kuvvetlice çalkalayın...)';
-    const customServingInput = document.getElementById('custom-serving');
-    if (customServingInput) customServingInput.placeholder = currentLang === 'en' ? 'Serving & Garnish (e.g., Salt rim and lime wedge)...' : 'Servis & Garnitür Önerisi (Örn: Tuzlu kenar ve misket limonu dilimi ile servis edin)...';
     const saveRecipeBtn = document.querySelector('[data-ui="ui-32"]');
     if (saveRecipeBtn) saveRecipeBtn.innerText = t.saveRecipeBtn;
 
@@ -4355,7 +4401,7 @@ function applyLanguage() {
     if (btnCheckUpdate) btnCheckUpdate.innerHTML = `<span><i class="bci bci-rocket" aria-hidden="true"></i></span> ${t.checkUpdates} (v1.1.0)`;
 
     // Affiliate Card
-    const affLabel = document.querySelector('#affiliate-banner span.tracking-wider');
+    const affLabel = document.querySelector('#affiliate-banner .aff-label');
     if (affLabel) affLabel.innerText = t.affiliateLabel;
     const affTitle = document.querySelector('#affiliate-banner span.font-bold');
     if (affTitle) affTitle.innerText = t.affiliateTitle;
@@ -4397,20 +4443,6 @@ function applyLanguage() {
         btnSupport.title = currentLang === 'en' ? 'Buy the developer a coffee' : 'Geliştiriciye Bir Kahve Ismarla';
         const supSpan = btnSupport.querySelector('span.hidden') || btnSupport.querySelectorAll('span')[1];
         if (supSpan) supSpan.innerText = currentLang === 'en' ? 'Support' : 'Destek Ol';
-    }
-
-    const btnReserve = document.getElementById('btn-open-reserve');
-    if (btnReserve) {
-        btnReserve.title = currentLang === 'en' ? 'Pocket Bar Reserve — Ad-Free & Exclusive Curation' : 'Bar Cepte Reserve — Reklamsız & Özel Seçkiler';
-    }
-
-    const btnAuth = document.getElementById('btn-auth-user');
-    if (btnAuth) {
-        btnAuth.title = currentLang === 'en' ? 'Bartender Club & Account' : 'Barmen Kulübü & Hesabım';
-    }
-    const authLabel = document.getElementById('auth-btn-label');
-    if (authLabel && !window.currentUser) {
-        authLabel.innerText = currentLang === 'en' ? 'Sign In' : 'Giriş Yap';
     }
 
     // Timer Modal
@@ -4470,102 +4502,23 @@ function applyLanguage() {
     const supportP = document.querySelector('#support-dialog p');
     if (supportP) supportP.innerText = t.supportDesc;
 
-    // Reserve Modal
-    const reserveClubBadge = document.querySelector('#reserve-modal .inline-flex');
-    if (reserveClubBadge) reserveClubBadge.innerHTML = `<span><i class="bci bci-crown" aria-hidden="true"></i></span> ${t.reserveExclusiveClub}`;
-    const planMonthly = document.querySelector('[data-plan="monthly"]');
-    if (planMonthly) planMonthly.innerText = currentLang === 'en' ? 'Monthly' : 'Aylık';
-    const planAnnual = document.querySelector('[data-plan="annual"]');
-    if (planAnnual) planAnnual.innerText = currentLang === 'en' ? 'Annual' : 'Yıllık';
-    const reserveBullets = document.querySelectorAll('#reserve-status-inactive .bg-black\\/40 > div span:last-child');
-    if (reserveBullets.length >= 4) {
-        reserveBullets[0].innerHTML = t.reserveBullet1;
-        reserveBullets[1].innerHTML = t.reserveBullet2;
-        reserveBullets[2].innerHTML = t.reserveBullet3;
-        reserveBullets[3].innerHTML = t.reserveBullet4;
-    }
-    const reservePrompt = document.querySelector('#reserve-status-inactive .border-t p');
-    if (reservePrompt) reservePrompt.innerText = t.reserveHaveKey;
-    const activateReserveBtn = document.getElementById('btn-activate-reserve');
-    if (activateReserveBtn) activateReserveBtn.innerText = t.reserveActivateBtn;
-    const deactivateReserveBtn = document.getElementById('btn-deactivate-reserve');
-    if (deactivateReserveBtn) deactivateReserveBtn.innerText = t.reserveDeactivateBtn;
-    const reserveHeading = document.querySelector('#reserve-modal h3');
-    if (reserveHeading) {
-        reserveHeading.innerHTML = currentLang === 'en'
-            ? 'POCKET BAR <span class="bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent">RESERVE</span>'
-            : 'BAR CEPTE <span class="bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent">RESERVE</span>';
-    }
-    const reserveDesc = document.querySelector('#reserve-modal .space-y-1 p');
-    if (reserveDesc) {
-        reserveDesc.innerText = currentLang === 'en'
-            ? 'Unleash your bar. Ad-free, unlimited, and master mixologist level.'
-            : 'Barının sınırlarını kaldır. Reklamsız, sınırsız ve usta miksoloji seviyesinde.';
-    }
-    const reserveActiveH4 = document.querySelector('#reserve-status-active h4');
-    if (reserveActiveH4) reserveActiveH4.innerText = t.reserveActiveHeading;
-    const reserveActiveDesc = document.querySelector('#reserve-status-active p.text-xs');
-    if (reserveActiveDesc) reserveActiveDesc.innerText = t.reserveActiveDesc;
-    const reserveActiveNote = document.querySelector('#reserve-status-active .bg-white\\/5');
-    if (reserveActiveNote) reserveActiveNote.innerText = t.reserveActiveNote;
-
-    // Auth Modal
-    const authH3 = document.querySelector('#auth-modal h3');
-    if (authH3) authH3.innerText = t.authH3;
-    const authDesc = document.querySelector('#auth-view-logged-out p');
-    if (authDesc) authDesc.innerText = t.authDesc;
-    const authBullets = document.querySelectorAll('#auth-view-logged-out .bg-black\\/40 > div div');
-    if (authBullets.length >= 3) {
-        authBullets[0].innerHTML = t.authBullet1;
-        authBullets[1].innerHTML = t.authBullet2;
-        authBullets[2].innerHTML = t.authBullet3;
-    }
-    const demoLoginBtn = document.getElementById('btn-demo-login');
-    if (demoLoginBtn) demoLoginBtn.innerText = t.authGuestBtn;
-    const authSyncCardTitle = document.querySelector('#auth-view-logged-in .bg-white\\/5 .font-bold span:first-child');
-    if (authSyncCardTitle) authSyncCardTitle.innerHTML = `<span><i class="bci bci-cloud" aria-hidden="true"></i></span> ${t.authSyncTitle}`;
-    const authSyncCardActive = document.querySelector('#auth-view-logged-in .bg-white\\/5 .font-bold span:last-child');
-    if (authSyncCardActive) authSyncCardActive.innerHTML = t.authSyncActive;
-    const authSyncCardDesc = document.querySelector('#auth-view-logged-in .bg-white\\/5 > p');
-    if (authSyncCardDesc) authSyncCardDesc.innerText = t.authSyncDesc;
-    const authLastSyncSpan = document.querySelector('#auth-view-logged-in .border-t.border-white\\/5 > span');
-    if (authLastSyncSpan) {
-        const curTime = document.getElementById('auth-sync-time')?.innerText || '-';
-        authLastSyncSpan.innerHTML = `${t.authLastSyncLabel} <span id="auth-sync-time" class="text-white font-medium">${curTime}</span>`;
-    }
-    const authSyncNowBtn = document.getElementById('btn-auth-sync-now');
-    if (authSyncNowBtn) authSyncNowBtn.innerText = t.authSyncNowBtn;
-    const authRestoreBtn = document.getElementById('btn-auth-restore-cloud');
-    if (authRestoreBtn) authRestoreBtn.innerText = currentLang === 'en' ? 'Restore cloud backup' : 'Buluttan geri yükle';
-    if (window.BarAuth) window.BarAuth.renderAuthModalState();
-    const authBindTitle = document.querySelector('#auth-license-bind-section .font-bold');
-    if (authBindTitle) authBindTitle.innerHTML = `<span><i class="bci bci-crown" aria-hidden="true"></i></span> ${t.authLinkTitle}`;
-    const authBindDesc = document.querySelector('#auth-license-bind-section > p');
-    if (authBindDesc) authBindDesc.innerText = t.authLinkDesc;
-    const bindLicenseBtn = document.getElementById('btn-bind-account-license');
-    if (bindLicenseBtn) bindLicenseBtn.innerText = t.authLinkBtn;
-    const logoutBtn = document.getElementById('btn-auth-logout');
-    if (logoutBtn) logoutBtn.innerText = t.authLogoutBtn;
-
     // Footer
     const footerTitle = document.querySelector('.app-footer p.font-medium');
     if (footerTitle) footerTitle.innerText = t.footerTitle;
-    const footerEq = document.querySelector('.app-footer a[href*="amazon"]');
-    if (footerEq) footerEq.innerText = t.footerBarware;
+    const en = currentLang === 'en';
+    for (const [href, label] of [['app.hb.biz', t.footerBarware], ['/tarif/', en ? 'Recipes' : 'Tarifler'], ['/rehber/', en ? 'Guides' : 'Rehberler'],
+        ['hakkimizda', en ? 'About' : 'Hakkımızda'], ['iletisim', en ? 'Contact' : 'İletişim'], ['kullanim-kosullari', en ? 'Terms of Use' : 'Kullanım Koşulları']]) {
+        const link = document.querySelector(`.app-footer a[href*="${href}"]`);
+        if (link) link.textContent = label;
+    }
+    const filterToggleBtn = document.getElementById('btn-filter-toggle');
+    if (filterToggleBtn) filterToggleBtn.firstChild.textContent = en ? 'Filter ' : 'Filtrele ';
     const footerPriv = document.querySelector('.app-footer a[href="privacy.html"]');
     if (footerPriv) footerPriv.innerText = t.footerPrivacy;
     const footer18Title = document.querySelector('.app-footer .mt-4 span:last-child');
     if (footer18Title) footer18Title.innerText = t.footer18Title;
     const footer18Text = document.querySelector('.app-footer .mt-4 p');
     if (footer18Text) footer18Text.innerHTML = t.footer18Text;
-
-    // Sub-module refreshes
-    if (typeof window !== 'undefined' && typeof window.refreshReserveUI === 'function') {
-        window.refreshReserveUI();
-    }
-    if (typeof window !== 'undefined' && window.BarAuth && typeof window.BarAuth.updateAuthUI === 'function') {
-        window.BarAuth.updateAuthUI();
-    }
 }
 
 function setLanguage(lang) {
@@ -4702,14 +4655,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (e.key === 'Escape') {
             closeMixMode();
             closeTimerModal();
-            const reserveModal = document.getElementById('reserve-modal');
-            if (reserveModal && !reserveModal.classList.contains('hidden')) {
-                reserveModal.classList.add('hidden');
-            }
-            const authModal = document.getElementById('auth-modal');
-            if (authModal && !authModal.classList.contains('hidden')) {
-                authModal.classList.add('hidden');
-            }
         }
     });
 
@@ -5015,7 +4960,7 @@ async function checkForAppUpdates(manual = false) {
         if (latestTag && isNewerVersion(CURRENT_APP_VERSION, latestTag)) {
             showUpdateModal(release);
         } else if (manual) {
-            alert(currentLang === 'en' ? `Awesome! Pocket Bar is up to date (v${CURRENT_APP_VERSION}).` : `Harika! Bar Cepte uygulamanız en güncel sürümde (v${CURRENT_APP_VERSION}).`);
+            alert(currentLang === 'en' ? `Awesome! Pocket Bar is up to date (v${CURRENT_APP_VERSION}).` : `Harika! Bar Cepte en güncel sürümde (v${CURRENT_APP_VERSION}).`);
         }
     } catch (e) {
         if (manual) alert(currentLang === 'en' ? "Connection error during update check." : "Güncelleme denetimi sırasında bağlantı hatası oluştu.");
@@ -5078,70 +5023,3 @@ function closeUpdateModal() {
         modal.classList.remove('flex');
     }
 }
-
-// Called only after BarAuth validates an authenticated cloud response and writes local storage.
-window.applyCloudBackup = function(data) {
-    window.BarPersonalUI?.reset();
-    favoriteCocktails=data.favorites;customRecipes=data.customs;shoppingList=data.shopping;selectedIngredients=data.selected;
-    // Local storage is authoritative; refresh the IndexedDB recipe cache when available.
-    try {
-        if(db) {
-            const tx=db.transaction('custom_recipes','readwrite');
-            tx.onerror=tx.onabort=()=>console.warn('Recipe cache could not be refreshed; local backup is preserved.');
-            const store=tx.objectStore('custom_recipes');store.clear();customRecipes.forEach(recipe=>store.put(recipe));
-        }
-    } catch {console.warn('Recipe cache unavailable; local backup is preserved.');}
-    updateFavoritesFilterUI();renderIngredients();filterCocktails();renderDashboard();renderMyRecipes();renderShoppingList();
-};
-
-
-// Bar Cepte AI: canlı bar ve tarif bağlamı; veriler yalnızca kullanıcı isteğiyle sunucuya gönderilir.
-window.BarAIContext = function() {
-    const inventory = selectedIngredients.map(id => {
-        const item = popularIngredients.find(row => row.id === id);
-        return item ? (currentLang === 'en' ? item.nameEn : item.name) : id;
-    });
-    const recipeRows = (Array.isArray(allCocktails) ? allCocktails : []).map(drink => {
-        const ingredients = Array.isArray(drink.customIngredients) ? drink.customIngredients :
-            Array.from({length:15}, (_, index) => drink['strIngredient' + (index + 1)]).filter(Boolean);
-        return { drink, ingredients };
-    });
-    const relevant = recipeRows
-        .map(row => ({...row, matches: row.ingredients.filter(name => selectedIngredients.some(id => checkIngredientMatch(name, id))).length}))
-        .filter(row => row.matches > 0)
-        .sort((a,b) => b.matches - a.matches)
-        .slice(0, 12)
-        .map(row => ({
-            name: row.drink.strDrink || row.drink.name || 'Tarif',
-            ingredients: row.ingredients.slice(0, 15),
-            instructions: String(row.drink.strInstructions || row.drink.instructions || '').slice(0, 500)
-        }));
-    return { inventory, recipes: relevant, language: currentLang === 'en' ? 'en' : 'tr', unit: currentUnit === 'oz' ? 'oz' : 'cl' };
-};
-
-window.BarAIAddRecipe = function(recipe) {
-    if (!recipe || !recipe.name || !Array.isArray(recipe.ingredients) || !recipe.ingredients.length || !Array.isArray(recipe.instructions)) return false;
-    if (customRecipes.length >= 300) return false;
-    const saved = {
-        idDrink: 'custom_ai_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
-        strDrink: String(recipe.name).slice(0, 100),
-        strCategory: 'AI Özel',
-        strAlcoholic: recipe.alcoholic ? 'Alcoholic' : 'Non_Alcoholic',
-        strGlass: String(recipe.glass || 'Highball glass').slice(0, 60),
-        strInstructions: recipe.instructions.map(step => String(step).slice(0, 500)).join('\n'),
-        isCustom: true,
-        customIngredients: recipe.ingredients.map(item => (String(item.amount || '').trim() + ' ' + String(item.name || '').trim()).trim()).filter(Boolean).slice(0, 15)
-    };
-    customRecipes.unshift(saved);
-    try { localStorage.setItem('customRecipes', JSON.stringify(customRecipes)); } catch(e) { return false; }
-    if (currentTab === 'my-recipes') renderMyRecipes();
-    return true;
-};
-
-window.BarAIAddMissingToShopping = function(items) {
-    const names = Array.isArray(items) ? items.filter(item => typeof item === 'string').slice(0, 30) : [];
-    shoppingList = [...new Set([...shoppingList, ...names])];
-    try { localStorage.setItem('shoppingList', JSON.stringify(shoppingList)); } catch(e) { return false; }
-    if (currentTab === 'shop') renderShoppingList();
-    return true;
-};

@@ -59,6 +59,16 @@ document.addEventListener('click', event => {
             case 'share-link':
                 shareRecipeLink(value);
                 break;
+            case 'add-recipe':
+                switchTab('custom');
+                break;
+            case 'toggle-tray':
+                document.getElementById('selected-ingredients-tray').classList.toggle('is-open');
+                updateTrayToggle();
+                break;
+            case 'show-all-recipes':
+                switchTab('alkol');
+                break;
             case 'go-ingredients':
                 switchTab('ingredients');
                 break;

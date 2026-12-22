@@ -11,7 +11,6 @@ web
 ## Users
 
 Primary: home bartenders — people making cocktails at home, usually on a phone, standing at the counter with whatever bottles they have. Job: "what can I make right now, and how?"
-Secondary: bars and businesses using the business panel (business.html) for inventory, rules and reports.
 
 ## Product Purpose
 
@@ -29,8 +28,7 @@ Phone in one hand at a kitchen counter, often in dim evening light; shake/stir t
 
 - 440+ cocktail database (cocktails.json, static tarif/ and rehber/ pages for SEO).
 - Bar engine, filters (alcoholic/non-alcoholic, taste profiles), personal notebook (last 100 makes, likes, 300-char notes), favorites, custom recipes, shopping list, backup/transfer codes.
-- AI Barmen chat assistant (server-side key, rate limited).
-- Bar Cepte Reserve: paid ad-free tier with speakeasy selections and party mode.
+- Entirely free, funded by ads. No accounts, memberships or payments; all user data stays on the device.
 - Stack: vanilla JS, Tailwind CSS, static HTML; Electron + Android wrappers. Redesign must preserve all JS behavior and DOM ids/hooks; visual layer only.
 - Language: Turkish (i18n units exist).
 
@@ -48,7 +46,7 @@ Real recipe data and photos (cocktails.json, img/), brand assets in brand/. No t
 1. Your bar first: everything starts from what the user already owns.
 2. Honest about gaps: missing ingredients are always explicit.
 3. Usable mid-pour: one-handed, glanceable, legible in low light.
-4. Free core, Reserve as a calm upgrade, never a nag.
+4. Everything is free and works without an account.
 
 ## Accessibility & Inclusion
 

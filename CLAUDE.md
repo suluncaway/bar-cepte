@@ -14,6 +14,6 @@ Akıllı bar & kokteyl asistanı. Tek web kod tabanı; aynı dosyalar **web/PWA*
 - `tarif/*.html` ve `tailwind.css` **üretilmiş** dosyalardır; elle düzenleme, kaynağı değiştirip build et.
 - Yeni bir kök dosya (JS/CSS/HTML/görsel) uygulamaya giriyorsa: `web-assets.json` (Android+masaüstü), `package.json > build.files` ve gerekiyorsa `sw.js` `PRECACHE_ASSETS` güncellenir.
 - Önbelleğe alınan bir dosya değişirse `sw.js` içindeki `CACHE_NAME` sürümünü artır.
-- `.env*`, `keys/`, imza/anahtar dosyaları okunmaz ve düzenlenmez. Canlı ödeme/lisans işlemi yapılmaz.
-- Lisans, ödeme (Shopier), kimlik ve `security.js` değişikliklerinde `security-reviewer` ajanını çalıştır.
+- `.env*`, `keys/`, imza/anahtar dosyaları okunmaz ve düzenlenmez. Uygulama tamamen ücretsizdir: hesap, üyelik ve ödeme yoktur; kullanıcı verisi cihazda kalır.
+- Sunucu (`scripts/server.js`), CSP ve `security.js` değişikliklerinde `security-reviewer` ajanını çalıştır.
 - Rastgele değer için `crypto` kullan, `Math.random()` değil.

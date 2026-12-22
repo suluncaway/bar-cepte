@@ -69,7 +69,6 @@ test('Journey 7: Global Escape key closes modals and importUserData has robust p
     assert.ok(gameJs.includes("if (e.key === 'Escape') {"), 'keydown listener watches for Escape key');
     assert.ok(gameJs.includes("closeMixMode();"), 'closes mix mode on Escape');
     assert.ok(gameJs.includes("closeTimerModal();"), 'closes timer on Escape');
-    assert.ok(gameJs.includes("reserveModal.classList.add('hidden');"), 'closes reserve modal on Escape');
 
     // 7b: Robust backup import fallback
     assert.ok(gameJs.includes("decodeURIComponent(escape(atob(input)))"), 'tries UTF-8 base64 decode first');

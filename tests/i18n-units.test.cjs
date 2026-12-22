@@ -72,22 +72,9 @@ test('Story card generator supports Pocket Bar and USD pricing in English mode',
     assert.ok(gameJs.includes("const cost = formatRecipeCost(d);"), 'story card uses the shared TL/USD cost formatter');
 });
 
-test('All opening modals, panels, and reserve plans have comprehensive English localization', () => {
-    const reserveJs = fs.readFileSync(path.resolve(__dirname, '../reserve.js'), 'utf8');
-    const authJs = fs.readFileSync(path.resolve(__dirname, '../auth.js'), 'utf8');
+test('Modals, panels and the privacy page have comprehensive English localization', () => {
     const privacyHtml = fs.readFileSync(path.resolve(__dirname, '../privacy.html'), 'utf8');
     const privacyJs = fs.readFileSync(path.resolve(__dirname, '../privacy.js'), 'utf8');
-
-    // Reserve plans EN
-    assert.ok(reserveJs.includes('PLANS_CONFIG_EN'), 'PLANS_CONFIG_EN must exist');
-    assert.ok(reserveJs.includes('$2.99'), 'Monthly USD pricing in reserve.js');
-    assert.ok(reserveJs.includes('$14.99'), 'Annual USD pricing in reserve.js');
-    assert.ok(!reserveJs.includes('$29.99'), 'Lifetime plan is no longer sold');
-
-    // Auth module i18n
-    assert.ok(authJs.includes("Guest Bartender"), 'Guest Bartender English title in auth.js');
-    assert.ok(authJs.includes("bartender@pocketbar.app"), 'English fallback email in auth.js');
-    assert.ok(authJs.includes("RESERVE VIP MEMBER"), 'English VIP badge in auth.js');
 
     // Privacy page
     assert.ok(privacyHtml.includes('id="privacy-lang-toggle"'), 'privacy-lang-toggle in privacy.html');
@@ -96,7 +83,6 @@ test('All opening modals, panels, and reserve plans have comprehensive English l
     assert.ok(privacyJs.includes('Privacy Policy & 18+ Legal Notice — Pocket Bar'), 'English title in privacy.js');
 
     // Game.js modals and panels
-    assert.ok(gameJs.includes('POCKET BAR'), 'Pocket Bar in reserve heading for English');
     assert.ok(gameJs.includes('No cocktails found matching these criteria.'), 'Empty search state localized');
     assert.ok(gameJs.includes('Show More'), 'Load more button localized in game.js');
     assert.ok(gameJs.includes("prep: 'Prep'") && gameJs.includes("prep: 'Hazırlık'"), 'Step-by-step mix mode steps localized in game.js');
@@ -114,55 +100,6 @@ test('Timer preset labels and modal bindings strictly preserve active language w
     // game.js getTimerPresetLabel and applyLanguage timer updates
     assert.ok(gameJs.includes('function getTimerPresetLabel('), 'getTimerPresetLabel helper must exist in game.js');
     assert.ok(gameJs.includes('timerLabelEl.innerText = getTimerPresetLabel('), 'applyLanguage must update timer-label');
-});
-
-test('Reserve UI dynamically translates all modal content and sets USD prices on initial load and plan switch', () => {
-    const reserveJs = fs.readFileSync(path.resolve(__dirname, '../reserve.js'), 'utf8');
-
-    assert.ok(reserveJs.includes('function getCurrentLang()'), 'getCurrentLang helper must exist in reserve.js');
-    assert.ok(reserveJs.includes("planMonthly.innerText = isEn ? 'Monthly' : 'Aylık'"), 'Plan monthly tab localized');
-    assert.ok(reserveJs.includes("planAnnual.innerText = isEn ? 'Annual' : 'Yıllık'"), 'Plan annual tab localized');
-    assert.ok(reserveJs.includes("selectPlan(currentSelectedPlan);"), 'selectPlan called on init in reserve.js');
-});
-
-test('Reserve UI supports USD ($) and EUR (€) multi-currency options with strict CSP', () => {
-    const reserveJs = fs.readFileSync(path.resolve(__dirname, '../reserve.js'), 'utf8');
-
-    assert.ok(indexHtml.includes('id="reserve-currency-bar"'), 'reserve-currency-bar exists');
-    assert.ok(indexHtml.includes('data-currency="usd"'), 'USD currency button exists');
-    assert.ok(indexHtml.includes('data-currency="eur"'), 'EUR currency button exists');
-    assert.ok(!indexHtml.includes('onclick="setCurrency'), 'Strict CSP: no onclick on currency buttons');
-
-    assert.ok(reserveJs.includes('PLANS_CONFIG_EUR'), 'PLANS_CONFIG_EUR exists');
-    assert.ok(reserveJs.includes('€2.99'), 'EUR monthly price exists');
-    assert.ok(reserveJs.includes('€13.99'), 'EUR annual price exists');
-    const BarReserve = require('../reserve.js');
-    assert.strictEqual(typeof BarReserve.setCurrency, 'function');
-    assert.strictEqual(typeof BarReserve.getCurrency, 'function');
-});
-
-test('Shopier webhook detects USD and EUR multi-currency orders accurately', () => {
-    const { detectPlanAndCurrency } = require('../scripts/shopier-webhook.js');
-
-    const usdOrder = detectPlanAndCurrency({ title: 'Pocket Bar Monthly VIP ($2.99)' }, { currency: 'USD' });
-    assert.strictEqual(usdOrder.plan, 'monthly');
-    assert.strictEqual(usdOrder.currency, 'USD');
-
-    const eurOrder = detectPlanAndCurrency({ title: 'Pocket Bar Annual VIP (€13.99)' }, { currency: 'EUR' });
-    assert.strictEqual(eurOrder.plan, 'annual');
-    assert.strictEqual(eurOrder.currency, 'EUR');
-
-    const tryOrder = detectPlanAndCurrency({ title: 'Bar Cepte Ömür Boyu VIP' }, { currency: 'TRY' });
-    assert.strictEqual(tryOrder.plan, 'lifetime');
-    assert.strictEqual(tryOrder.currency, 'TRY');
-
-    const titleUsd = detectPlanAndCurrency({ title: 'Pocket Bar Lifetime VIP $29.99' }, {});
-    assert.strictEqual(titleUsd.plan, 'lifetime');
-    assert.strictEqual(titleUsd.currency, 'USD');
-
-    const titleEur = detectPlanAndCurrency({ title: 'Pocket Bar Monthly 30 Days 2.99 Euro' }, {});
-    assert.strictEqual(titleEur.plan, 'monthly');
-    assert.strictEqual(titleEur.currency, 'EUR');
 });
 
 test('Non-alcoholic labels and ABV badges are properly localized in Turkish and English', () => {

@@ -175,7 +175,6 @@ body {
 #my-recipes-panel > .acrylic-card, #shopping-list-panel > .acrylic-card,
 #sync-panel > .acrylic-card, #smart-recommendation-banner .acrylic-card { border-radius: 14px; }
 #custom-recipe-panel :is(input, select, textarea), #sync-panel textarea { border-radius: 8px; }
-#reserve-modal .acrylic-card, #auth-modal .acrylic-card { border-color: #e3c28e55; box-shadow: 0 24px 72px #00000066; }
 @media (max-width: 1024px) and (min-width: 641px) {
   .topbar-tools-ribbon button { padding-inline: 8px; }
   .topbar-tools-ribbon span.hidden.sm\:inline { display: none !important; }
@@ -309,7 +308,6 @@ body {
   #discovery-controls :is(.taste-btn, .vibe-btn), #btn-fav-filter { white-space: nowrap; }
 }
 .main-navigation > a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
-.hero-business-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: var(--accent-gold); font-size: 13px; line-height: 1.6; text-decoration: underline; text-underline-offset: 4px; }
 
 
 /* Bar Cepte 2026 visual system: refined typography, calmer surfaces, clearer hierarchy. */
@@ -374,9 +372,6 @@ body {
 :where(.app-main) h2,:where(.app-main) h3 { letter-spacing:-.025em; }
 :where(.app-main) h2 { font-family:'Playfair Display',Georgia,serif; }
 :where(.app-main) :is(.text-slate-400,.text-slate-500) { color:#9aa99f; }
-.ai-assistant-shell { border-color:rgba(217,183,125,.2); border-radius:20px; background:linear-gradient(145deg,#15271f,#0e1915 72%); }
-.ai-assistant-heading h2,.ai-recipe-card h3 { font-family:'Playfair Display',Georgia,serif; }
-.ai-chat-composer { border-radius:14px; }
 :where(button,a,[role=button]) { -webkit-tap-highlight-color:transparent; }
 :where(button,a,[role=button]):focus-visible { outline:2px solid #d9b77d; outline-offset:3px; }
 @media(max-width:640px) {

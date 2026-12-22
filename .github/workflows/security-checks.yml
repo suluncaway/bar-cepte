@@ -9,18 +9,6 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_PASSWORD: local-test-only
-          POSTGRES_DB: barcepte_test
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:5432/barcepte_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,7 +21,7 @@ jobs:
       - run: npm run build:css
       - name: Check JavaScript syntax
         run: |
-          for file in game.js security.js auth.js personal-bar.js inventory.js personal-ui.js editorial-ui.js business-rules.js business-flow.js business-reports.js business-ui.js scripts/business-service.js scripts/business-store.js scripts/ai-assistant.js ai-assistant-ui.js tutorial.js theme.js ui-bindings.js dynamic-ui.js support.js sw.js main.js desktop-server.js; do
+          for file in intro.js game.js security.js personal-bar.js inventory.js personal-ui.js editorial-ui.js scripts/server.js scripts/metrics-store.js tutorial.js theme.js ui-bindings.js dynamic-ui.js support.js sw.js main.js desktop-server.js; do
             node --check "$file"
           done
       - name: Reject tracked signing secrets
