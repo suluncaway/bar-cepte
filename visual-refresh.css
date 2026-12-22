@@ -372,9 +372,6 @@ body {
 :where(.app-main) h2,:where(.app-main) h3 { letter-spacing:-.025em; }
 :where(.app-main) h2 { font-family:'Playfair Display',Georgia,serif; }
 :where(.app-main) :is(.text-slate-400,.text-slate-500) { color:#9aa99f; }
-.ai-assistant-shell { border-color:rgba(217,183,125,.2); border-radius:20px; background:linear-gradient(145deg,#15271f,#0e1915 72%); }
-.ai-assistant-heading h2,.ai-recipe-card h3 { font-family:'Playfair Display',Georgia,serif; }
-.ai-chat-composer { border-radius:14px; }
 :where(button,a,[role=button]) { -webkit-tap-highlight-color:transparent; }
 :where(button,a,[role=button]):focus-visible { outline:2px solid #d9b77d; outline-offset:3px; }
 @media(max-width:640px) {

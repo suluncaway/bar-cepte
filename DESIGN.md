@@ -19,10 +19,10 @@ Turkish matchbox-and-coaster print ephemera on deep ink. Flat two-colour print, 
 | `--citrus` | `#8bbb92` | **Action only**: primary buttons, selected filters (sage). Ink text `#092328` |
 | `--mint` | `#52c495` | Makeable / selected ingredient / "ready" counts. Ink `#06241a` |
 | `--cherry` | `#e0505c` | Missing / gaps / favourites |
-| `--night` | `#6f9be8` | AI Barmen, links on secondary |
+| `--night` | `#6f9be8` | Links on secondary |
 | `--clay` | `#e8834e` | Shopping, sponsor, "today", striker |
 
-Every hue fill carries dark ink, never white. Nav tabs take the hue of their section's job when active: ingredients/Barım mint, Favoriler cherry, Alışveriş clay, AI Barmen night, everything else citrus. On phones the bar is four fixed tabs plus "Daha fazla", which opens the secondary sections as full-width rows above the bar and wears the active secondary section's hue when it is collapsed.
+Every hue fill carries dark ink, never white. Nav tabs take the hue of their section's job when active: ingredients/Barım mint, Favoriler cherry, Alışveriş clay, everything else citrus. On phones the bar is four fixed tabs plus "Daha fazla", which opens the secondary sections as full-width rows above the bar and wears the active secondary section's hue when it is collapsed.
 Light theme (opt-in `html[data-theme=light]`): same print on cream board `#efe6d2`, darker hue variants.
 
 ## Type
@@ -66,7 +66,7 @@ Tarifler is titled "Barınla neler yapabilirsin?" (Malzemelerim keeps "Senin bar
 
 ## Other panels & footer
 
-Barım, Tarif ekle, Tariflerim, Alışveriş, Yedekleme and AI Barmen share one 920px column. Each panel's title is a Big Shoulders display heading in ink (uppercase, like Tarifler/Malzemelerim; Barım's inventory card uses sentence case to match its sibling panels), with no icon. No boxes inside boxes: shopping rows are keyline-separated, Barım's stat tiles are sunk fills with display figures, owned ingredients in Barım are mint outline chips. Tarif ekle has a visible label above every field; placeholders are examples only. Empty Tariflerim and Alışveriş use `.empty-state` with one action. In Yedekleme copying the code is the filled button; restoring, which replaces data, is an outline. "Aldım" is a mint fill, "Sil"/"Hepsini sil" cherry. Barım's advice uses the matchbox striker. AI Barmen drops its kicker and has a single focus outline on the composer. The footer legal note is a quiet keyline box in sentence case with a cherry 18+ mark; footer links wrap on phones.
+Barım, Tarif ekle, Tariflerim, Alışveriş and Yedekleme share one 920px column. Each panel's title is a Big Shoulders display heading in ink (uppercase, like Tarifler/Malzemelerim; Barım's inventory card uses sentence case to match its sibling panels), with no icon. No boxes inside boxes: shopping rows are keyline-separated, Barım's stat tiles are sunk fills with display figures, owned ingredients in Barım are mint outline chips. Tarif ekle has a visible label above every field; placeholders are examples only. Empty Tariflerim and Alışveriş use `.empty-state` with one action. In Yedekleme copying the code is the filled button; restoring, which replaces data, is an outline. "Aldım" is a mint fill, "Sil"/"Hepsini sil" cherry. Barım's advice uses the matchbox striker. The footer legal note is a quiet keyline box in sentence case with a cherry 18+ mark; footer links wrap on phones.
 
 ## Landing (landing.html / landing.css)
 

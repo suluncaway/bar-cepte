@@ -1,20 +1,17 @@
 'use strict';
 /**
- * Bar Cepte API sunucusu: AI Barmen ve anonim kullanım sayaçları.
+ * Bar Cepte API sunucusu: anonim kullanım sayaçları.
  * Kullanıcı hesabı, ödeme ya da kişisel veri tutmaz.
  */
 const http = require('http');
 const { timingSafeEqual } = require('crypto');
-const { createAIAssistant } = require('./ai-assistant');
 const { createMetricsStore } = require('./metrics-store');
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const ALLOWED_ORIGINS = new Set(['https://barcepte.com.tr', 'https://www.barcepte.com.tr', 'https://suluncaway.github.io', 'https://appassets.androidplatform.net']);
 
-const aiAssistant = createAIAssistant();
 const metrics = createMetricsStore();
-const aiRateLimits = new Map();
 const metricsRateLimits = new Map();
 
 // Hourly per-address limit kept in memory only (addresses are never stored elsewhere).
@@ -117,21 +114,6 @@ async function handleRequest(req, res) {
 
     if (route === 'GET /' || route === 'GET /health') {
         return sendJson(res, 200, { status: 'ok', service: 'Bar Cepte API', timestamp: new Date().toISOString() });
-    }
-
-    // Anahtar yalnızca sunucuda tutulur; istekler IP başına sınırlandırılır.
-    if (route === 'POST /api/ai-assistant') {
-        if (!allowRequest(aiRateLimits, rateLimitKey(clientAddress(req)), 12)) {
-            return sendJson(res, 429, { success: false, reason: 'Saatlik AI kullanım sınırına ulaştın. Bir saat sonra tekrar dene.' });
-        }
-        try {
-            const params = await readJsonBody(req, 32 * 1024);
-            return sendJson(res, 200, { success: true, ...await aiAssistant.respond(params) });
-        } catch (error) {
-            // Only errors raised deliberately (with a status) carry a user-facing message; anything else may leak internals.
-            if (!error.status) console.error('AI request failed:', error);
-            return sendJson(res, Number(error.status) || 502, { success: false, reason: (error.status && error.message) || 'AI isteği tamamlanamadı.' });
-        }
     }
 
     // Anonymous usage counters: only allow-listed event names and counts, nothing that identifies a person.

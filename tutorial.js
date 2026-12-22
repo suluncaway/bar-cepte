@@ -6,14 +6,14 @@
             ['Bar Cepte\'ye hoş geldin', 'Evdeki malzemelerle yapabileceğin kokteylleri bulur. Dört adımda nasıl kullanılacağını gösterelim.'],
             ['1. Malzemelerim', 'Elindeki şişeleri ve mutfak malzemelerini (limon, nane, buz…) seç. Ne kadar çok seçersen öneriler o kadar isabetli olur.'],
             ['2. Tarifler', 'Hemen yapabileceklerin ve 1–4 malzeme eksikle yapabileceklerin listelenir. Karta dokununca tarif, ölçüler ve porsiyon açılır; tat ve ortam filtreleriyle daraltabilirsin.'],
-            ['3. Favoriler ve daha fazlası', 'Beğendiğin tarifi kalple kaydet. "Daha fazla" menüsünde Barım, Alışveriş listesi, kendi tariflerin ve AI Barmen var.'],
+            ['3. Favoriler ve daha fazlası', 'Beğendiğin tarifi kalple kaydet. "Daha fazla" menüsünde Barım, Alışveriş listesi ve kendi tariflerin var.'],
             ['4. Yedeğini al', 'Barın ve favorilerin bu cihazda saklanır. Başka bir cihaza geçerken "Yedekleme" bölümünden aldığın kodu orada yapıştırman yeterli.']
         ],
         en: [
             ['Welcome to Pocket Bar', 'It finds cocktails you can make with what you have at home. Here is how it works in four steps.'],
             ['1. My Ingredients', 'Pick the bottles and kitchen items you have (lemon, mint, ice…). The more you pick, the better the suggestions.'],
             ['2. Recipes', 'See what you can make right now and what is 1–4 ingredients away. Tap a card for the recipe, measures and servings; narrow it down with taste and vibe filters.'],
-            ['3. Favorites and more', 'Save a recipe with the heart. "More" holds My Bar, the shopping list, your own recipes and the AI Bartender.'],
+            ['3. Favorites and more', 'Save a recipe with the heart. "More" holds My Bar, the shopping list and your own recipes.'],
             ['4. Keep a backup', 'Your bar and favorites are stored on this device. To move to another one, copy the code from "Backup" and paste it there.']
         ]
     };

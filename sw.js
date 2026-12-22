@@ -1,15 +1,15 @@
-const CACHE_NAME = 'bar-cepte-v102-shell';
+const CACHE_NAME = 'bar-cepte-v103-shell';
 const IMAGE_CACHE = 'bar-cepte-images-v2';
 const ASSETS = ['./landing.html', './landing.css', './inventory.js', './personal-bar.js', './personal-ui.js', './', './index.html', './privacy.html', './privacy.js', './style.css', './visual-refresh.css', './vivid.css', './icons.css', './tailwind.css', './game.js',
     './security.js', './ui-bindings.js', './dynamic-ui.js', './support.js',
-    './ads.js', './ai-assistant-ui.js', './tutorial.js', './theme.js', './manifest.json', './cocktails.json', './icon.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png', './favicon.svg', './favicon-32.png', './editorial-ui.js', './editorial-cocktails.webp'];
+    './ads.js', './tutorial.js', './theme.js', './manifest.json', './cocktails.json', './icon.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png', './favicon.svg', './favicon-32.png', './editorial-ui.js', './editorial-cocktails.webp'];
 const PRECACHE_ASSETS = [
     './', './index.html',
     './style.css', './visual-refresh.css', './vivid.css', './icons.css', './tailwind.css',
     './theme.js', './security.js', './personal-bar.js',
     './inventory.js', './game.js', './personal-ui.js', './tutorial.js', './dynamic-ui.js',
     './editorial-ui.js', './ui-bindings.js', './support.js', './ads.js',
-    './ai-assistant-ui.js', './manifest.json', './favicon.svg', './favicon-32.png', './apple-touch-icon.png'
+    './manifest.json', './favicon.svg', './favicon-32.png', './apple-touch-icon.png'
 ];
 const SCOPE = new URL('./', self.location.href);
 const allowedAssets = new Set(ASSETS.map(path => new URL(path, SCOPE).pathname));

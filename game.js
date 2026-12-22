@@ -62,7 +62,7 @@ const I18N = {
         shopping: 'Alışveriş',
         backup: 'Yedekleme',
         heroEyebrow: 'EVDEKİ BARIN, BİR ADIM ÖTEDE',
-        shortcutTiles: [['Malzemelerim', 'Elindekileri seç'], ['Tarifler', 'Ara, filtrele, keşfet'], ['Favoriler', 'Kaydettiklerin'], ['AI Barmen', 'Sana özel öneri']],
+        shortcutTiles: [['Malzemelerim', 'Elindekileri seç'], ['Tarifler', 'Ara, filtrele, keşfet'], ['Favoriler', 'Kaydettiklerin']],
         ingredientsEyebrow: 'MALZEMELERİM',
         ingredientsHeading: 'Senin barında ne var?',
         ingredientsAside: 'Elindekileri seç, tarifler sana göre şekillensin.',
@@ -219,7 +219,7 @@ const I18N = {
         shopping: 'Shopping List',
         backup: 'Backup & Sync',
         heroEyebrow: 'YOUR HOME BAR, ONE STEP AWAY',
-        shortcutTiles: [['My Ingredients', 'Pick what you have'], ['Recipes', 'Search, filter, explore'], ['Favorites', 'Your saved drinks'], ['AI Bartender', 'Suggestions for you']],
+        shortcutTiles: [['My Ingredients', 'Pick what you have'], ['Recipes', 'Search, filter, explore'], ['Favorites', 'Your saved drinks']],
         ingredientsEyebrow: 'MY INGREDIENTS',
         ingredientsHeading: "What's in your bar?",
         ingredientsAside: 'Pick what you have and recipes adapt to you.',
@@ -1602,7 +1602,7 @@ function switchTab(tab) {
         updateFavoritesFilterUI();
         if (page !== 'alkol') filterCocktails();
     }
-    ['tab-home', 'tab-ingredients', 'tab-bar', 'tab-alkol', 'tab-favorites', 'tab-custom', 'tab-my-recipes', 'tab-shop', 'tab-sync', 'tab-ai'].forEach(t => {
+    ['tab-home', 'tab-ingredients', 'tab-bar', 'tab-alkol', 'tab-favorites', 'tab-custom', 'tab-my-recipes', 'tab-shop', 'tab-sync'].forEach(t => {
         const el = document.getElementById(t);
         if(el) {
             el.className = "text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white";
@@ -1623,7 +1623,7 @@ function switchTab(tab) {
         document.getElementById('smart-recommendation-banner')?.classList.add('hidden');
     }
 
-    const sections = ['bar-dashboard', 'ingredients-section', 'custom-recipe-panel', 'my-recipes-panel', 'shopping-list-panel', 'sync-panel', 'ai-assistant-panel', 'recipes-display-sections'];
+    const sections = ['bar-dashboard', 'ingredients-section', 'custom-recipe-panel', 'my-recipes-panel', 'shopping-list-panel', 'sync-panel', 'recipes-display-sections'];
     sections.forEach(id => {
         const el = document.getElementById(id);
         if(el) el.classList.add('hidden');
@@ -1638,10 +1638,7 @@ function switchTab(tab) {
         }
     }
 
-    if (tab === 'ai') {
-        document.getElementById('ai-assistant-panel')?.classList.remove('hidden');
-        window.BarAI?.onOpen();
-    } else if (tab === 'bar') { 
+    if (tab === 'bar') { 
         document.getElementById('bar-dashboard').classList.remove('hidden'); 
         renderDashboard(); 
     } else if (tab === 'custom') {
@@ -4516,7 +4513,6 @@ function applyLanguage() {
     }
     const filterToggleBtn = document.getElementById('btn-filter-toggle');
     if (filterToggleBtn) filterToggleBtn.firstChild.textContent = en ? 'Filter ' : 'Filtrele ';
-    window.BarAI?.applyLanguage();
     const footerPriv = document.querySelector('.app-footer a[href="privacy.html"]');
     if (footerPriv) footerPriv.innerText = t.footerPrivacy;
     const footer18Title = document.querySelector('.app-footer .mt-4 span:last-child');
@@ -5027,54 +5023,3 @@ function closeUpdateModal() {
         modal.classList.remove('flex');
     }
 }
-
-// Bar Cepte AI: canlı bar ve tarif bağlamı; veriler yalnızca kullanıcı isteğiyle sunucuya gönderilir.
-window.BarAIContext = function() {
-    const inventory = selectedIngredients.map(id => {
-        const item = popularIngredients.find(row => row.id === id);
-        return item ? (currentLang === 'en' ? item.nameEn : item.name) : id;
-    });
-    const recipeRows = (Array.isArray(allCocktails) ? allCocktails : []).map(drink => {
-        const ingredients = Array.isArray(drink.customIngredients) ? drink.customIngredients :
-            Array.from({length:15}, (_, index) => drink['strIngredient' + (index + 1)]).filter(Boolean);
-        return { drink, ingredients };
-    });
-    const relevant = recipeRows
-        .map(row => ({...row, matches: row.ingredients.filter(name => selectedIngredients.some(id => checkIngredientMatch(name, id))).length}))
-        .filter(row => row.matches > 0)
-        .sort((a,b) => b.matches - a.matches)
-        .slice(0, 12)
-        .map(row => ({
-            name: row.drink.strDrink || row.drink.name || 'Tarif',
-            ingredients: row.ingredients.slice(0, 15),
-            instructions: String(row.drink.strInstructions || row.drink.instructions || '').slice(0, 500)
-        }));
-    return { inventory, recipes: relevant, language: currentLang === 'en' ? 'en' : 'tr', unit: currentUnit === 'oz' ? 'oz' : 'cl' };
-};
-
-window.BarAIAddRecipe = function(recipe) {
-    if (!recipe || !recipe.name || !Array.isArray(recipe.ingredients) || !recipe.ingredients.length || !Array.isArray(recipe.instructions)) return false;
-    if (customRecipes.length >= 300) return false;
-    const saved = {
-        idDrink: 'custom_ai_' + Date.now() + '_' + crypto.getRandomValues(new Uint32Array(1))[0].toString(36),
-        strDrink: String(recipe.name).slice(0, 100),
-        strCategory: 'AI Özel',
-        strAlcoholic: recipe.alcoholic ? 'Alcoholic' : 'Non_Alcoholic',
-        strGlass: String(recipe.glass || 'Highball glass').slice(0, 60),
-        strInstructions: recipe.instructions.map(step => String(step).slice(0, 500)).join('\n'),
-        isCustom: true,
-        customIngredients: recipe.ingredients.map(item => (String(item.amount || '').trim() + ' ' + String(item.name || '').trim()).trim()).filter(Boolean).slice(0, 15)
-    };
-    customRecipes.unshift(saved);
-    try { localStorage.setItem('customRecipes', JSON.stringify(customRecipes)); } catch(e) { return false; }
-    if (currentTab === 'my-recipes') renderMyRecipes();
-    return true;
-};
-
-window.BarAIAddMissingToShopping = function(items) {
-    const names = Array.isArray(items) ? items.filter(item => typeof item === 'string').slice(0, 30) : [];
-    shoppingList = [...new Set([...shoppingList, ...names])];
-    try { localStorage.setItem('shoppingList', JSON.stringify(shoppingList)); } catch(e) { return false; }
-    if (currentTab === 'shop') renderShoppingList();
-    return true;
-};

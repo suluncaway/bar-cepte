@@ -54,19 +54,17 @@ test('Frontend support and ingredient resolution are robust against missing elem
     assert.match(gameJs, /subEn: 'Cointreau or Orange Liqueur'/);
 });
 
-test('API serves only AI, metrics and health; removed account and payment routes are gone', async t => {
+test('API serves only metrics and health; removed account, payment and AI routes are gone', async t => {
     const { server } = require('../scripts/server');
     t.after(() => new Promise(resolve => server.close(resolve)));
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     const base = `http://127.0.0.1:${server.address().port}`;
     const health = await fetch(base + '/health');
     assert.equal((await health.json()).status, 'ok');
-    for (const route of ['/api/claim-license', '/api/check-license', '/api/auth/google', '/api/account/backup', '/api/business', '/webhook/shopier', '/licenses']) {
+    for (const route of ['/api/claim-license', '/api/check-license', '/api/auth/google', '/api/account/backup', '/api/business', '/webhook/shopier', '/licenses', '/api/ai-assistant']) {
         assert.equal((await fetch(base + route, { method: 'POST', body: '{}' })).status, 404, route);
     }
     assert.equal((await fetch(base + '/health', { headers: { Origin: 'https://evil.example' } })).status, 403);
-    const ai = await fetch(base + '/api/ai-assistant', { method: 'POST', body: '{broken' });
-    assert.deepEqual([ai.status, (await ai.json()).reason], [502, 'AI isteği tamamlanamadı.']);
 });
 
 test('IPv6 clients share one rate limit per /64 network', () => {

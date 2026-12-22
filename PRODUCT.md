@@ -28,7 +28,6 @@ Phone in one hand at a kitchen counter, often in dim evening light; shake/stir t
 
 - 440+ cocktail database (cocktails.json, static tarif/ and rehber/ pages for SEO).
 - Bar engine, filters (alcoholic/non-alcoholic, taste profiles), personal notebook (last 100 makes, likes, 300-char notes), favorites, custom recipes, shopping list, backup/transfer codes.
-- AI Barmen chat assistant (server-side key, rate limited).
 - Entirely free, funded by ads. No accounts, memberships or payments; all user data stays on the device.
 - Stack: vanilla JS, Tailwind CSS, static HTML; Electron + Android wrappers. Redesign must preserve all JS behavior and DOM ids/hooks; visual layer only.
 - Language: Turkish (i18n units exist).

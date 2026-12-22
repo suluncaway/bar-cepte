@@ -9,7 +9,7 @@ Bar Cepte için güvenlik incelemecisisin. Kod değiştirmezsin; bulgu raporlars
 Önce `git diff` (ve gerekirse `git diff origin/main...HEAD`) ile değişikliği gör, sonra ilgili kodu oku.
 
 Öncelikli kontroller:
-- **XSS**: `innerHTML`, `insertAdjacentHTML`, şablon dizgileri — kullanıcı/AI/tarif verisi kaçışlanıyor mu? AI asistan çıktısı dahil.
+- **XSS**: `innerHTML`, `insertAdjacentHTML`, şablon dizgileri — kullanıcı/tarif verisi kaçışlanıyor mu?
 - **Sunucu**: girdi doğrulama, path traversal (`desktop-server.js`, preview), rate limit, hata mesajında sızıntı, CORS.
 - **Sırlar**: koda, testlere veya istemci paketine (`web-assets.json`) giren anahtar/token var mı?
 - **Service worker**: kimlikli/özel yanıtlar önbelleğe alınıyor mu?

@@ -29,8 +29,7 @@ html { scrollbar-color:var(--keyline-strong) var(--bg-main); accent-color:var(--
 a { text-underline-offset:3px; text-decoration-thickness:1px; }
 
 /* Display voice: condensed, tall, printed */
-#brand-title,.topbar h1,.hero-copy h2,.editorial-hero h2,.section-intro h2,.cocktail-card h3,
-.ai-assistant-heading h2,.ai-recipe-card h3,.personal-panel h2,#personal-dialog h2,.personal-stock summary,
+#brand-title,.topbar h1,.hero-copy h2,.editorial-hero h2,.section-intro h2,.cocktail-card h3,.personal-panel h2,#personal-dialog h2,.personal-stock summary,
 .home-daily h2,.tutorial-dialog h2,
 :where(.app-main) h2,:where(.app-main) h3 { font-family:var(--font-display)!important; font-weight:800; letter-spacing:.005em; text-wrap:balance; }
 .hero-copy h2 span { font-style:normal; color:var(--citrus); background:none; -webkit-background-clip:border-box; background-clip:border-box; }
@@ -195,20 +194,6 @@ dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
 @property --p { syntax:'<number>'; inherits:true; initial-value:0; }
 @media (prefers-reduced-motion: reduce) { .timer-coaster, .timer-coaster.is-served .timer-stamp { transition:none; } }
 
-/* AI Barmen */
-.ai-assistant-shell { background:var(--surface); border:2px solid var(--keyline); box-shadow:none; border-radius:var(--r-lg); }
-.ai-assistant-heading { border-bottom:2px solid var(--keyline); }
-.ai-orb { background:var(--night); border-color:transparent; color:#092328; box-shadow:none; }
-.ai-kicker,.ai-context-strip b { color:var(--night); }
-.ai-status i { background:var(--mint); box-shadow:none; }
-.ai-message-avatar { background:var(--night); color:#092328; }
-.ai-message-bubble { background:var(--surface-raised); border-color:var(--keyline); color:var(--ink); border-radius:var(--r-md); }
-.ai-message-user .ai-message-bubble { background:var(--citrus); border-color:transparent; }
-.ai-recipe-card { background:var(--surface-sunk); border:1.5px solid var(--keyline); border-radius:var(--r-md); }
-.ai-recipe-actions button { border:1.5px solid var(--keyline-strong); color:var(--ink); border-radius:var(--r-sm); }
-.ai-recipe-actions button:first-child,.ai-chat-composer button { background:var(--citrus); border:0; }
-.ai-quick-prompts button:hover { border-color:var(--ink); color:var(--ink); }
-.ai-chat-composer { background:var(--surface-sunk); border:1.5px solid var(--keyline-strong); border-radius:var(--r-md); }
 
 /* Tailwind amber/emerald/rose utilities -> coaster hues */
 .text-amber-200,.text-amber-300,.text-amber-400,.text-amber-500,[class*="text-amber-300/"],[class*="text-amber-400/"],[class*="text-amber-200/"] { color:var(--citrus)!important; }
@@ -300,7 +285,6 @@ dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
 .main-navigation > #tab-ingredients,.main-navigation > #tab-bar { --hue:var(--mint); }
 .main-navigation > #tab-favorites { --hue:var(--cherry); }
 .main-navigation > #tab-shop { --hue:var(--clay); }
-.main-navigation > #tab-ai { --hue:var(--night); }
 
 /* Phones: four fixed tabs + "Daha fazla"; secondary sections open as full-width rows above the bar */
 @media (max-width:767px) {
@@ -312,7 +296,6 @@ dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
   .main-navigation:not(.show-more):has(> [data-nav-secondary][aria-current="page"]) > .nav-more { --hue:var(--citrus); color:var(--on-citrus)!important; background:var(--hue)!important; font-weight:700; }
   .main-navigation:not(.show-more):has(> #tab-bar[aria-current="page"]) > .nav-more { --hue:var(--mint); }
   .main-navigation:not(.show-more):has(> #tab-shop[aria-current="page"]) > .nav-more { --hue:var(--clay); }
-  .main-navigation:not(.show-more):has(> #tab-ai[aria-current="page"]) > .nav-more { --hue:var(--night); }
 }
 /* Wizard ingredient list: grouped, taller window, readable rows */
 #personal-dialog .personal-ingredients { max-height:min(48vh,420px); border-color:var(--keyline); }
@@ -470,7 +453,6 @@ html[data-theme="light"] .main-navigation > :is(#tab-ingredients,#tab-bar,#tab-s
 html[data-theme="light"] .main-navigation:not(.show-more):has(> [data-nav-secondary][aria-current="page"]) > .nav-more { color:#ffffff!important; }
 html[data-theme="light"] .main-navigation:not(.show-more):has(> #tab-bar[aria-current="page"],> #tab-shop[aria-current="page"]) > .nav-more { color:#092328!important; }
 html[data-theme="light"] .cocktail-card > button.pill-btn { background:rgba(244,249,244,.92)!important; border-color:var(--keyline-strong)!important; color:var(--ink)!important; }
-html[data-theme="light"] .ai-message-bubble { color:var(--ink)!important; }
 @media (max-width:767px) { html[data-theme="light"] .main-navigation { box-shadow:0 10px 28px rgba(9,35,40,.18)!important; } }
 
 /* Recipe detail: an opened card becomes a reading window */
@@ -500,9 +482,8 @@ body:has(.cocktail-card .details-section.open) .app-header { z-index:0; }
 
 /* Ink on fills: every citrus/mint/hue fill carries dark ink, never white */
 :is(.primary-action,.btn-primary,
-  .bg-amber-500,.bg-amber-400,.ai-recipe-actions button:first-child,.ai-chat-composer button,#affiliate-banner a,
-  #discovery-controls button[class*="bg-amber-500"]:not(#btn-fav-filter),.personal-servings [aria-pressed="true"],
-  .ai-message-user .ai-message-bubble,.tutorial-actions .primary-action) { color:var(--on-citrus)!important; }
+  .bg-amber-500,.bg-amber-400,#affiliate-banner a,
+  #discovery-controls button[class*="bg-amber-500"]:not(#btn-fav-filter),.personal-servings [aria-pressed="true"],.tutorial-actions .primary-action) { color:var(--on-citrus)!important; }
 #affiliate-banner a { color:#092328!important; }
 /* Step-by-step mix button */
 [data-action="open-mix-mode"] { background:var(--citrus)!important; color:var(--on-citrus)!important; border:0!important; }
@@ -614,9 +595,9 @@ html[data-theme="light"] .hero-video-control { color:#f3ead8!important; }
 #ingredients-container > div[role="button"][aria-pressed="false"] { border-color:var(--keyline)!important; }
 #ingredients-container > div[role="button"][aria-pressed="false"]:hover { border-color:var(--ink)!important; }
 
-/* Other panels (Barım, Tarif ekle, Tariflerim, Alışveriş, Yedekleme, AI Barmen) and the footer:
+/* Other panels (Barım, Tarif ekle, Tariflerim, Alışveriş, Yedekleme) and the footer:
    one width, display headings like every other screen, no boxes inside boxes. */
-:is(#bar-dashboard,#custom-recipe-panel,#my-recipes-panel,#shopping-list-panel,#sync-panel,#ai-assistant-panel):not(.hidden) { width:100%; max-width:920px; margin-inline:auto; }
+:is(#bar-dashboard,#custom-recipe-panel,#my-recipes-panel,#shopping-list-panel,#sync-panel):not(.hidden) { width:100%; max-width:920px; margin-inline:auto; }
 :is(#custom-recipe-panel,#my-recipes-panel,#shopping-list-panel,#sync-panel) > .acrylic-card h2:first-of-type,
 #bar-dashboard > .acrylic-card > div:first-child h2 {
   font:800 clamp(30px,3.4vw,40px)/1 var(--font-display)!important; text-transform:uppercase!important; letter-spacing:0!important; color:var(--ink)!important; display:block;
@@ -660,11 +641,6 @@ html[data-theme="light"] .hero-video-control { color:#f3ead8!important; }
 #custom-recipe-panel input[type=file]::file-selector-button { margin-right:12px; min-height:36px; padding:0 14px; border:1.5px solid var(--keyline-strong); border-radius:var(--r-sm); background:transparent; color:var(--ink); font:600 13px var(--font-body); cursor:pointer; }
 #custom-recipe-panel input[type=file]::file-selector-button:hover { border-color:var(--ink); }
 #custom-recipe-panel .space-y-3 > div:has(input[type=file]) { background:transparent!important; border:0!important; padding:0!important; }
-/* AI Barmen: no kicker; the textarea is part of the composer (one outline, on focus-within) */
-.ai-kicker { display:none!important; }
-.ai-chat-composer textarea { border:0!important; outline:0!important; background:transparent!important; box-shadow:none!important; min-height:44px; padding:10px 0!important; font-size:15px!important; }
-.ai-chat-composer:focus-within { outline:2px solid var(--citrus); outline-offset:1px; }
-.ai-quick-prompts button { min-height:40px; font-size:13px!important; }
 /* Footer legal note: quiet board + keyline, sentence case */
 .app-footer .mt-4.rounded-2xl { background:transparent!important; border:2px solid var(--keyline)!important; border-radius:var(--r-lg)!important; padding:16px!important; }
 .app-footer .mt-4.rounded-2xl > div:first-child { color:var(--ink)!important; letter-spacing:0!important; font-size:13px!important; }
@@ -745,19 +721,6 @@ html[data-theme="light"] #top-ingredients .flex-wrap > span, html[data-theme="li
 #mix-step-body .mix-ingredients .bci { color:var(--mint); }
 #mix-step-body .mix-done { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; padding-top:12px; border-top:2px solid var(--keyline); color:var(--mint); font-weight:700; }
 
-/* AI panel: nothing under 12px, and the composer hint fits on one phone line */
-.ai-status,.ai-context-strip,.ai-assistant-footnote,.ai-recipe-actions button { font-size:12px; }
-.ai-assistant-heading p,.ai-recipe-card p,.ai-recipe-card ul,.ai-recipe-card ol { font-size:13px; }
-.ai-assistant-footnote { color:var(--muted); flex-wrap:wrap; }
-@media (max-width:767px) {
-  .ai-context-strip,.ai-assistant-footnote { font-size:12px; }
-  .ai-assistant-heading p { font-size:13px; }
-}
-/* AI panel text follows the theme (style.css hard-codes pale greys that vanish on the light theme) */
-.ai-assistant-heading p,.ai-status,.ai-context-strip,.ai-recipe-card p { color:var(--muted); }
-.ai-recipe-card ul,.ai-recipe-card ol,.ai-quick-prompts button { color:var(--ink); }
-.ai-quick-prompts button { border-color:var(--keyline-strong); }
-.ai-recipe-card .ai-recipe-label { color:var(--night); font-weight:700; }
 
 /* Light theme: --mint and the dark theme's pink are fills there, too pale for text */
 html[data-theme="light"] :is(#ready-count,#selected-ingredients-tray > div:first-child > span:first-child) { color:#1d6b4b!important; }
@@ -807,11 +770,11 @@ html[data-theme="light"] .app-footer .mt-4.rounded-2xl > div:first-child > span:
 
 /* Touch: controls are at least 44px, small marks get a larger hit area */
 @media (max-width:767px), (pointer:coarse) {
-  .alcohol-subcat-btn,.subcat-btn,.home-see-all,[data-action="clear-all-ingredients"],#btn-force-sync,[data-ui="ui-37"],.ai-quick-prompts button,
+  .alcohol-subcat-btn,.subcat-btn,.home-see-all,[data-action="clear-all-ingredients"],#btn-force-sync,[data-ui="ui-37"],
   #recipes-display-sections .pill-btn.px-6,#smart-recommendation-banner button,.cocktail-card :is(.portion-btn,.rc-tool,.rc-link) { min-height:44px!important; }
   .cocktail-card .portion-btn { min-width:44px; }
   .cocktail-card .rc-link { min-width:44px; }
-  .cocktail-card > button[data-action],#ai-chat-send { width:44px; height:44px; flex:none; }
+  .cocktail-card > button[data-action] { width:44px; height:44px; flex:none; }
   [data-action="remove-ingredient"] { position:relative; min-width:24px; min-height:24px; }
   [data-action="remove-ingredient"]::after { content:""; position:absolute; inset:-10px; }
 }

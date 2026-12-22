@@ -14,8 +14,8 @@
     <script src="theme.js"></script>
     <link rel="stylesheet" href="tailwind.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="visual-refresh.css?v=45">
-    <link rel="stylesheet" href="vivid.css?v=34">
+    <link rel="stylesheet" href="visual-refresh.css?v=46">
+    <link rel="stylesheet" href="vivid.css?v=35">
     <link rel="stylesheet" href="icons.css?v=1">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -110,7 +110,6 @@
                 <button data-nav-secondary id="tab-my-recipes" data-ui="ui-21" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">Tariflerim</button>
                 <button data-nav-secondary id="tab-shop" data-ui="ui-22" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">Alışveriş</button>
                 <button data-nav-secondary id="tab-sync" data-ui="ui-23" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">Yedekleme</button>
-                <button data-nav-secondary id="tab-ai" type="button" class="text-amber-300 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-amber-200 font-semibold"><i class="bci bci-sparkle" aria-hidden="true"></i> AI Barmen</button>
             </div>
 
     </header>
@@ -372,31 +371,6 @@
             </div>
         </section>
 
-        <section id="ai-assistant-panel" class="hidden px-4 animate-fade-in space-y-4" aria-labelledby="ai-assistant-title">
-            <div class="ai-assistant-shell">
-                <div class="ai-assistant-heading">
-                    <div class="ai-orb" aria-hidden="true"><i class="bci bci-sparkle" aria-hidden="true"></i></div>
-                    <div><span class="ai-kicker">BAR CEPTE INTELLIGENCE</span><h2 id="ai-assistant-title">AI Barmen</h2><p>Barını tanıyan, tarif geliştiren kişisel miksoloji asistanın.</p></div>
-                    <span class="ai-status"><i></i> Hazır</span>
-                </div>
-                <div class="ai-context-strip"><span><i class="bci bci-martini" aria-hidden="true"></i> <b id="ai-inventory-count">0</b> malzeme barında</span><span>Tariflerini ve tercihlerini dikkate alır</span></div>
-                <div id="ai-chat-messages" class="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions">
-                    <div class="ai-message ai-message-assistant"><span class="ai-message-avatar"><i class="bci bci-sparkle" aria-hidden="true"></i></span><div class="ai-message-bubble">Merhaba! Barındaki malzemeleri kullanarak tarif önerebilir, yeni kokteyller tasarlayabilir veya mevcut tarifleri geliştirebilirim. Ne hazırlamak istersin?</div></div>
-                </div>
-                <div id="ai-recipe-results" class="ai-recipe-results" aria-live="polite"></div>
-                <div class="ai-quick-prompts">
-                    <button type="button" data-ai-prompt="Barımdaki malzemelerle hemen yapabileceğim 3 tarif öner."><i class="bci bci-martini" aria-hidden="true"></i> Barımla ne yapabilirim?</button>
-                    <button type="button" data-ai-prompt="Tatlı ve ferah, dengeli bir kokteyl tasarla."><i class="bci bci-sparkle" aria-hidden="true"></i> Bana özel tarif oluştur</button>
-                    <button type="button" data-ai-prompt="Klasik bir kokteyl için elimdeki malzemelerle en iyi alternatifleri öner.">Malzeme alternatifi bul</button>
-                </div>
-                <form id="ai-chat-form" class="ai-chat-composer">
-                    <label class="sr-only" for="ai-chat-input">AI Barmen'e mesaj yaz</label>
-                    <textarea id="ai-chat-input" rows="1" maxlength="1000" placeholder="Örn. ekşi, ferah, cinli…" required></textarea>
-                    <button id="ai-chat-send" type="submit" aria-label="Mesajı gönder">↑</button>
-                </form>
-                <div class="ai-assistant-footnote"><span>18+ · Sorumlu tüketim</span><span>AI yanıtları tahmin içerebilir. Ölçüleri kontrol et.</span></div>
-            </div>
-        </section>
 
         <!-- 7. Kokteyl Listeleme Alanları -->
         <div id="recipes-display-sections" class="hidden recipe-content">
@@ -617,14 +591,13 @@
     <script src="security.js?v=45" defer></script>
     <script src="personal-bar.js?v=43" defer></script>
     <script src="inventory.js?v=43" defer></script>
-    <script src="game.js?v=75" defer></script>
+    <script src="game.js?v=76" defer></script>
     <script src="personal-ui.js?v=47" defer></script>
-    <script src="tutorial.js?v=2" defer></script>
+    <script src="tutorial.js?v=3" defer></script>
     <script src="dynamic-ui.js?v=51" defer></script>
     <script src="editorial-ui.js?v=46" defer></script>
     <script src="ui-bindings.js?v=44" defer></script>
     <script src="support.js" defer></script>
     <script src="ads.js" defer></script>
-    <script src="ai-assistant-ui.js?v=3" defer></script>
 </body>
 </html>
