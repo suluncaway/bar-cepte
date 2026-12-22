@@ -20,13 +20,12 @@
 ## ✨ Öne Çıkan Özellikler
 
 - 🧭 **Kolay Başlangıç:** İsteğe bağlı üç adımda içecek ve tat tercihini seç, mevcut barını koruyarak malzemelerini ekle.
-- 📔 **Kişisel Defter:** Son 100 hazırlamanı, beğenilerini ve 300 karaktere kadar notlarını ücretsiz sakla; manuel veya bulut yedeğinle taşı.
+- 📔 **Kişisel Defter:** Son 100 hazırlamanı, beğenilerini ve 300 karaktere kadar notlarını ücretsiz sakla, yedek kodunla taşı.
 - 🍹 **Sana Uygun:** Tercihlerine ve mevcut malzemelerine göre fotoğraflı, gerekçeli öneriler; eksik malzemeler açıkça belirtilir.
 - 📚 **440+ Kokteyl Veritabanı:** Popüler klasiklerden modern miksoloji reçetelerine geniş arşiv.
 - 🧠 **Akıllı Bar Motoru:** Evindeki malzemeleri seç, anında yapabileceğin kokteylleri listele.
 - ✦ **AI Barmen:** Bar envanterini ve tarif arşivini dikkate alan sohbet asistanı; yeni kokteyl oluşturma, tarifleri kişisel deftere kaydetme ve eksik malzemeleri alışveriş listesine ekleme.
 - 💡 **"Bunu Alırsan +X Tarif":** En az harcamayla en çok kokteyli açacak malzeme önerileri.
-- 👑 **Bar Cepte Reserve:** Reklamsız deneyim, özel speakeasy seçkileri ve parti modu.
 - 🍹 **Gelişmiş Filtreler:** Alkollü / alkolsüz, tat profilleri (tatlı, ekşi, sert, ferah).
 - ⏱️ **Barmen Araçları:** Dahili çalkalama / karıştırma sayacı ve ekran açık tutma modu (Wake Lock).
 - ❤️ **Kişisel Bar:** Favori kokteyller, fotoğraflı özel tarif ekleme ve eksik malzeme alışveriş listesi.
@@ -67,7 +66,9 @@ Uygulamayı doğrudan web üzerinden kullanabilir veya cihazınıza kurabilirsin
 
 ---
 
-## 🤖 AI Barmen yapılandırması
+## 🤖 API sunucusu (AI Barmen)
+
+`scripts/server.js` yalnızca AI Barmen'i ve anonim kullanım sayaçlarını sunar; hesap, ödeme ya da kişisel veri tutmaz. Render ayarları: Build `npm ci --omit=dev --ignore-scripts`, Start `npm run start:server` (eski `start:webhook` adı da çalışır), Health Check `/health`. İsteğe bağlı değişkenler: `DATABASE_URL` (sayaçlar için PostgreSQL), `ADMIN_TOKEN` (`/api/metrics/summary` erişimi).
 
 AI Barmen için Render servisinde `OPENAI_API_KEY` gizli ortam değişkenini tanımlayın. İsteğe bağlı `OPENAI_MODEL` varsayılanı `gpt-5.5` değeridir. API anahtarını hiçbir zaman HTML/JavaScript dosyasına veya Git deposuna eklemeyin. İstekler IP başına saatlik 12 çağrı ile sınırlandırılır.
 
@@ -96,5 +97,3 @@ Tüm hakları saklıdır.
 ## Hata inceleme raporu
 
 Uygulanan düzeltmeler, doğrulama sonuçları ve yayın öncesi gereksinimler: [15 Ekim 2026 raporu](tests/BUGFIX-PLAN.md).
-
-Ücretsiz kalıcı lisans deposu: [Neon + Render kurulumu](tests/NEON-SETUP.md).

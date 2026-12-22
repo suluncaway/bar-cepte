@@ -165,7 +165,10 @@ function createAIAssistant({ apiKey = process.env.OPENAI_API_KEY, model = proces
             throw Object.assign(new Error(status === 429 ? 'AI servisi şu anda yoğun. Biraz sonra tekrar dene.' : 'AI servisine ulaşılamadı. Lütfen daha sonra tekrar dene.'), { status: status === 429 ? 429 : 502 });
         }
         const response = await apiResponse.json();
-        const parsed = JSON.parse(extractOutputText(response));
+        let parsed;
+        // JSON.parse errors quote the input; the chat must never reach the server log.
+        const output = extractOutputText(response);
+        try { parsed = JSON.parse(output); } catch { throw new Error('AI returned invalid JSON'); }
         return normalizeModelResult(parsed, input.language);
     }
     return { respond };

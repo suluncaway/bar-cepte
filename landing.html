@@ -83,7 +83,7 @@
         <div><dt>AI Barmen</dt><dd>Elindekilere göre soru sor, ikame malzeme ya da yeni fikir iste.</dd></div>
         <div><dt>Alkolsüz tarifler</dt><dd>Alkolsüz seçenekleri tek dokunuşla ayır.</dd></div>
         <div><dt>Çevrimdışı</dt><dd>Tarifler ve barın internet olmadan da açılır.</dd></div>
-        <div><dt>Reserve</dt><dd>İsteğe bağlı üyelik: reklamsız kullanım ve speakeasy seçkileri. Temel özellikler ücretsiz kalır.</dd></div>
+        <div><dt>Yedekleme</dt><dd>Barını ve tariflerini tek bir kodla başka cihaza taşı.</dd></div>
       </dl>
     </section>
 
@@ -100,8 +100,8 @@
     <section class="section faq shell" id="sss" aria-labelledby="sss-title">
       <h2 id="sss-title">Sık sorulanlar</h2>
       <div class="faq-list">
-        <details open><summary>Kullanmak ücretsiz mi?</summary><p>Evet. Bar Cepte'nin temel özelliklerini web'de ve desteklenen cihazlarda ücretsiz kullanabilirsin.</p></details>
-        <details><summary>Üyelik gerekiyor mu?</summary><p>Hayır. Hemen başlayabilirsin; hesap yalnızca verilerini cihazlar arasında taşımak istediğinde gerekir.</p></details>
+        <details open><summary>Kullanmak ücretsiz mi?</summary><p>Evet, bütün özellikleriyle ücretsiz. Ücretli sürüm ya da abonelik yok; masraflar reklamlarla karşılanıyor.</p></details>
+        <details><summary>Üyelik gerekiyor mu?</summary><p>Hayır, hesap açmıyorsun. Barın ve tariflerin kendi cihazında saklanır; başka cihaza geçerken yedek kodunu kullanırsın.</p></details>
         <details><summary>Çevrimdışı çalışır mı?</summary><p>Evet. Bir kez açtıktan sonra tariflere ve kendi barına internet olmadan da ulaşırsın.</p></details>
         <details><summary>Alkolsüz tarifler var mı?</summary><p>Evet. Alkolsüz tarifleri tek dokunuşla filtreleyebilir, zevkine göre keşfedebilirsin.</p></details>
       </div>
@@ -157,6 +157,7 @@
       var li = document.createElement('li');
       li.innerHTML = '<a class="coaster" href="https://barcepte.com.tr/tarif/' + d[1] + '.html"><span class="coaster-name"></span><span class="coaster-status"></span><span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></a>';
       li.querySelector('.coaster-name').textContent = d[0];
+      if (d[0] !== 'Cin Tonik') li.querySelector('.coaster-name').lang = 'en'; // English names uppercase without a dotted İ
       list.appendChild(li);
       return li;
     });

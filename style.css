@@ -51,8 +51,6 @@ input:focus, textarea:focus, select:focus { outline: 1px solid var(--accent-gold
 .topbar button { border-radius: 6px; min-height: 37px; background: transparent; border-color: var(--border-glass); font-weight: 500; font-size: var(--text-xs); padding: 8px 12px; box-shadow: none; }
 .topbar button:hover { background: var(--surface-raised); }
 .topbar [data-support-button] { color: var(--accent-gold); border-color: #5c553d; }
-.topbar #btn-open-reserve { color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 119, 6, 0.1)); }
-.topbar #btn-open-reserve:hover { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
 .main-navigation { max-width: 1200px; margin: auto; padding: 0 28px; display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
 .main-navigation::-webkit-scrollbar { display:none; }
 .main-navigation > button { position: relative; flex-shrink: 0; min-height: 46px; padding: 8px 0 14px; border: 0; border-radius: 0; color: var(--muted); background: transparent; font-size: 13px; font-weight: 500; }
@@ -160,7 +158,6 @@ input:focus, textarea:focus, select:focus { outline: 1px solid var(--accent-gold
 dialog { margin:auto; }
 dialog::backdrop { background:rgba(0,0,0,.7); }
 #shaker-timer-modal > div,#update-modal > div { background:#172922; border-radius:12px; border-color:#526346; }
-#reserve-modal .acrylic-card, #auth-modal .acrylic-card { background:#14231e; border-color:rgba(213,180,123,.35); box-sizing:border-box; }
 .google-signin-wrapper, #google-signin-btn-container, #google-signin-btn-container > div, #google-signin-btn-container iframe { color-scheme:light!important; background:transparent!important; }
 #google-signin-btn-container { display:flex; justify-content:center; align-items:center; width:100%; min-height:44px; margin:4px auto; }
 #google-signin-btn-container > div { border-radius:9999px!important; overflow:hidden!important; display:inline-flex!important; max-width:100%!important; -webkit-mask-image:-webkit-radial-gradient(white,black); }
@@ -193,18 +190,15 @@ dialog::backdrop { background:rgba(0,0,0,.7); }
     .brand-mark { width:32px; height:39px; flex-shrink:0; }
     .brand-mark svg { width:26px; height:26px; }
     .topbar h1 { font-size:clamp(19px, 5.2vw, 24px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; margin:0; }
-    #reserve-brand-badge { font-size:7px!important; padding:1px 4px!important; letter-spacing:0.5px!important; flex-shrink:0; }
     #status { font-size:11px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     
-    /* Sağ Üst Ana Aksiyonlar (Dil, Reserve, Profil) */
+    /* Sağ Üst Ana Aksiyonlar */
     .topbar-primary-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
     .topbar-primary-actions button {
         height:34px; min-height:34px; width:auto; padding:5px 9px; border-radius:8px; font-size:11px;
         display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0;
     }
     #btn-lang-toggle { min-width:54px; padding:5px 9px!important; font-weight:700; }
-    #btn-open-reserve { min-width:34px; padding:5px 9px!important; }
-    #btn-auth-user { min-width:34px; padding:5px 9px!important; }
 
     /* Barmen Hızlı Araçlar Çubuğu (Pill Ribbon) */
     .topbar-tools-ribbon {
@@ -223,8 +217,8 @@ dialog::backdrop { background:rgba(0,0,0,.7); }
     .topbar-tools-ribbon [data-support-button] { border-color:rgba(213,180,123,0.35); color:var(--accent-gold); }
     .topbar-tools-ribbon span.hidden.sm\:inline { display:inline!important; font-size:10.5px; font-weight:600; color:#cbd5e1; }
 
-    #reserve-modal, #auth-modal, #shaker-timer-modal, #mix-mode-modal { padding:12px; }
-    #reserve-modal .acrylic-card, #auth-modal .acrylic-card, #shaker-timer-modal .acrylic-card { padding:18px 16px; border-radius:18px; max-height:88dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    #shaker-timer-modal, #mix-mode-modal { padding:12px; }
+    #shaker-timer-modal .acrylic-card { padding:18px 16px; border-radius:18px; max-height:88dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
     .main-navigation { padding:0 14px; gap:20px; -webkit-overflow-scrolling:touch; }
     .main-navigation > button { font-size:12px; min-height:43px; }
     .app-main { padding:0 14px; }

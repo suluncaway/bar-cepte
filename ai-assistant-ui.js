@@ -4,6 +4,44 @@
     const $ = id => document.getElementById(id);
     const messages = [];
     let busy = false;
+    const HISTORY_CHARS = 1500; // the server rejects a history entry longer than this
+    const isEn = () => window.currentLang === 'en';
+    const t = (tr, en) => isEn() ? en : tr;
+    // [selector, Turkish, English] for the panel's static text; buttons keep their icon.
+    const PANEL_TEXT = [
+        ['#ai-assistant-title', 'AI Barmen', 'AI Bartender'],
+        ['.ai-assistant-heading p', 'Barını tanıyan, tarif geliştiren kişisel miksoloji asistanın.', 'Your personal mixology assistant: it knows your bar and develops recipes.'],
+        ['.ai-status', ' Hazır', ' Ready'],
+        ['.ai-context-strip span:first-child', ' malzeme barında', ' ingredients in your bar'],
+        ['.ai-context-strip span:last-child', 'Tariflerini ve tercihlerini dikkate alır', 'Takes your bar and recipes into account'],
+        ['#ai-chat-messages .ai-message:first-child .ai-message-bubble', 'Merhaba! Barındaki malzemeleri kullanarak tarif önerebilir, yeni kokteyller tasarlayabilir veya mevcut tarifleri geliştirebilirim. Ne hazırlamak istersin?', 'Hi! I can suggest recipes from the ingredients in your bar, design new cocktails or improve existing ones. What would you like to make?'],
+        ['label[for="ai-chat-input"]', "AI Barmen'e mesaj yaz", 'Write a message to the AI Bartender'],
+        ['.ai-assistant-footnote span:first-child', '18+ · Sorumlu tüketim', '18+ · Drink responsibly'],
+        ['.ai-assistant-footnote span:last-child', 'AI yanıtları tahmin içerebilir. Ölçüleri kontrol et.', 'AI answers can be wrong. Check the measures.']
+    ];
+    const PROMPTS = [
+        [[' Barımla ne yapabilirim?', 'Barımdaki malzemelerle hemen yapabileceğim 3 tarif öner.'], [' What can I make?', 'Suggest 3 recipes I can make right now with the ingredients in my bar.']],
+        [[' Bana özel tarif oluştur', 'Tatlı ve ferah, dengeli bir kokteyl tasarla.'], [' Create a recipe for me', 'Design a balanced cocktail that is sweet and refreshing.']],
+        [['↗ Malzeme alternatifi bul', 'Klasik bir kokteyl için elimdeki malzemelerle en iyi alternatifleri öner.'], ['↗ Find a substitute', 'Suggest the best substitutes for a classic cocktail using the ingredients I have.']]
+    ];
+
+    function setText(el, text) {
+        if (el) el.lastChild.textContent = text; // the last node is the label; icons and counters come before it
+    }
+
+    function applyLanguage() {
+        const panel = $('ai-assistant-panel');
+        if (!panel) return;
+        PANEL_TEXT.forEach(([selector, tr, en]) => setText(panel.querySelector(selector), t(tr, en)));
+        panel.querySelectorAll('[data-ai-prompt]').forEach((button, i) => {
+            const [label, prompt] = PROMPTS[i][isEn() ? 1 : 0];
+            setText(button, label);
+            button.setAttribute('data-ai-prompt', prompt);
+        });
+        const input = $('ai-chat-input');
+        if (input) input.placeholder = t('Örn. ekşi, ferah, cinli…', 'E.g. sour, fresh, with gin…');
+        $('ai-chat-send')?.setAttribute('aria-label', t('Mesajı gönder', 'Send message'));
+    }
 
     function addMessage(role, text, typing = false) {
         const host = $('ai-chat-messages');
@@ -34,15 +72,15 @@
             const desc = document.createElement('p');
             desc.textContent = recipe.description || '';
             const meta = document.createElement('p');
-            meta.textContent = [recipe.alcoholic ? 'Alkollü' : 'Alkolsüz', recipe.glass, recipe.taste].join(' · ');
+            meta.textContent = [recipe.alcoholic ? t('Alkollü', 'Alcoholic') : t('Alkolsüz', 'Non-alcoholic'), recipe.glass, recipe.taste].join(' · ');
             const ingredientTitle = document.createElement('p');
-            ingredientTitle.textContent = 'Malzemeler';
-            ingredientTitle.style.color = '#e4c78e';
+            ingredientTitle.textContent = t('Malzemeler', 'Ingredients');
+            ingredientTitle.className = 'ai-recipe-label';
             const ingredients = document.createElement('ul');
             const missing = [];
             (recipe.ingredients || []).forEach(item => {
                 const li = document.createElement('li');
-                li.textContent = (item.amount ? item.amount + ' ' : '') + item.name + (item.available ? '' : ' · Eksik');
+                li.textContent = (item.amount ? item.amount + ' ' : '') + item.name + (item.available ? '' : t(' · Eksik', ' · Missing'));
                 if (!item.available) {
                     li.className = 'ai-missing';
                     missing.push(item.name);
@@ -50,8 +88,8 @@
                 ingredients.appendChild(li);
             });
             const stepsTitle = document.createElement('p');
-            stepsTitle.textContent = 'Hazırlanışı';
-            stepsTitle.style.color = '#e4c78e';
+            stepsTitle.textContent = t('Hazırlanışı', 'Method');
+            stepsTitle.className = 'ai-recipe-label';
             const steps = document.createElement('ol');
             (recipe.instructions || []).forEach(step => {
                 const li = document.createElement('li');
@@ -62,20 +100,20 @@
             actions.className = 'ai-recipe-actions';
             const save = document.createElement('button');
             save.type = 'button';
-            save.textContent = '＋ Tariflerime kaydet';
+            save.textContent = t('＋ Tariflerime kaydet', '＋ Save to my recipes');
             save.addEventListener('click', () => {
                 const ok = window.BarAIAddRecipe?.(recipe);
-                save.textContent = ok ? 'Tariflerime eklendi' : 'Kaydedilemedi';
+                save.textContent = ok ? t('Tariflerime eklendi', 'Saved to my recipes') : t('Kaydedilemedi', 'Could not save');
                 save.disabled = true;
             });
             actions.appendChild(save);
             if (missing.length) {
                 const shop = document.createElement('button');
                 shop.type = 'button';
-                shop.textContent = 'Eksikleri alışverişe ekle';
+                shop.textContent = t('Eksikleri alışverişe ekle', 'Add missing to shopping list');
                 shop.addEventListener('click', () => {
                     const ok = window.BarAIAddMissingToShopping?.(missing);
-                    shop.textContent = ok ? 'Listeye eklendi' : 'Eklenemedi';
+                    shop.textContent = ok ? t('Listeye eklendi', 'Added to the list') : t('Eklenemedi', 'Could not add');
                     shop.disabled = true;
                 });
                 actions.appendChild(shop);
@@ -98,7 +136,7 @@
         if (input) input.value = '';
         addMessage('user', message);
         const context = window.BarAIContext?.() || { inventory: [], recipes: [], language: 'tr', unit: 'cl' };
-        const typing = addMessage('assistant', 'Barını ve tarif arşivini inceliyorum…', true);
+        const typing = addMessage('assistant', t('Barını ve tarif arşivini inceliyorum…', 'Looking through your bar and the recipe archive…'), true);
         const send = $('ai-chat-send');
         busy = true;
         if (send) send.disabled = true;
@@ -117,15 +155,16 @@
                 })
             });
             const result = await response.json().catch(() => ({}));
-            if (!response.ok || !result.success) throw new Error(result.reason || 'Asistana şu anda ulaşılamıyor.');
+            if (!response.ok || !result.success) throw new Error((!isEn() && result.reason) || t('Asistana şu anda ulaşılamıyor.', 'The assistant is not available right now. Please try again later.'));
             typing?.remove();
-            addMessage('assistant', result.message || 'Yanıt oluşturulamadı.');
-            messages.push({ role: 'user', content: message }, { role: 'assistant', content: result.message || '' });
+            const answer = String(result.message || '').trim() || t('Yanıt oluşturulamadı.', 'No answer was produced.');
+            addMessage('assistant', answer);
+            messages.push({ role: 'user', content: message }, { role: 'assistant', content: answer.slice(0, HISTORY_CHARS).trim() });
             while (messages.length > 8) messages.shift();
             addRecipeCards(result.recipes || []);
         } catch (error) {
             typing?.remove();
-            addMessage('assistant', error instanceof Error ? error.message : 'Bir bağlantı hatası oluştu.');
+            addMessage('assistant', error instanceof TypeError || !(error instanceof Error) ? t('Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.', 'Could not connect. Check your internet connection and try again.') : error.message);
         } finally {
             busy = false;
             if (send) send.disabled = false;
@@ -150,9 +189,10 @@
             }
         });
         updateInventoryCount();
+        applyLanguage();
     }
 
-    window.BarAI = { onOpen: updateInventoryCount, sendMessage };
+    window.BarAI = { onOpen: updateInventoryCount, sendMessage, applyLanguage };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
     else init();
 })();

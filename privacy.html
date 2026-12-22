@@ -4,100 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gizlilik Politikası & 18+ Yasal Uyarı — Bar Cepte</title>
-    <link rel="stylesheet" href="tailwind.css">
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Bar Cepte gizlilik politikası: cihazında kalan veriler, çerezler ve reklamlar, AI Barmen ve 18+ uyarısı.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta name="theme-color" content="#092328">
     <link rel="canonical" href="https://barcepte.com.tr/privacy.html">
     <meta name="robots" content="index, follow">
-<link rel="stylesheet" href="icons.css?v=1"></head>
-<body class="bg-[#07090e] text-slate-100 min-h-screen antialiased p-6 sm:p-10 max-w-3xl mx-auto space-y-6">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;family=Onest:wght@400;600;700&amp;display=swap">
+    <!-- Same look as the generated info pages (scripts/build-recipe-pages.js). -->
+    <style>
+        :root { --bg:#092328; --surface:#0e2f33; --line:rgba(139,187,146,.28); --line-strong:rgba(139,187,146,.45); --ink:#eef5ef; --muted:#a9c6b4; --accent:#8bbb92; --display:"Big Shoulders Display","Onest",system-ui,sans-serif; }
+        * { box-sizing:border-box; }
+        body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "Onest",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+        main { max-width:760px; margin:0 auto; padding:20px 20px 64px; }
+        a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
+        a:hover { color:#a8d0ae; }
+        a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+        .bar { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+        .bar a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:none; }
+        .bar button { min-height:44px; padding:0 14px; border:1.5px solid var(--line-strong); border-radius:8px; background:none; color:var(--ink); font:600 14px/1 "Onest",system-ui,sans-serif; cursor:pointer; }
+        .bar button:hover { border-color:var(--ink); }
+        h1,h2 { font-family:var(--display); font-weight:800; line-height:1; text-transform:uppercase; text-wrap:balance; }
+        h1 { margin:28px 0 12px; font-size:clamp(40px,9vw,64px); }
+        h2 { margin:44px 0 12px; font-size:30px; }
+        p,li { color:#d3e6d8; }
+        strong { color:var(--ink); }
+        ul { padding-left:20px; }
+        li { margin:8px 0; }
+        .meta,footer { color:var(--muted); font-size:14px; }
+        .notice { margin:28px 0 0; padding:20px 22px 8px; border:2px solid var(--line); border-radius:14px; background:var(--surface); }
+        .notice h2 { margin:0 0 12px; }
+        .contact a { display:block; width:fit-content; padding:10px 0; }
+        footer { margin-top:48px; padding-top:20px; border-top:2px solid var(--line); }
+    </style>
+</head>
+<body>
+<main>
+    <div class="bar">
+        <a href="index.html" data-i18n="back">← Bar Cepte'ye Dön</a>
+        <button id="privacy-lang-toggle" type="button" lang="en">English</button>
+    </div>
+    <h1 data-i18n="h1">Gizlilik Politikası & 18+ Yasal Uyarı</h1>
+    <p class="meta" data-i18n="updated">Son güncelleme: Aralık 2026</p>
 
-    <header class="border-b border-white/10 pb-6">
-        <div class="flex items-center justify-between mb-3">
-            <a id="privacy-back-link" href="index.html" class="inline-flex items-center gap-2 text-amber-400 text-xs font-bold hover:underline">
-                ← Bar Cepte'ye Dön
-            </a>
-            <button id="privacy-lang-toggle" type="button" class="pill-btn px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 text-[11px] font-semibold text-slate-300 flex items-center gap-1.5 hover:border-amber-500/40 hover:bg-white/10 transition-all cursor-pointer">
-                <span class="text-amber-300 font-black"> TR</span><span class="text-slate-500 text-[10px]">/</span><span class="text-slate-400 font-medium">EN</span>
-            </button>
-        </div>
-        <h1 id="privacy-h1" class="text-2xl font-black text-white tracking-tight flex items-center gap-2">
-            <span><i class="bci bci-shield" aria-hidden="true"></i></span> Gizlilik Politikası & 18+ Yasal Uyarı
-        </h1>
-        <p id="privacy-updated" class="text-xs text-slate-400 mt-1">Son güncelleme: Ekim 2026</p>
-    </header>
-
-    <!-- 18+ Yaş Sınırı ve Reklam Bildirimi -->
-    <section class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
-        <div class="flex items-center gap-2 text-amber-300 font-bold text-sm">
-            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-xs font-black border border-amber-500/40">18+</span>
-            <h2 id="privacy-sec1-title">Yetişkinlere Yönelik İçerik & Reklam Politikası</h2>
-        </div>
-        <p id="privacy-sec1-p1" class="text-xs text-slate-300 leading-relaxed">
-            Bar Cepte (<strong>barcepte.com.tr</strong>) platformunda sunulan kokteyl tarifleri, miksoloji kılavuzları, içerikler ve yayınlanan tüm reklamlar <strong>yalnızca 18 yaş ve üzeri yetişkin kullanıcılar</strong> içindir.
-        </p>
-        <p id="privacy-sec1-p2" class="text-xs text-slate-300 leading-relaxed">
-            Sitemiz hiçbir şekilde alkollü içki satışı yapmamaktadır ve reşit olmayan bireylerin alkol tüketimini kesinlikle teşvik etmemektedir. Türkiye Cumhuriyeti kanunları ve uluslararası yasal düzenlemeler uyarınca 18 yaşın altındaki kişilerin alkol tüketmesi, temin etmesi yasaktır. Sağlığınız için lütfen ölçülü ve sorumlu tüketiniz.
-        </p>
+    <section class="notice">
+        <h2 data-i18n="sec1Title">Yetişkinlere Yönelik İçerik & Reklam Politikası</h2>
+        <p data-i18n="sec1P1">Bar Cepte (<strong>barcepte.com.tr</strong>) platformunda sunulan kokteyl tarifleri, miksoloji kılavuzları, içerikler ve yayınlanan tüm reklamlar <strong>yalnızca 18 yaş ve üzeri yetişkin kullanıcılar</strong> içindir.</p>
+        <p data-i18n="sec1P2">Sitemiz hiçbir şekilde alkollü içki satışı yapmamaktadır ve reşit olmayan bireylerin alkol tüketimini kesinlikle teşvik etmemektedir. Türkiye Cumhuriyeti kanunları ve uluslararası yasal düzenlemeler uyarınca 18 yaşın altındaki kişilerin alkol tüketmesi, temin etmesi yasaktır. Sağlığınız için lütfen ölçülü ve sorumlu tüketiniz.</p>
     </section>
 
-    <!-- Google AdSense ve Çerezler -->
-    <section class="space-y-3 text-xs text-slate-300 leading-relaxed">
-        <h2 id="privacy-sec2-title" class="text-sm font-bold text-white flex items-center gap-2">
-            <span><i class="bci bci-cookie" aria-hidden="true"></i></span> Google AdSense ve Çerez (Cookie) Kullanımı
-        </h2>
-        <p id="privacy-sec2-p">
-            Bar Cepte, hizmetlerini ücretsiz olarak sürdürebilmek amacıyla Google AdSense gibi üçüncü taraf reklam ağlarını kullanmaktadır. Google dahil olmak üzere üçüncü taraf sağlayıcılar, sitemizde veya diğer web sitelerinde yapılan önceki ziyaretlere dayalı olarak reklam yayınlamak için çerezleri (cookies) kullanır.
-        </p>
-        <ul class="list-disc pl-5 space-y-1 text-slate-400">
-            <li id="privacy-sec2-l1">Google'ın reklam çerezlerini kullanması, Google ve iş ortaklarının kullanıcılarımıza Bar Cepte ve/veya internetteki diğer sitelere yaptıkları ziyaretlere dayalı olarak reklam sunmasını sağlar.</li>
-            <li id="privacy-sec2-l2">Kullanıcılar, <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Google Reklam Ayarları</a> sayfasını ziyaret ederek kişiselleştirilmiş reklamcılığı devre dışı bırakabilirler.</li>
-            <li id="privacy-sec2-l3">Tarayıcı ayarlarınız üzerinden çerez kullanımını istediğiniz zaman engelleyebilir veya temizleyebilirsiniz.</li>
+    <section>
+        <h2 data-i18n="sec2Title">Google AdSense ve Çerez (Cookie) Kullanımı</h2>
+        <p data-i18n="sec2P">Bar Cepte, hizmetlerini ücretsiz olarak sürdürebilmek amacıyla Google AdSense gibi üçüncü taraf reklam ağlarını kullanmaktadır. Google dahil olmak üzere üçüncü taraf sağlayıcılar, sitemizde veya diğer web sitelerinde yapılan önceki ziyaretlere dayalı olarak reklam yayınlamak için çerezleri (cookies) kullanır.</p>
+        <ul>
+            <li data-i18n="sec2L1">Google'ın reklam çerezlerini kullanması, Google ve iş ortaklarının kullanıcılarımıza Bar Cepte ve/veya internetteki diğer sitelere yaptıkları ziyaretlere dayalı olarak reklam sunmasını sağlar.</li>
+            <li data-i18n="sec2L2">Kullanıcılar, <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> sayfasını ziyaret ederek kişiselleştirilmiş reklamcılığı devre dışı bırakabilirler.</li>
+            <li data-i18n="sec2L3">Tarayıcı ayarlarınız üzerinden çerez kullanımını istediğiniz zaman engelleyebilir veya temizleyebilirsiniz.</li>
         </ul>
     </section>
 
-    <!-- Veri Güvenliği ve Yerel Depolama -->
-    <section class="space-y-3 text-xs text-slate-300 leading-relaxed">
-        <h2 id="privacy-sec3-title" class="text-sm font-bold text-white flex items-center gap-2">
-            <span><i class="bci bci-lock" aria-hidden="true"></i></span> Veri Gizliliği ve Yerel Depolama (LocalStorage)
-        </h2>
-        <p id="privacy-sec3-p">
-            Barınız, favorileriniz, özel tarifleriniz, tat tercihleriniz ve son 100 hazırlamanıza ait değerlendirme ve notlar cihazınızda (LocalStorage) saklanır. Bu alan şifreli bir kasa değildir; hassas bilgi yazmayın. Hazırlama geçmişini Barım bölümünden silebilirsiniz. Manuel yedek kodu bu verileri içerir. Google ile giriş ve bulut yedekleme kullanıldığında veriler hesabınıza bağlı sunucu yedeğine de aktarılır. Yerel silmelerin bulut yedeğine yansıması için yeniden yedekleyin.
-        </p>
+    <section>
+        <h2 data-i18n="sec3Title">Veri Gizliliği ve Yerel Depolama (LocalStorage)</h2>
+        <p data-i18n="sec3P">Barınız, favorileriniz, özel tarifleriniz, tat tercihleriniz ve son 100 hazırlamanıza ait değerlendirme ve notlar cihazınızda (LocalStorage) saklanır. Bu alan şifreli bir kasa değildir; hassas bilgi yazmayın. Hazırlama geçmişini Barım bölümünden silebilirsiniz. Manuel yedek kodu bu verileri içerir. Bar Cepte hesap açmaz; AI Barmen'e soru sorduğunuzda iletilenler dışında bu verileri sunucuya göndermez. Google ile giriş ve bulut yedekleme kaldırılmıştır; bu özellikleri daha önce kullandıysanız sunucuda kalan hesap ve yedek kayıtlarınızın silinmesini aşağıdaki e-posta adresinden isteyebilirsiniz. Eski oturumlardan bu cihazda kalmış yedek kopyalar, tarayıcınızdan site verilerini temizlediğinizde silinir.</p>
     </section>
 
-    <!-- Anonim kullanım sayaçları -->
-    <section class="space-y-3 text-xs text-slate-300 leading-relaxed">
-        <h2 class="text-sm font-bold text-white flex items-center gap-2">Anonim Kullanım Sayaçları</h2>
-        <p>Uygulamayı geliştirmek için hangi bölümlerin açıldığı, hangi tariflerin görüntülendiği ve birkaç işlemin (bağlantı paylaşma, tema değiştirme, alışveriş önerisi) kaç kez kullanıldığı günlük toplam sayılar olarak Bar Cepte sunucusuna gönderilir. Bu sayılar kimliğinizi, hesabınızı, cihazınızı, IP adresinizi, arama metinlerinizi veya seçtiğiniz malzemeleri içermez ve size bağlanamaz. (Anonymous daily usage counts — sections opened, recipes viewed, a few actions — are sent without any identifier, IP address or search text.)</p>
+    <section>
+        <h2 data-i18n="metricsTitle">Anonim Kullanım Sayaçları</h2>
+        <p data-i18n="metricsP">Uygulamayı geliştirmek için hangi bölümlerin açıldığı, hangi tariflerin görüntülendiği ve birkaç işlemin (bağlantı paylaşma, tema değiştirme, alışveriş önerisi) kaç kez kullanıldığı günlük toplam sayılar olarak Bar Cepte sunucusuna gönderilir. Bu sayılar kimliğinizi, cihazınızı, IP adresinizi, arama metinlerinizi veya seçtiğiniz malzemeleri içermez ve size bağlanamaz.</p>
     </section>
 
-    <!-- AI Asistanı ve Üçüncü Taraf İşleme -->
-    <section class="space-y-3 text-xs text-slate-300 leading-relaxed">
-        <h2 class="text-sm font-bold text-white flex items-center gap-2"><span><i class="bci bci-sparkle" aria-hidden="true"></i></span> AI Barmen ve Veri İşleme</h2>
-        <p>AI Barmen kullanıldığında yazdığınız mesaj, seçtiğiniz bar malzemeleri, ölçü birimi ve yanıt için gerekli sınırlı tarif bağlamı, yanıt üretmek amacıyla Bar Cepte sunucusu üzerinden OpenAI API'ye iletilir. OpenAI API anahtarı yalnızca sunucuda tutulur; tarayıcıya gönderilmez. Bu isteklerde API tarafında yanıt saklama kapalıdır (store=false). Sohbet geçmişi bu cihazdaki açık oturum boyunca kullanılır; Bar Cepte sohbet mesajlarını hesabınıza veya bulut yedeğinize kaydetmez.</p>
-        <p>AI'ye kişisel, finansal, sağlık veya başka hassas bilgiler yazmayın. Üretilen tarifler otomatik öneridir; ölçüleri, içerikleri ve alerjenleri servis öncesinde kontrol edin. AI özelliği yalnızca 18 yaş ve üzeri kullanıcılar içindir. AI yanıtları ve kullanım kayıtları üçüncü taraf hizmet sağlayıcıların kendi koşullarına da tabidir.</p>
+    <section>
+        <h2 data-i18n="aiTitle">AI Barmen ve Veri İşleme</h2>
+        <p data-i18n="aiP1">AI Barmen kullanıldığında yazdığınız mesaj, seçtiğiniz bar malzemeleri, ölçü birimi ve yanıt için gerekli sınırlı tarif bağlamı, yanıt üretmek amacıyla Bar Cepte sunucusu üzerinden OpenAI API'ye iletilir. OpenAI API anahtarı yalnızca sunucuda tutulur; tarayıcıya gönderilmez. Bu isteklerde API tarafında yanıt saklama kapalıdır (store=false). Sohbet geçmişi bu cihazdaki açık oturum boyunca kullanılır; Bar Cepte sohbet mesajlarını kaydetmez.</p>
+        <p data-i18n="aiP2">AI'ye kişisel, finansal, sağlık veya başka hassas bilgiler yazmayın. Üretilen tarifler otomatik öneridir; ölçüleri, içerikleri ve alerjenleri servis öncesinde kontrol edin. AI özelliği yalnızca 18 yaş ve üzeri kullanıcılar içindir. AI yanıtları ve kullanım kayıtları üçüncü taraf hizmet sağlayıcıların kendi koşullarına da tabidir.</p>
     </section>
 
-    <!-- İletişim -->
-    <section class="space-y-2 text-xs text-slate-300 leading-relaxed border-t border-white/10 pt-4">
-        <h2 id="privacy-sec4-title" class="text-sm font-bold text-white flex items-center gap-2">
-            <span><i class="bci bci-mail" aria-hidden="true"></i></span> İletişim & Hak Talepleri
-        </h2>
-        <p id="privacy-sec4-p">
-            <span id="privacy-sec4-text">Gizlilik politikamız, içeriklerimiz veya telif hakları ile ilgili her türlü soru ve geri bildiriminiz için bize e-posta ile ya da GitHub proje sayfamızdan ulaşabilirsiniz:</span>
-            <a href="mailto:barcepte@gmail.com" class="text-amber-400 hover:underline block mt-1">barcepte@gmail.com</a>
-            <a href="https://github.com/suluncaway/bar-cepte" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline block mt-1">github.com/suluncaway/bar-cepte</a>
-        </p>
+    <section class="contact">
+        <h2 data-i18n="sec4Title">İletişim & Hak Talepleri</h2>
+        <p data-i18n="sec4P">Gizlilik politikamız, içeriklerimiz veya telif hakları ile ilgili her türlü soru ve geri bildiriminiz için bize e-posta ile ya da GitHub proje sayfamızdan ulaşabilirsiniz:</p>
+        <a href="mailto:barcepte@gmail.com">barcepte@gmail.com</a>
+        <a href="https://github.com/suluncaway/bar-cepte" target="_blank" rel="noopener noreferrer">github.com/suluncaway/bar-cepte</a>
     </section>
 
-    <footer id="privacy-footer" class="text-center pt-6 text-[11px] text-slate-500">
-        &copy; 2026 Bar Cepte — Tüm hakları saklıdır.
-    </footer>
-
-    <script src="privacy.js"></script>
+    <footer data-i18n="footer">&copy; 2026 Bar Cepte — Tüm hakları saklıdır.</footer>
+</main>
+<script src="privacy.js"></script>
 </body>
 </html>

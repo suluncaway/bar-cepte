@@ -1,6 +1,6 @@
 ---
 name: Bar Cepte — Matchbox & Coaster
-mode: operate (app, business, recipe/guide pages); persuade (landing)
+mode: operate (app, recipe/guide pages); persuade (landing)
 ---
 
 # Bar Cepte design system
@@ -50,7 +50,7 @@ Exponential ease-out `cubic-bezier(.16,1,.3,1)`. Page-in 300ms fade/rise; stamp 
 
 ## Files
 
-`vivid.css` (app theme layer, loaded last), `style.css` (font import), `landing.css`, `business.css` (appended block), `scripts/build-recipe-pages.js` STYLE (static tarif/rehber/info pages — regenerate after changes).
+`vivid.css` (app theme layer, loaded last), `style.css` (font import), `landing.css`, `scripts/build-recipe-pages.js` STYLE (static tarif/rehber/info pages — regenerate after changes).
 
 ## Icons
 

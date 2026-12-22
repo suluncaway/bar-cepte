@@ -1,5 +1,7 @@
 [
-  "index.html", "landing.html", "landing.css",
+  "index.html",
+  "landing.html",
+  "landing.css",
   "privacy.html",
   "privacy.js",
   "style.css",
@@ -15,16 +17,12 @@
   "editorial-ui.js",
   "editorial-cocktails.webp",
   "hero-cocktail-ambient.mp4",
-  "shopier-aylik-kart.png",
   "manifest.json",
   "sw.js",
   "cocktails.json",
   "ads.js",
   "ads.txt",
-  "reserve.js",
   "ai-assistant-ui.js",
-  "auth.js",
-  "firebase-config.js",
   "icon.png",
   "icon-192.png",
   "icon-512.png",
@@ -37,6 +35,5 @@
   "personal-ui.js",
   "tutorial.js",
   "theme.js",
-  "inventory.js",
-  "business.html", "business.css", "business-rules.js", "business-flow.js", "business-reports.js", "business-ui.js"
+  "inventory.js"
 ]

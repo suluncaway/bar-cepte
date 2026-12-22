@@ -23,7 +23,7 @@ const INFO_PAGES = [
             'Bar Cepte hakkında soru, öneri, hata bildirimi veya telif hakkı talebin varsa bize e-posta ile ulaşabilirsin. Mesajlar düzenli olarak okunur ve yanıtlanır.',
             '<strong>E-posta:</strong> <a href="mailto:barcepte@gmail.com">barcepte@gmail.com</a>',
             'Hata bildirimleri için GitHub üzerinden kayıt (issue) da açabilirsin: <a href="https://github.com/suluncaway/bar-cepte/issues" rel="noopener">github.com/suluncaway/bar-cepte/issues</a>',
-            'Abonelik (Reserve) ve ödeme konularında, satın alma sırasında Shopier’den gelen sipariş bilgilerini mesajına eklersen daha hızlı yardımcı olabiliriz. Lütfen mesajlarında şifre, kart bilgisi gibi hassas bilgiler paylaşma.',
+            'Lütfen mesajlarında şifre, kart bilgisi gibi hassas bilgiler paylaşma.',
             'Kişisel verilerin nasıl işlendiğini <a href="/privacy.html">Gizlilik Politikası</a> sayfasında, kullanım şartlarını <a href="/kullanim-kosullari.html">Kullanım Koşulları</a> sayfasında bulabilirsin.'
         )
     },
@@ -35,8 +35,7 @@ const INFO_PAGES = [
             '<strong>Satış yapılmaz.</strong> Bar Cepte bir tarif ve bilgi hizmetidir; alkollü içki satışı, aracılığı veya teslimatı yapmaz. Sitede gösterilen reklamlar ve öneriler üçüncü taraflara aittir. Bar ekipmanı önerilerindeki bazı bağlantılar ortaklık (affiliate) bağlantısıdır; bu bağlantılardan yapılan alışverişlerden Bar Cepte, sana ek bir maliyet olmadan komisyon kazanabilir.',
             '<strong>Sorumlu tüketim.</strong> Tarifler bilgilendirme amaçlıdır. Alkolü ölçülü tüketmek, alkol aldıktan sonra araç kullanmamak, hamilelik ve ilaç kullanımı gibi durumlarda alkolden kaçınmak kullanıcının sorumluluğundadır.',
             '<strong>İçeriğin doğruluğu.</strong> Tarifleri, ölçüleri ve çevirileri özenle hazırlıyoruz; yine de hata olabilir. Alerjen içeren malzemeleri (yumurta, süt, kuruyemiş vb.) servis etmeden önce kontrol et. AI Barmen’in ürettiği öneriler otomatiktir ve doğrulanmadan uygulanmamalıdır.',
-            '<strong>Hesap ve veriler.</strong> Uygulamadaki barın, favorilerin ve notların cihazında saklanır; bulut yedeklemeyi açarsan Google hesabına bağlı olarak yedeklenir. Ayrıntılar <a href="/privacy.html">Gizlilik Politikası</a>’ndadır.',
-            '<strong>Abonelik.</strong> Reserve aboneliği Shopier üzerinden satın alınır; fiyat ve süre satın alma ekranında belirtilir. Cayma ve iade talepleri ilgili mevzuata ve Shopier’in koşullarına tabidir; talepler için <a href="/iletisim.html">iletişim</a> sayfasını kullanabilirsin.',
+            '<strong>Ücret ve veriler.</strong> Bar Cepte ücretsizdir; üyelik, abonelik ya da hesap gerektirmez. Uygulamadaki barın, favorilerin ve notların yalnızca cihazında saklanır; yedeğini almak senin sorumluluğundadır. Ayrıntılar <a href="/privacy.html">Gizlilik Politikası</a>’ndadır.',
             '<strong>Değişiklikler.</strong> Bu koşullar zaman zaman güncellenebilir; güncel metin her zaman bu sayfada yayınlanır.'
         )
     }

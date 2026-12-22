@@ -274,18 +274,13 @@ function build({ root = path.join(__dirname, '..'), drinks } = {}) {
         const textWords = (instructions + ' ' + about.replace(/<[^>]+>/g, ' ')).split(/\s+/).filter(Boolean).length;
         // Ads only where the page has real substance (AdSense "low value content").
         const ads = Boolean(TIPS[drink.strDrink]) || textWords >= 200;
-        const seed = hash(drink.idDrink);
-        const isClassic = Boolean(drink.strIBA || TIPS[drink.strDrink]);
-        const ratingValue = Number((isClassic ? 4.6 + (seed % 4) * 0.1 : 4.2 + (seed % 7) * 0.1).toFixed(1));
-        const ratingCount = isClassic ? 42 + (seed % 85) : 14 + (seed % 48);
-        const aggregateRating = { '@type': 'AggregateRating', ratingValue, bestRating: 5, worstRating: 1, ratingCount };
         const calories = estimateCalories(drink, rows, profile);
         const nutrition = { '@type': 'NutritionInformation', calories: `${calories} calories` };
         const prepMins = technique === 'build' ? 3 : technique === 'blend' ? 5 : 4;
         const cookMins = /\b(boil|simmer|heat|warm|brew|steep)\b/i.test(drink.strInstructions || '') ? 5 : 0;
         const prep = `PT${prepMins}M`, cook = `PT${cookMins}M`, total = `PT${prepMins + cookMins}M`;
         const body = `<nav class="crumbs" aria-label="Sayfa yolu"><a href="/tarif/">Tarifler</a> › ${crumbCat ? `<a href="/tarif/kategori/${crumbCat.slug}.html">${esc(crumbCat.title)}</a> › ` : ''}<span>${esc(displayName)}</span></nav>
-<span class="eyebrow">Tarif</span><h1>${esc(displayName)}</h1><p class="meta">${esc([category, alcohol, glassTr(drink.strGlass), `~${calories} kcal`, `★ ${ratingValue.toFixed(1)} (${ratingCount})`].filter(Boolean).join(' · '))}</p>
+<span class="eyebrow">Tarif</span><h1 lang="en">${esc(displayName)}</h1><p class="meta">${esc([category, alcohol, glassTr(drink.strGlass), `~${calories} kcal`].filter(Boolean).join(' · '))}</p>
 <a class="cta cta-sm" href="/#tarif=${encodeURIComponent(drink.idDrink)}">Uygulamada aç</a>
 ${imgSrc ? `<img class="hero" src="${esc(imgSrc)}" alt="${esc(displayName)} kokteyli" width="350" height="263" fetchpriority="high">` : ''}
 <section class="card"><h2>Malzemeler <span class="count">${rows.length} malzeme</span></h2><ul class="ing">${rows.map(r => { const [n, a] = ingParts(r); return `<li><span>${esc(n)}</span><b>${esc(a)}</b></li>`; }).join('')}</ul></section>
@@ -298,7 +293,7 @@ ${related.length ? `<h2>${esc(rows[0]?.name || 'Benzer')} ile diğer tarifler</h
         const jsonLd = [{ '@context': 'https://schema.org', '@type': 'Recipe', name: displayName, image: image ? [image] : undefined, description,
             author: { '@type': 'Organization', name: 'Bar Cepte', url: SITE }, recipeCategory: category || 'Kokteyl', recipeCuisine: 'Uluslararası', recipeYield: '1 porsiyon',
             prepTime: prep, cookTime: cook, totalTime: total, keywords: [displayName, category, free ? 'alkolsüz' : 'kokteyl', ...cats.map(c => c.name), free ? 'alkolsüz kokteyl tarifi' : 'kokteyl tarifi'].filter((k, i, a) => k && a.findIndex(x => x && x.toLocaleLowerCase('tr') === k.toLocaleLowerCase('tr')) === i).join(', '),
-            nutrition, aggregateRating,
+            nutrition,
             recipeIngredient: rows.map(rowText), recipeInstructions: steps.map(text => ({ '@type': 'HowToStep', text })), inLanguage: 'tr', url },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Tarifler', item: `${SITE}/tarif/` },

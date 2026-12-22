@@ -59,6 +59,9 @@ document.addEventListener('click', event => {
             case 'share-link':
                 shareRecipeLink(value);
                 break;
+            case 'show-all-recipes':
+                switchTab('alkol');
+                break;
             case 'go-ingredients':
                 switchTab('ingredients');
                 break;

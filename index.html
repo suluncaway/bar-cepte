@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://partner.googleadservices.com https://tpc.googlesyndication.com https://accounts.google.com/gsi/client https://apis.google.com https://*.google.com https://*.gstatic.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://barcepte.com.tr https://www.thecocktaildb.com https://pagead2.googlesyndication.com https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.gstatic.com https://lh3.googleusercontent.com; connect-src 'self' https://bar-cepte-webhook.onrender.com https://www.thecocktaildb.com https://translate.googleapis.com https://api.github.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.google.com https://accounts.google.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.firebaseio.com; frame-src 'self' https://googleads.g.doubleclick.net https://*.doubleclick.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://tpc.googlesyndication.com https://accounts.google.com/ https://*.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://partner.googleadservices.com https://tpc.googlesyndication.com https://*.google.com https://*.gstatic.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://barcepte.com.tr https://www.thecocktaildb.com https://pagead2.googlesyndication.com https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.gstatic.com; connect-src 'self' https://bar-cepte-webhook.onrender.com https://www.thecocktaildb.com https://translate.googleapis.com https://api.github.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://*.doubleclick.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://tpc.googlesyndication.com https://*.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bar Cepte — Akıllı Bar & Kokteyl Asistanı</title>
@@ -14,8 +14,8 @@
     <script src="theme.js"></script>
     <link rel="stylesheet" href="tailwind.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="visual-refresh.css?v=44">
-    <link rel="stylesheet" href="vivid.css?v=31">
+    <link rel="stylesheet" href="visual-refresh.css?v=45">
+    <link rel="stylesheet" href="vivid.css?v=32">
     <link rel="stylesheet" href="icons.css?v=1">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -31,7 +31,7 @@
     <meta name="twitter:image" content="https://barcepte.com.tr/og-image.jpg">
     <link rel="canonical" href="https://barcepte.com.tr/">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="Bar Cepte — Evdeki malzemelerinizi seçin, yapabileceğiniz 440+ kokteyl tarifini anında keşfedin. Akıllı barmen ve kokteyl asistanı.">
+    <meta name="description" content="Bar Cepte — Evdeki malzemelerini seç, yapabileceğin kokteylleri 440+ tarif arasından hemen gör. Akıllı barmen ve kokteyl asistanı.">
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1804104950968329" crossorigin="anonymous"></script>
 </head>
@@ -53,7 +53,7 @@
                     </div>
                 </div>
 
-                <!-- Sağ Üst Ana Aksiyonlar (Dil, Reserve VIP, Hesap) -->
+                <!-- Sağ Üst Ana Aksiyonlar (Araçlar, Dil) -->
                 <div class="topbar-primary-actions flex items-center gap-1.5 shrink-0">
                     <button id="btn-tools-toggle" type="button" class="tools-toggle pill-btn" aria-expanded="false" aria-label="Araçlar" title="Araçlar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
                     <!-- Dil Değiştirme Butonu (TR / EN - Pocket Bar) -->
@@ -61,17 +61,6 @@
                         <span class="text-amber-300 font-black"> TR</span><span class="text-slate-500 text-[10px]">/</span><span class="text-slate-400 font-medium">EN</span>
                     </button>
 
-                    <!-- Bar Cepte Reserve Üyelik Butonu -->
-                    <button id="btn-open-reserve" type="button" title="Bar Cepte Reserve — Reklamsız & Özel Seçkiler" class="pill-btn px-2.5 py-1.5 rounded-xl border border-amber-400/50 bg-gradient-to-r from-amber-500/20 via-amber-400/25 to-amber-500/10 text-[11px] font-black text-amber-300 flex items-center gap-1.5 hover:border-amber-400 hover:shadow-[0_0_15px_rgba(245,158,11,0.25)] transition-all shrink-0 whitespace-nowrap">
-                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z"/></svg>
-                        <span id="reserve-btn-label" class="hidden sm:inline tracking-wide">Reserve</span>
-                    </button>
-
-                    <!-- Barmen Kulübü / Google Hesabı Butonu -->
-                    <button id="btn-auth-user" type="button" title="Barmen Kulübü & Hesabım" class="pill-btn px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 text-[11px] font-semibold text-slate-300 flex items-center gap-1.5 hover:border-amber-500/40 hover:bg-white/10 shrink-0 whitespace-nowrap">
-                        <span id="auth-btn-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-                        <span id="auth-btn-label" class="hidden sm:inline">Giriş Yap</span>
-                    </button>
                 </div>
             </div>
 
@@ -123,7 +112,6 @@
                 <button data-nav-secondary id="tab-shop" data-ui="ui-22" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">Alışveriş</button>
                 <button data-nav-secondary id="tab-sync" data-ui="ui-23" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">Yedekleme</button>
                 <button data-nav-secondary id="tab-ai" type="button" class="text-amber-300 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-amber-200 font-semibold"><i class="bci bci-sparkle" aria-hidden="true"></i> AI Barmen</button>
-                <a data-nav-secondary href="business.html" class="text-amber-300 py-1.5 px-2.5 rounded-xl shrink-0" id="business-entry">İşletme / Business ↗</a>
             </div>
 
     </header>
@@ -143,7 +131,7 @@
         </section>
         <section id="home-daily" class="home-daily hidden" aria-labelledby="home-daily-title">
             <img id="home-daily-img" alt="" loading="lazy">
-            <div><span class="eyebrow" id="home-daily-eyebrow">BUGÜNÜN KOKTEYLİ</span><h2 id="home-daily-title"></h2><p id="home-daily-meta"></p>
+            <div><span class="eyebrow" id="home-daily-eyebrow">BUGÜNÜN KOKTEYLİ</span><h2 id="home-daily-title" lang="en"></h2><p id="home-daily-meta"></p>
             <button id="home-daily-open" type="button" class="text-action">Tarifi aç</button></div>
         </section>
         <section id="discovery-controls" class="hidden discovery-controls" aria-labelledby="discovery-heading">
@@ -261,7 +249,7 @@
             <div id="selected-ingredients-tray" class="hidden mx-1 mb-2.5 p-3 bg-black/40 border border-amber-500/25 rounded-2xl flex flex-col gap-2 animate-fade-in shadow-lg">
                 <div class="flex items-center justify-between text-xs">
                     <span class="text-amber-400 font-bold flex items-center gap-1.5">
-                        <span><i class="bci bci-martini" aria-hidden="true"></i></span> Barındaki Malzemeler (<span id="selected-badge-count">0</span>)
+                        <span><i class="bci bci-martini" aria-hidden="true"></i></span> <span>Barındaki Malzemeler (<span id="selected-badge-count">0</span>)</span>
                     </span>
                     <button data-action="clear-all-ingredients" class="pill-btn text-[11px] font-bold text-rose-400 hover:text-rose-300 flex items-center gap-1 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 px-2.5 py-1 rounded-xl transition-all">
                         <span><i class="bci bci-trash" aria-hidden="true"></i></span> Barı boşalt
@@ -321,7 +309,7 @@
                         </select>
                     </div>
 
-                    <input type="text" id="custom-ingredients" placeholder="Malzemeler (Virgülle ayırın: 50 ml Votka, 25 ml Limon Suyu, Buz)" class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 text-white focus:border-amber-500 outline-none">
+                    <input type="text" id="custom-ingredients" placeholder="Malzemeler (Virgülle ayır: 50 ml Votka, 25 ml Limon Suyu, Buz)" class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 text-white focus:border-amber-500 outline-none">
 
                     <textarea id="custom-instructions" rows="3" placeholder="Hazırlanış Adımları (Örn: Shaker'a buz ekleyin, 15 saniye kuvvetlice çalkalayın...)" class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 resize-none text-white focus:border-amber-500 outline-none"></textarea>
 
@@ -360,7 +348,7 @@
         <section id="sync-panel" class="hidden px-4 animate-fade-in space-y-4">
             <div class="acrylic-card p-5 rounded-3xl space-y-3 text-xs">
                 <h2 class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="bci bci-gear" aria-hidden="true"></i> Veri Yedekleme & Aktarım</h2>
-                <p class="text-slate-400 text-xs">Favorilerini ve kendi tariflerini başka bir cihaza taşımak için kodu kopyala ya da yapıştır.</p>
+                <p class="text-slate-400 text-xs">Barını, favorilerini ve kendi tariflerini başka bir cihaza taşımak için kodu kopyala ya da yapıştır.</p>
                 <div class="space-y-2.5 pt-2">
                     <button data-ui="ui-34" class="w-full bg-slate-900 border border-white/10 text-white font-semibold py-2.5 rounded-xl hover:border-amber-500 transition-all">Yedekleme Kodunu Kopyala</button>
                     <textarea id="sync-data-input" rows="3" aria-label="Yedekleme kodu" placeholder="Başka cihazdan aldığın yedekleme kodunu buraya yapıştır…" class="w-full bg-black/40 border border-white/10 rounded-xl p-2.5 text-white resize-none outline-none focus:border-amber-500"></textarea>
@@ -398,7 +386,7 @@
                 </div>
                 <form id="ai-chat-form" class="ai-chat-composer">
                     <label class="sr-only" for="ai-chat-input">AI Barmen'e mesaj yaz</label>
-                    <textarea id="ai-chat-input" rows="1" maxlength="1000" placeholder="Örneğin: Ekşi, ferah ve cin bazlı bir tarif istiyorum…" required></textarea>
+                    <textarea id="ai-chat-input" rows="1" maxlength="1000" placeholder="Örn. ekşi, ferah, cinli…" required></textarea>
                     <button id="ai-chat-send" type="submit" aria-label="Mesajı gönder">↑</button>
                 </form>
                 <div class="ai-assistant-footnote"><span>18+ · Sorumlu tüketim</span><span>AI yanıtları tahmin içerebilir. Ölçüleri kontrol et.</span></div>
@@ -481,7 +469,7 @@
                     <span>Yasal bilgilendirme ve sorumlu tüketim</span>
                 </div>
                 <p class="text-[11px] leading-relaxed text-slate-400">
-                    Bar Cepte içerisindeki tüm kokteyl tarifleri, rehberler ve yayınlanan reklamlar yalnızca <strong>18 yaş ve üzeri</strong> yetişkinler içindir. 18 yaşından küçüklerin alkol tüketimi ve satın alması yasalara aykırıdır. Sağlığınız için lütfen ölçülü ve sorumlu tüketiniz.
+                    Bar Cepte içerisindeki tüm kokteyl tarifleri, rehberler ve yayınlanan reklamlar yalnızca <strong>18 yaş ve üzeri</strong> yetişkinler içindir. 18 yaşından küçüklerin alkol tüketimi ve satın alması yasalara aykırıdır. Lütfen ölçülü ve sorumlu tüket.
                 </p>
             </div>
         </footer>
@@ -605,229 +593,9 @@
 
     <dialog id="support-dialog" aria-labelledby="support-title" class="m-auto bg-slate-900 text-slate-200 rounded-2xl p-6 border border-amber-500/30 max-w-sm w-[90%] shadow-xl">
         <h2 id="support-title" class="font-bold text-amber-300 text-lg mb-3">Bar Cepte’ye destek</h2>
-        <p class="text-sm leading-relaxed">Destek sayfamız henüz hazır değil. Bağlantı doğrulandığında buradan güvenle ulaşabileceksiniz. İlginiz için teşekkür ederiz.</p>
+        <p class="text-sm leading-relaxed">Destek sayfamız henüz hazır değil. Bağlantı doğrulandığında buradan güvenle ulaşabileceksin. İlgin için teşekkür ederiz.</p>
         <button id="support-close" type="button" class="mt-5 w-full rounded-xl bg-amber-500 text-slate-950 font-bold px-4 py-2">Tamam</button>
     </dialog>
-    <!-- Bar Cepte Reserve Premium Modalı -->
-    <div id="reserve-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 animate-fade-in">
-        <div class="acrylic-card w-full max-w-md p-4 sm:p-7 rounded-2xl sm:rounded-3xl space-y-4 sm:space-y-5 text-center relative border border-amber-400/40 shadow-2xl max-h-[90dvh] overflow-y-auto overflow-x-hidden">
-            <button id="btn-close-reserve" type="button" class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 text-slate-400 hover:text-white p-1 rounded-full hover:bg-white/10 transition-all text-xs font-bold w-7 h-7 flex items-center justify-center"><i class="bci bci-x" aria-hidden="true"></i></button>
-
-            <!-- Başlık & Logo -->
-            <div class="space-y-1 pt-1">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-black tracking-widest uppercase">
-                    <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z"/></svg></span> ÖZEL SEÇKİ KULÜBÜ
-                </div>
-                <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center justify-center gap-1.5 sm:gap-2 mt-1 sm:mt-2">
-                    BAR CEPTE <span class="bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent">RESERVE</span>
-                </h3>
-                <p class="text-xs text-slate-400">Barının sınırlarını kaldır. Reklamsız, sınırsız ve usta miksoloji seviyesinde.</p>
-            </div>
-
-            <!-- İnaktif Durum: Planlar ve Satın Alma -->
-            <div id="reserve-status-inactive" class="space-y-4">
-                <!-- Avantajlar Listesi -->
-                <div class="bg-black/40 border border-white/5 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl text-left space-y-2 sm:space-y-2.5 text-[11px] sm:text-xs text-slate-300 break-words">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-base text-amber-400 shrink-0"><i class="bci bci-ban" aria-hidden="true"></i></span>
-                        <span><strong>%100 Reklamsız Deneyim:</strong> Sıfır reklam, kesintisiz hız.</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-base text-amber-400 shrink-0"><i class="bci bci-martini" aria-hidden="true"></i></span>
-                        <span><strong>Gizli Speakeasy Seçkisi:</strong> Usta barmenlerin imza kokteylleri ve şurup rehberleri.</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-base text-amber-400 shrink-0"><i class="bci bci-party" aria-hidden="true"></i></span>
-                        <span><strong>Parti & Porsiyon Modu:</strong> 10-50 kişilik davetler için tam malzeme hesabı.</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-base text-amber-400 shrink-0"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z"/></svg></span>
-                        <span><strong>Reserve rozeti:</strong> Hesabında görünür, öncelikli destek dahil.</span>
-                    </div>
-                </div>
-
-                <!-- Abonelik Planı Seçimi -->
-                <div class="space-y-2.5">
-                    <!-- Uluslararası Para Birimi Seçimi (USD $ / EUR €) -->
-                    <div id="reserve-currency-bar" class="hidden items-center justify-end gap-1.5 text-[10px] font-bold">
-                        <span id="reserve-currency-label" class="text-slate-400">Currency:</span>
-                        <div class="inline-flex p-0.5 rounded-lg bg-black/60 border border-white/10 gap-1">
-                            <button type="button" data-currency="usd" class="reserve-currency-btn px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black cursor-pointer">$ USD</button>
-                            <button type="button" data-currency="eur" class="reserve-currency-btn px-2 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer">€ EUR</button>
-                        </div>
-                    </div>
-
-                    <div class="flex p-1 rounded-2xl bg-black/60 border border-white/10 gap-1 text-[11px] font-bold">
-                        <button type="button" data-plan="monthly" class="reserve-plan-tab flex-1 py-1.5 px-2 rounded-xl text-slate-400 hover:text-white transition-all cursor-pointer">
-                            Aylık
-                        </button>
-                        <button type="button" data-plan="annual" class="reserve-plan-tab flex-1 py-1.5 px-2 rounded-xl bg-amber-500 text-slate-950 shadow-sm transition-all font-black cursor-pointer">
-                            <i class="bci bci-star" aria-hidden="true"></i> Yıllık
-                        </button>
-                    </div>
-
-                    <!-- Seçili Paket Kartı (Dinamik) -->
-                    <div class="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-black border border-amber-500/40 space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-1.5">
-                            <span id="reserve-plan-title" class="text-[11px] sm:text-xs font-bold text-amber-400 uppercase tracking-wide">Yıllık Reserve (En Popüler)</span>
-                            <span id="reserve-plan-badge" class="text-[9px] sm:text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold border border-amber-500/30 shrink-0">%17 tasarruf</span>
-                        </div>
-                        <div class="flex items-baseline justify-between pt-1">
-                            <div class="text-2xl font-black text-white">
-                                <span id="reserve-plan-price">400 ₺</span>
-                                <span id="reserve-plan-period" class="text-xs font-normal text-slate-400 ml-1">/ yıl</span>
-                            </div>
-                            <span id="reserve-plan-subtitle" class="text-[11px] text-amber-300/80">33,33 ₺/ay — %17 Tasarruf</span>
-                        </div>
-                        <p id="reserve-plan-desc" class="text-[11px] text-slate-300">12 ay boyunca reklamsız kullanım ve tüm güncellemeler.</p>
-                        <a id="btn-shopier-checkout" href="https://www.shopier.com/Anawin/51735632" target="_blank" rel="noopener noreferrer" class="pill-btn w-full mt-2 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black py-2.5 sm:py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs transition-all">
-                            <span><i class="bci bci-card" aria-hidden="true"></i></span>
-                            <span id="reserve-checkout-label">Shopier ile Güvenli Satın Al (400 ₺)</span>
-                            <span class="text-[10px]">↗</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Aktivasyon Kodu Girişi -->
-                <div class="border-t border-white/10 pt-3 space-y-2">
-                    <p class="text-[11px] text-slate-400 font-medium">Zaten bir aktivasyon kodun var mı?</p>
-                    <div class="flex gap-2 items-center">
-                        <input type="text" id="reserve-key-input" placeholder="RESERVE-XXXX-XXXX-XXXX" class="flex-1 min-w-0 bg-black/50 border border-white/10 rounded-xl px-2.5 sm:px-3 py-2 text-xs text-white uppercase tracking-wider font-mono outline-none focus:border-amber-400">
-                        <button id="btn-activate-reserve" type="button" class="shrink-0 bg-amber-500 text-slate-950 font-black px-3.5 sm:px-4 py-2 rounded-xl text-xs hover:bg-amber-400 transition-all whitespace-nowrap">
-                            Aktive Et
-                        </button>
-                    </div>
-                    <p id="reserve-key-msg" class="text-xs font-semibold break-words"></p>
-                </div>
-            </div>
-
-            <!-- Aktif Durum (Reserve Zaten Açık) -->
-            <div id="reserve-status-active" class="hidden space-y-4 py-2">
-                <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-3xl shadow-xl shadow-amber-500/10">
-                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z"/></svg>
-                </div>
-                <div>
-                    <h4 class="text-lg font-black text-amber-400">Reserve Üyeliğiniz Aktif!</h4>
-                    <div class="flex items-center justify-center gap-2 mt-2 flex-wrap">
-                        <span id="reserve-active-plan-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500 text-slate-950">Yıllık Plan</span>
-                        <span id="reserve-active-duration" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-amber-300 border border-white/10">⏳ 365 Gün Kaldı</span>
-                    </div>
-                    <p class="text-xs text-slate-300 mt-2">Tüm ayrıcalıklar, gizli kokteyller ve reklamsız deneyim bu cihazda devrede.</p>
-                </div>
-                <div class="p-3 bg-white/5 rounded-2xl border border-white/10 text-xs text-slate-400">
-                    Keyifli akşamlar dileriz. Tezgâhın kontrolü sizde! <i class="bci bci-martini" aria-hidden="true"></i>
-                </div>
-                <button id="btn-deactivate-reserve" type="button" class="text-[11px] text-rose-400 hover:underline pt-2">
-                    Bu cihazdan üyeliği kaldır
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Barmen Kulübü & Google Üyelik Modalı -->
-    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 animate-fade-in">
-        <div class="acrylic-card w-full max-w-sm sm:max-w-md p-4 sm:p-6 rounded-2xl sm:rounded-3xl space-y-3.5 relative border border-amber-500/30 shadow-2xl max-h-[90dvh] overflow-y-auto overflow-x-hidden mx-auto text-left">
-            <button id="btn-close-auth" type="button" class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 text-slate-400 hover:text-white p-1 rounded-full hover:bg-white/10 transition-all text-xs font-bold w-7 h-7 flex items-center justify-center"><i class="bci bci-x" aria-hidden="true"></i></button>
-
-            <!-- Giriş Yapılmamış Görünüm -->
-            <div id="auth-view-logged-out" class="space-y-3.5 text-center">
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl shadow-lg">
-                    <i class="bci bci-martini" aria-hidden="true"></i>
-                </div>
-                <div class="space-y-1">
-                    <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight">BARMEN KULÜBÜ</h3>
-                    <p class="text-xs text-slate-400">Google hesabınla bağlan, bar dolabını ve VIP ayrıcalıklarını tüm cihazlarına eşitle.</p>
-                </div>
-
-                <!-- Üyelik Ayrıcalıkları -->
-                <div class="bg-black/40 border border-white/5 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl text-left space-y-2.5 text-[11px] sm:text-xs text-slate-300 w-full min-w-0">
-                    <div class="flex items-start gap-2.5 min-w-0">
-                        <span class="text-sm text-amber-400 shrink-0 mt-0.5 select-none"><i class="bci bci-cloud" aria-hidden="true"></i></span>
-                        <div class="min-w-0 flex-1 leading-snug break-words">
-                            <strong class="text-white">Bulut Senkronizasyonu:</strong> Favori kokteyllerin, bar dolabın ve tariflerin asla silinmez.
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-2.5 min-w-0">
-                        <span class="text-sm text-amber-400 shrink-0 mt-0.5 select-none"><i class="bci bci-phone" aria-hidden="true"></i></span>
-                        <div class="min-w-0 flex-1 leading-snug break-words">
-                            <strong class="text-white">Çoklu Cihaz:</strong> Telefondan veya bilgisayardan açtığında tüm seçimlerin anında karşında.
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-2.5 min-w-0">
-                        <span class="text-sm text-amber-400 shrink-0 mt-0.5 select-none"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z"/></svg></span>
-                        <div class="min-w-0 flex-1 leading-snug break-words">
-                            <strong class="text-white">Tek Kullanımlık Lisans Koruma:</strong> Satın aldığın Shopier kodun hesabına mühürlenir.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Google ile Giriş Alanı -->
-                <div class="google-signin-wrapper pt-1 flex flex-col items-center justify-center w-full" style="color-scheme: light;">
-                    <div id="google-signin-btn-container" class="flex items-center justify-center w-full" style="color-scheme: light;"></div>
-                </div>
-
-                <!-- Hızlı Demo Girişi -->
-                <div class="pt-1 border-t border-white/10">
-                    <button id="btn-demo-login" type="button" class="text-[11px] text-amber-400 hover:underline cursor-pointer">
-                        <i class="bci bci-bolt" aria-hidden="true"></i> Veya Misafir Barmen Olarak Devam Et
-                    </button>
-                </div>
-            </div>
-
-            <!-- Giriş Yapılmış Profil Görünümü -->
-            <div id="auth-view-logged-in" class="hidden space-y-4">
-                <!-- Kullanıcı Başlığı -->
-                <div class="flex items-center gap-3.5 bg-black/40 border border-white/10 p-3.5 rounded-2xl">
-                    <div id="auth-user-avatar" class="shrink-0"></div>
-                    <div class="min-w-0 flex-1">
-                        <h4 id="auth-user-name" class="text-sm font-black text-white truncate"></h4>
-                        <p id="auth-user-email" class="text-[11px] text-slate-400 truncate"></p>
-                        <div class="mt-1">
-                            <span id="auth-user-tier-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Bulut Senkronizasyon Durumu Kartı -->
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5 text-xs text-slate-300">
-                    <div class="flex items-center justify-between font-bold text-slate-200">
-                        <span class="flex items-center gap-1.5"><span><i class="bci bci-cloud" aria-hidden="true"></i></span> Bulut Senkronizasyonu</span>
-                        <span id="auth-cloud-status" class="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">Yerel mod</span>
-                    </div>
-                    <p class="text-[11px] text-slate-400">Favorilerin, bar dolabın ve özel tariflerin Google hesabınla güvenle eşitleniyor.</p>
-                    <div class="flex items-center justify-between pt-1 border-t border-white/5 text-[11px]">
-                        <span class="text-slate-400">Son Eşitleme: <span id="auth-sync-time" class="text-white font-medium">-</span></span>
-                        <button id="btn-auth-sync-now" type="button" class="px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-lg hover:bg-amber-500/30 font-bold transition-all cursor-pointer">
-                            Şimdi Eşitle ⟳
-                        </button>
-                        <button id="btn-auth-restore-cloud" type="button" class="px-3 py-1 bg-white/10 rounded-lg font-bold">Buluttan geri yükle</button>
-                    </div>
-                </div>
-
-                <!-- VIP Lisansını Hesaba Bağlama (Eğer henüz VIP değilse) -->
-                <div id="auth-license-bind-section" class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/10 via-black to-black border border-amber-500/30 space-y-2">
-                    <div class="flex items-center gap-1.5 font-bold text-amber-300 text-xs">
-                        <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z"/></svg></span> Shopier Kodunu Hesabına Bağla
-                    </div>
-                    <p class="text-[11px] text-slate-400">Shopier'dan aldığın aktivasyon anahtarını hesabına mühürle; tüm cihazlarında kod yazmadan VIP ol.</p>
-                    <div class="flex gap-2 items-center pt-1">
-                        <input type="text" id="auth-license-input" placeholder="RESERVE-XXXX-XXXX-XXXX" class="flex-1 min-w-0 bg-black/60 border border-white/10 rounded-xl px-2.5 py-1.5 text-xs text-white uppercase font-mono outline-none focus:border-amber-400">
-                        <button id="btn-bind-account-license" type="button" class="shrink-0 bg-amber-500 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs hover:bg-amber-400 transition-all cursor-pointer">
-                            Bağla
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Çıkış Butonu -->
-                <div class="pt-2 text-center">
-                    <button id="btn-auth-logout" type="button" class="text-xs text-rose-400 hover:underline font-medium cursor-pointer">
-                        Hesaptan Çıkış Yap
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <datalist id="cocktail-suggestions"></datalist>
     <dialog id="tutorial-dialog" class="tutorial-dialog" aria-labelledby="tutorial-title">
         <div id="tutorial-dots" class="tutorial-dots" aria-hidden="true"></div>
@@ -838,26 +606,21 @@
             <button type="button" data-tour="skip" class="tutorial-skip"></button>
             <span></span>
             <button type="button" data-tour="back" class="text-action"></button>
-            <button type="button" data-tour="login" class="text-action"></button>
             <button type="button" data-tour="next" class="primary-action"></button>
         </div>
     </dialog>
     <!-- Defer app scripts; browser downloads them in parallel and executes in dependency order. -->
     <script src="security.js?v=45" defer></script>
-    <script src="firebase-config.js" defer></script>
-    <script src="auth.js?v=45" defer></script>
     <script src="personal-bar.js?v=43" defer></script>
     <script src="inventory.js?v=43" defer></script>
-    <script src="game.js?v=72" defer></script>
-    <script src="personal-ui.js?v=45" defer></script>
-    <script src="tutorial.js?v=1" defer></script>
-    <script src="dynamic-ui.js?v=49" defer></script>
+    <script src="game.js?v=73" defer></script>
+    <script src="personal-ui.js?v=46" defer></script>
+    <script src="tutorial.js?v=2" defer></script>
+    <script src="dynamic-ui.js?v=50" defer></script>
     <script src="editorial-ui.js?v=45" defer></script>
     <script src="ui-bindings.js?v=43" defer></script>
     <script src="support.js" defer></script>
     <script src="ads.js" defer></script>
-    <script src="reserve.js" defer></script>
-    <script src="ai-assistant-ui.js?v=1" defer></script>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="ai-assistant-ui.js?v=2" defer></script>
 </body>
 </html>

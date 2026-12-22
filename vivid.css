@@ -52,10 +52,6 @@ a { text-underline-offset:3px; text-decoration-thickness:1px; }
 [class*="bg-clip-text"] { background:none!important; -webkit-text-fill-color:currentColor!important; color:var(--citrus)!important; }
 .pill-btn:not([class*="bg-"]),.topbar button { background:transparent!important; border:1.5px solid var(--keyline-strong)!important; border-radius:var(--r-sm)!important; color:var(--ink); font-weight:600; }
 .pill-btn:not([class*="bg-"]):hover,.topbar button:hover { background:var(--surface-raised)!important; border-color:var(--ink)!important; }
-/* Reserve is a calm upgrade: outlined crown, not the brand's action fill */
-.topbar #btn-open-reserve { background:transparent!important; border-color:var(--keyline-strong)!important; color:var(--citrus)!important; box-shadow:none!important; }
-.topbar #btn-open-reserve * { color:var(--citrus)!important; }
-#reserve-modal .inline-flex:has(.ui-icon,.bci-crown):not(button) { display:none!important; }
 .topbar [data-support-button],.topbar-tools-ribbon [data-support-button] { color:var(--clay); border-color:color-mix(in srgb,var(--clay) 55%,transparent)!important; }
 
 /* Navigation: printed tabs, the active one takes its section's coaster hue */
@@ -86,7 +82,6 @@ a { text-underline-offset:3px; text-decoration-thickness:1px; }
 .primary-action:active { transform:translateY(1px); }
 .text-action { border:1.5px solid var(--keyline-strong); color:var(--ink); border-radius:var(--r-sm); }
 .text-action:hover { border-color:var(--ink); color:var(--ink); background:var(--surface-raised); }
-.hero-business-link { color:var(--night); }
 
 /* Panels */
 .discovery-controls { background:var(--surface); border:2px solid var(--keyline); border-radius:var(--r-lg); -webkit-backdrop-filter:none; backdrop-filter:none; }
@@ -168,7 +163,6 @@ a { text-underline-offset:3px; text-decoration-thickness:1px; }
 #personal-dialog input:is([type=radio],[type=checkbox]) { accent-color:var(--citrus); }
 dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
 #shaker-timer-modal > div,#update-modal > div { background:var(--surface); border:2px solid var(--keyline-strong); border-radius:var(--r-lg); }
-#reserve-modal .acrylic-card,#auth-modal .acrylic-card { background:var(--surface); border:2px solid var(--keyline-strong); border-radius:var(--r-lg); }
 #shaker-timer-modal { font-variant-numeric:tabular-nums; }
 /* Layout: one vertical rhythm for the app's main sections (was ad-hoc 0/16/22/38/48px margins).
    Content sections sit --section-gap apart; the footer steps further away to read as chrome. */
@@ -263,7 +257,6 @@ dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
 .section-aside { color:var(--muted); }
 .text-action { min-height:48px; padding:0 20px; font-size:14px; font-weight:600; align-items:center; }
 .primary-action { min-height:48px; font-size:15px; }
-.hero-business-link { font-size:14px; }
 .hero-note { font-size:12px; color:var(--muted); }
 @media (max-width:767px) {
   .editorial-hero { padding:24px 20px 22px; border-radius:var(--r-lg); }
@@ -272,7 +265,6 @@ dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
   .hero-actions { gap:10px; margin-top:20px; }
   .hero-actions > * { flex:1 1 auto; justify-content:center; }
   .primary-action,.text-action { min-height:46px; font-size:14px; }
-  .hero-business-link { font-size:13px; }
   .hero-photo { margin-inline:0; }
   #brand-title { font-size:19px; white-space:nowrap; }
   .brand-mark { width:36px!important; height:36px!important; flex-shrink:0; }
@@ -413,7 +405,6 @@ dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
 .image-fallback { display:flex!important; align-items:center; justify-content:center; color:var(--muted); }
 #ingredients-container .image-fallback { width:46px; height:46px; border-radius:50%; background:var(--surface-sunk); border:1.5px solid var(--keyline); color:var(--muted); }
 #ingredients-container .image-fallback .ui-icon-lg { width:26px; height:26px; stroke-width:1.8; }
-#auth-btn-icon, #btn-open-reserve .ui-icon { display:inline-flex; }
 
 /* Loading skeleton and empty state */
 #recipes-ready:empty, #recipes-missing:empty, #editorial-picks-grid:empty { min-height:240px; border-radius:var(--r-lg); background:linear-gradient(100deg,var(--surface) 30%,var(--surface-raised) 50%,var(--surface) 70%) 0 0/200% 100%; animation:skeleton 1.4s linear infinite; }
@@ -455,7 +446,7 @@ dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
 /* ===== Light theme (opt-in): the same print on cream board ===== */
 html[data-theme="light"] {
   --bg-main:#e7f0e8; --surface:#f4f9f4; --surface-raised:#ffffff; --surface-sunk:#d4e5d6;
-  --ink:#092328; --muted:#3d5a55; --faint:#5d7a73;
+  --ink:#092328; --muted:#3d5a55; --faint:#4f6b64;
   --keyline:rgba(9,35,40,.22); --keyline-strong:rgba(9,35,40,.4);
   --citrus:#2a835f; --mint:#8bbb92; --cherry:#b8433d; --night:#12544f; --clay:#8bbb92;
   --on-citrus:#ffffff; --on-mint:#092328; --on-cherry:#ffffff;
@@ -495,7 +486,7 @@ body:has(.cocktail-card .details-section.open) { overflow:hidden; }
 @media (max-width:767px) { .cocktail-card:has(.details-section.open) { top:0; bottom:0; width:100%; height:100dvh!important; border-radius:0!important; } }
 body:has(.cocktail-card .details-section.open) .app-header { z-index:0; }
 /* Tools opened from inside a recipe (timer, step mode, dialogs, toasts) sit above the reading window */
-#shaker-timer-modal,#mix-mode-modal,#reserve-modal,#auth-modal,#update-modal { z-index:80!important; }
+#shaker-timer-modal, #mix-mode-modal, #update-modal { z-index:80!important; }
 #bar-toast-container { z-index:90!important; }
 /* One way to empty the bar (tray / dashboard), with undo; search fields clear only themselves */
 #btn-clear-selection-header,[data-ui="ui-13"] { display:none!important; }
@@ -507,11 +498,9 @@ body:has(.cocktail-card .details-section.open) .app-header { z-index:0; }
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/16px no-repeat;
 }
 .timer-preset-btn.is-selected { background:var(--citrus)!important; color:var(--on-citrus)!important; border-color:var(--citrus)!important; }
-html[data-theme="light"] #reserve-modal :is([class*="bg-gradient-to"],[class*="from-slate"],[class*="from-black"]):not([class*="bg-clip-text"]) { background:var(--surface)!important; border-color:var(--keyline-strong)!important; }
-html[data-theme="light"] #reserve-modal :is(.text-white,.text-slate-200,.text-slate-300) { color:var(--ink)!important; }
 
 /* Ink on fills: every citrus/mint/hue fill carries dark ink, never white */
-:is(.primary-action,.btn-primary,.main-navigation > button[aria-current="page"],
+:is(.primary-action,.btn-primary,
   .bg-amber-500,.bg-amber-400,.ai-recipe-actions button:first-child,.ai-chat-composer button,#affiliate-banner a,
   #discovery-controls button[class*="bg-amber-500"]:not(#btn-fav-filter),.personal-servings [aria-pressed="true"],
   .ai-message-user .ai-message-bubble,.tutorial-actions .primary-action) { color:var(--on-citrus)!important; }
@@ -618,7 +607,7 @@ html[data-theme="light"] .hero-video-control { color:#f3ead8!important; }
   #ingredients-container > div[role="button"] { width:auto!important; min-height:136px!important; }
 }
 #ingredients-container .ingredient-group-tag { background:transparent!important; border:0!important; color:var(--muted)!important; font-weight:500!important; font-size:12px!important; padding:0!important; }
-#ingredients-container > div[aria-pressed="true"] .ingredient-group-tag { border:0!important; color:var(--on-mint)!important; opacity:.8; }
+#ingredients-container > div[aria-pressed="true"] .ingredient-group-tag { border:0!important; color:var(--on-mint)!important; opacity:.9; }
 /* Shelf CTA stays in reach on phones, docked cleanly above the tab bar */
 @media (max-width:767px) {
   .ingredients-cta { position:sticky; bottom:66px; z-index:15; margin-top:12px; padding:10px 0 12px; background:var(--bg-main); border-top:2px solid var(--keyline); pointer-events:auto; }
@@ -760,3 +749,22 @@ html[data-theme="light"] #top-ingredients .flex-wrap > span, html[data-theme="li
 #mix-step-body .mix-ingredients li { display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:var(--r-sm); background:var(--surface-sunk); border:1px solid var(--keyline); font-variant-numeric:tabular-nums; }
 #mix-step-body .mix-ingredients .bci { color:var(--mint); }
 #mix-step-body .mix-done { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; padding-top:12px; border-top:2px solid var(--keyline); color:var(--mint); font-weight:700; }
+
+/* AI panel: nothing under 12px, and the composer hint fits on one phone line */
+.ai-status,.ai-context-strip,.ai-assistant-footnote,.ai-recipe-actions button { font-size:12px; }
+.ai-assistant-heading p,.ai-recipe-card p,.ai-recipe-card ul,.ai-recipe-card ol { font-size:13px; }
+.ai-assistant-footnote { color:var(--muted); flex-wrap:wrap; }
+@media (max-width:767px) {
+  .ai-context-strip,.ai-assistant-footnote { font-size:12px; }
+  .ai-assistant-heading p { font-size:13px; }
+}
+/* AI panel text follows the theme (style.css hard-codes pale greys that vanish on the light theme) */
+.ai-assistant-heading p,.ai-status,.ai-context-strip,.ai-recipe-card p { color:var(--muted); }
+.ai-recipe-card ul,.ai-recipe-card ol,.ai-quick-prompts button { color:var(--ink); }
+.ai-quick-prompts button { border-color:var(--keyline-strong); }
+.ai-recipe-card .ai-recipe-label { color:var(--night); font-weight:700; }
+
+/* Light theme: --mint and the dark theme's pink are fills there, too pale for text */
+html[data-theme="light"] :is(#ready-count,#selected-ingredients-tray > div:first-child > span:first-child) { color:#1d6b4b!important; }
+html[data-theme="light"] #btn-fav-filter { color:#a3202d!important; }
+html[data-theme="light"] .cocktail-card :is(.measure-span,.rc-link) { color:#1d6b4b!important; }

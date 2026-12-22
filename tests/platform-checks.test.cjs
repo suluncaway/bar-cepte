@@ -15,7 +15,7 @@ test('Preview serves canonical public files and denies secrets, traversal and wr
     const response = await fetch(base);
     assert.equal(response.status, 200);
     assert.equal(await response.text(), read('index.html'));
-    for (const file of ['.env', 'keys/license-state.json', '.git/config', 'scripts/shopier-webhook.js', '%2e%2e%2fpackage.json']) {
+    for (const file of ['.env', 'keys/license-state.json', '.git/config', 'scripts/server.js', '%2e%2e%2fpackage.json']) {
         assert.equal((await fetch(`${base}/${file}`)).status, 404);
     }
     assert.equal((await fetch(base, { method: 'POST' })).status, 404);

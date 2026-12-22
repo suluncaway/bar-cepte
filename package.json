@@ -19,13 +19,12 @@
   },
   "scripts": {
     "start": "electron .",
-    "webhook": "node scripts/shopier-webhook.js",
-    "start:webhook": "node scripts/shopier-webhook.js",
+    "start:server": "node scripts/server.js",
+    "start:webhook": "node scripts/server.js",
     "dist": "electron-builder --publish never",
     "sign": "powershell -ExecutionPolicy Bypass -File ./scripts/sign-exe.ps1",
     "build:css": "tailwindcss -i tailwind.input.css -o tailwind.css --minify",
     "test": "node --test tests/*.test.cjs",
-    "import:licenses": "node scripts/import-licenses.js",
     "build:recipes": "node scripts/build-recipe-pages.js"
   },
   "devDependencies": {
@@ -56,16 +55,12 @@
       "editorial-ui.js",
       "editorial-cocktails.webp",
       "hero-cocktail-ambient.mp4",
-      "shopier-aylik-kart.png",
       "manifest.json",
       "sw.js",
       "cocktails.json",
       "ads.js",
       "ads.txt",
-      "reserve.js",
       "ai-assistant-ui.js",
-      "auth.js",
-      "firebase-config.js",
       "icon.png",
       "icon-192.png",
       "icon-512.png",
@@ -82,13 +77,7 @@
       "personal-ui.js",
       "tutorial.js",
       "theme.js",
-      "inventory.js",
-      "business.html",
-      "business.css",
-      "business-rules.js",
-      "business-flow.js",
-      "business-reports.js",
-      "business-ui.js"
+      "inventory.js"
     ],
     "win": {
       "target": [

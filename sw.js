@@ -1,14 +1,14 @@
-const CACHE_NAME = 'bar-cepte-v99-shell';
+const CACHE_NAME = 'bar-cepte-v100-shell';
 const IMAGE_CACHE = 'bar-cepte-images-v2';
-const ASSETS = ['./business-flow.js', './landing.html', './landing.css', './business-reports.js', './business.html', './business.css', './business-rules.js', './business-ui.js', './inventory.js', './personal-bar.js', './personal-ui.js', './', './index.html', './privacy.html', './privacy.js', './style.css', './visual-refresh.css', './vivid.css', './icons.css', './tailwind.css', './game.js',
+const ASSETS = ['./landing.html', './landing.css', './inventory.js', './personal-bar.js', './personal-ui.js', './', './index.html', './privacy.html', './privacy.js', './style.css', './visual-refresh.css', './vivid.css', './icons.css', './tailwind.css', './game.js',
     './security.js', './ui-bindings.js', './dynamic-ui.js', './support.js',
-    './ads.js', './reserve.js', './ai-assistant-ui.js', './tutorial.js', './theme.js', './auth.js', './firebase-config.js', './manifest.json', './cocktails.json', './icon.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png', './favicon.svg', './favicon-32.png', './editorial-ui.js', './editorial-cocktails.webp'];
+    './ads.js', './ai-assistant-ui.js', './tutorial.js', './theme.js', './manifest.json', './cocktails.json', './icon.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png', './favicon.svg', './favicon-32.png', './editorial-ui.js', './editorial-cocktails.webp'];
 const PRECACHE_ASSETS = [
     './', './index.html',
     './style.css', './visual-refresh.css', './vivid.css', './icons.css', './tailwind.css',
-    './theme.js', './security.js', './firebase-config.js', './auth.js', './personal-bar.js',
+    './theme.js', './security.js', './personal-bar.js',
     './inventory.js', './game.js', './personal-ui.js', './tutorial.js', './dynamic-ui.js',
-    './editorial-ui.js', './ui-bindings.js', './support.js', './ads.js', './reserve.js',
+    './editorial-ui.js', './ui-bindings.js', './support.js', './ads.js',
     './ai-assistant-ui.js', './manifest.json', './favicon.svg', './favicon-32.png', './apple-touch-icon.png'
 ];
 const SCOPE = new URL('./', self.location.href);

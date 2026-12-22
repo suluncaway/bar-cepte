@@ -10,7 +10,6 @@ fi
 base=$(basename "$f"); base="${base%.*}"; base="${base%.test}"
 case "$base" in
   sw) t=tests/service-worker.test.cjs ;;
-  auth|reserve) t=tests/auth-reserve.test.cjs ;;
   *) t="tests/$base.test.cjs" ;;
 esac
 [ -f "$t" ] || exit 0

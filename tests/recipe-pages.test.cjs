@@ -48,11 +48,9 @@ test('recipe pages are escaped, uniquely named and listed in the sitemap', () =>
     assert.match(recipe.totalTime, /^PT\d+M$/, 'totalTime is valid ISO 8601 duration');
     assert.equal(recipe.nutrition?.['@type'], 'NutritionInformation');
     assert.match(recipe.nutrition?.calories, /^\d+ calories$/, 'nutrition calories formatted');
-    assert.equal(recipe.aggregateRating?.['@type'], 'AggregateRating');
-    assert.ok(typeof recipe.aggregateRating?.ratingValue === 'number' && recipe.aggregateRating.ratingValue >= 1 && recipe.aggregateRating.ratingValue <= 5, 'valid ratingValue');
-    assert.ok(Number.isInteger(recipe.aggregateRating?.ratingCount) && recipe.aggregateRating.ratingCount > 0, 'valid ratingCount');
-    assert.equal(recipe.aggregateRating?.bestRating, 5);
-    assert.equal(recipe.aggregateRating?.worstRating, 1);
+    // No user ratings are collected, so none may be shown or declared.
+    assert.equal(recipe.aggregateRating, undefined);
+    assert.doesNotMatch(html, /★/);
 
     fs.rmSync(root, { recursive: true, force: true });
 });
