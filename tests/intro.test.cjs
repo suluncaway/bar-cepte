@@ -5,38 +5,40 @@ const path = require('path');
 const vm = require('vm');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
-function visit({ saved = {}, hash = '', search = '', hostname = 'barcepte.com.tr', ua = 'Mozilla/5.0', standalone = false, blocked = false } = {}) {
-    const store = new Map(Object.entries(saved));
+function visit({ tab = {}, hash = '', search = '', hostname = 'barcepte.com.tr', ua = 'Mozilla/5.0', referrer = '', standalone = false, blocked = false } = {}) {
+    const store = new Map(Object.entries(tab));
     let target = null;
     const context = {
-        location: { hash, search, hostname, replace: url => { target = url; } },
+        location: { hash, search, hostname, origin: 'https://' + hostname, replace: url => { target = url; } },
+        document: { referrer },
         navigator: { userAgent: ua },
         matchMedia: () => ({ matches: standalone }),
-        localStorage: {
-            get length() { return store.size; },
-            key: i => [...store.keys()][i],
+        sessionStorage: {
+            getItem: k => store.get(k) ?? null,
             setItem(k, v) { if (blocked) throw new Error('blocked'); store.set(k, v); }
         }
     };
     context.window = context;
     vm.runInNewContext(read('intro.js'), context);
-    return { target, store };
+    return { target, tab: Object.fromEntries(store) };
 }
 
-test('a new visitor sees the intro page once, then the app', () => {
+test('every new visit opens the intro page; reloading the app in the same tab does not', () => {
     const first = visit();
     assert.equal(first.target, 'landing.html');
-    assert.equal(visit({ saved: Object.fromEntries(first.store) }).target, null);
+    assert.equal(visit({ tab: first.tab }).target, null);
+    assert.equal(visit().target, 'landing.html');
+    assert.equal(visit({ referrer: 'https://www.google.com/' }).target, 'landing.html');
 });
 
-test('third-party storage keys do not hide the intro', () => {
-    assert.equal(visit({ saved: { google_adsense_settings: '1' } }).target, 'landing.html');
+test('coming from another page of the site opens the app, also after a reload', () => {
+    const app = visit({ referrer: 'https://barcepte.com.tr/tarif/negroni.html' });
+    assert.equal(app.target, null);
+    assert.equal(visit({ tab: app.tab }).target, null);
+    assert.equal(visit({ referrer: 'https://barcepte.com.tr.evil.example/' }).target, 'landing.html');
 });
 
-test('existing users, shared links, installed apps and crawlers open the app directly', () => {
-    for (const key of ['selectedIngredients', 'favoriteCocktails', 'customRecipes', 'bar_cepte_lang', 'barcepte_theme', 'personalPreferences']) {
-        assert.equal(visit({ saved: { [key]: 'x' } }).target, null, key);
-    }
+test('shared links, installed apps, crawlers and blocked storage open the app directly', () => {
     for (const options of [{ hash: '#tarif=11003' }, { search: '?x=1' }, { hostname: 'appassets.androidplatform.net' },
         { ua: 'Mozilla/5.0 Electron/38.0' }, { ua: 'Googlebot/2.1' }, { standalone: true }, { blocked: true }]) {
         assert.equal(visit(options).target, null, JSON.stringify(options));
