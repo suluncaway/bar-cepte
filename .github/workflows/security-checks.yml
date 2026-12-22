@@ -21,7 +21,7 @@ jobs:
       - run: npm run build:css
       - name: Check JavaScript syntax
         run: |
-          for file in game.js security.js personal-bar.js inventory.js personal-ui.js editorial-ui.js scripts/server.js scripts/metrics-store.js tutorial.js theme.js ui-bindings.js dynamic-ui.js support.js sw.js main.js desktop-server.js; do
+          for file in intro.js game.js security.js personal-bar.js inventory.js personal-ui.js editorial-ui.js scripts/server.js scripts/metrics-store.js tutorial.js theme.js ui-bindings.js dynamic-ui.js support.js sw.js main.js desktop-server.js; do
             node --check "$file"
           done
       - name: Reject tracked signing secrets

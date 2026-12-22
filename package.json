@@ -38,6 +38,7 @@
     "productName": "Bar Cepte",
     "files": [
       "index.html",
+      "intro.js",
       "landing.html",
       "landing.css",
       "privacy.html",

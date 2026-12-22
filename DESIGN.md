@@ -70,7 +70,9 @@ Barım, Tarif ekle, Tariflerim, Alışveriş and Yedekleme share one 920px colum
 
 ## Landing (landing.html / landing.css)
 
-One loud thing: the hero is a live mini-bar. Bottle chips (`aria-pressed`, mint when owned) drive 11 real coasters from cocktails.json (ice, sugar, garnish ignored): makeable = mint disc + cream check stamp, missing = cherry dashed ring naming what's missing. A tabular mint numeral counts what's ready; a matchbox striker names the one bottle that unlocks the most and can add it. Everything below is quiet: 2px keyline rows, no cards, no eyebrows, no stats strip, no testimonials, no arrows in link text. Section headings are Big Shoulders in sentence case; only the hero headline is uppercase.
+The intro page a new visitor sees once before the app (`intro.js`: skipped for installed apps, shared links, crawlers and anyone with saved data). One loud thing: the pinned opening scene, where scrolling pours gin, Campari and vermouth into a drawn glass until the Negroni gets its mint stamp. With reduced motion it is a plain page with the finished drink.
+
+Cocktails here are cartoon drawings from the `art(id)` generator in landing.html: one 7–8px ink outline, flat fills, one shade on the right, one white shine, on a flat coloured ground. No photos, faces or gradients on this page. The shelf demo drives 11 real recipes (ice, sugar, garnish ignored): makeable = full colour, mint ring and check; missing = faded with a cherry dashed ring naming the gap. Feature fields are flat palette colours with dark ink in both themes. No eyebrows, testimonials or arrows in link text; only the opening and closing headlines are uppercase.
 
 ## Navigation & touch
 
