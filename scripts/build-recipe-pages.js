@@ -76,7 +76,7 @@ dl{margin:0}dt{font-weight:700;color:var(--ink);margin-top:18px}dd{margin:4px 0 
 .steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:4px 0 10px 46px;margin:0 0 6px}.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;display:grid;place-items:center}
 .steps li:nth-child(3n+2):before{background:var(--mint);color:#092328}.steps li:nth-child(3n+3):before{background:var(--night);color:#092328}
 footer a{display:inline-block;padding:10px 2px}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 18px}@media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 18px}@media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}@media (min-width:1000px){main.wide{max-width:1080px}.wide .tiles{grid-template-columns:repeat(6,1fr)}.wide>p{max-width:720px}}
 .tile{display:block;border:2px solid var(--line)!important;border-radius:14px;overflow:hidden;background:var(--surface);color:var(--ink);text-align:center}.tile:hover{border-color:var(--accent)!important}
 .tile img,.tile i{display:block;width:78%;height:auto;aspect-ratio:1;margin:12px auto 0;border:0;border-radius:50%;box-shadow:none;object-fit:cover;color:transparent;background:var(--raised)}
 .tile span{display:block;padding:10px 11px 12px;font-size:14px;font-weight:600;line-height:1.3}
@@ -95,7 +95,7 @@ const FOOTER = `<footer class="site-wrap"><div class="site"><p>Bu sitedeki alkol
 <p>Ekipman önerilerindeki bazı bağlantılar ortaklık bağlantısıdır; bu bağlantılardan yapılan alışverişlerden Bar Cepte komisyon kazanabilir.</p>
 <p><a href="/hakkimizda.html">Hakkımızda</a> · <a href="/iletisim.html">İletişim</a> · <a href="/privacy.html">Gizlilik Politikası</a> · <a href="/kullanim-kosullari.html">Kullanım Koşulları</a> · <a href="/rehber/sorumlu-tuketim.html">Sorumlu Tüketim</a></p><p>© 2026 Bar Cepte</p></div></footer>`;
 
-function page({ title, description, canonical, body, jsonLd, image, ads, robots }) {
+function page({ title, description, canonical, body, jsonLd, image, ads, robots, wide }) {
     return `<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${ads ? AD_CSP : CSP}">${ads ? AD_HEAD : ''}
@@ -105,7 +105,7 @@ ${robots ? `<meta name="robots" content="${robots}">` : ''}<title>${esc(title)}<
 <meta property="og:image" content="${esc(image || `${SITE}/og-image.jpg`)}"><meta property="og:url" content="${esc(canonical)}"><meta name="twitter:card" content="summary_large_image">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Onest:wght@400;600;700&display=swap">
-<style>${STYLE}</style></head><body>${NAV}<main>${body}</main>${FOOTER}</body></html>
+<style>${STYLE}</style></head><body>${NAV}<main${wide ? ' class="wide"' : ''}>${body}</main>${FOOTER}</body></html>
 `;
 }
 
@@ -315,7 +315,7 @@ ${related.length ? `<h2>${esc(rows[0]?.name || 'Benzer')} ile diğer tarifler</h
     const catLinks = CATEGORIES.map(c => `<a href="/tarif/kategori/${c.slug}.html">${esc(c.title)}</a>`).join('');
     fs.writeFileSync(path.join(outDir, 'index.html'), page({
         title: 'Kokteyl Tarifleri — Tüm Liste | Bar Cepte', description: `${entries.length} kokteyl tarifi: malzemeler ve yapılış.`,
-        canonical: `${SITE}/tarif/`, body: `<span class="eyebrow">Tarifler</span><h1>Kokteyl Tarifleri</h1><p class="meta">${entries.length} tarif</p>
+        canonical: `${SITE}/tarif/`, wide: true, body: `<span class="eyebrow">Tarifler</span><h1>Kokteyl Tarifleri</h1><p class="meta">${entries.length} tarif</p>
 <h2>Kategoriler</h2><div class="list">${catLinks}</div>
 <h2>Tüm tarifler</h2>${alphaIndex(entries)}`
     }));
@@ -326,7 +326,7 @@ ${related.length ? `<h2>${esc(rows[0]?.name || 'Benzer')} ile diğer tarifler</h
         urls.push(url);
         fs.writeFileSync(path.join(catDir, `${cat.slug}.html`), page({
             title: `${cat.title} — ${members.length} Tarif | Bar Cepte`, description: `${cat.name} ile hazırlanan ${members.length} kokteyl tarifi: malzemeler, ölçüler ve yapılış.`,
-            canonical: url, ads: true, body: `<p><a href="/tarif/">← Tüm tarifler</a></p><span class="eyebrow">Kategori</span><h1>${esc(cat.title)}</h1><p class="meta">${members.length} tarif</p>
+            canonical: url, ads: true, wide: true, body: `<p><a href="/tarif/">← Tüm tarifler</a></p><span class="eyebrow">Kategori</span><h1>${esc(cat.title)}</h1><p class="meta">${members.length} tarif</p>
 ${cat.intro}
 ${AD_UNIT}
 <h2>Tarifler</h2>${listCards(members, slugs)}

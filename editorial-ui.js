@@ -2,6 +2,8 @@
 const heroBuildBarBtn = document.getElementById('hero-build-bar');
 if (heroBuildBarBtn) {
     heroBuildBarBtn.addEventListener('click', () => {
+        // The getting-started guide is for an empty bar; with bottles in it the button only adds more.
+        if (selectedIngredients.length) { switchTab('ingredients'); return; }
         if (window.BarPersonalUI?.start) {
             if (typeof switchTab === 'function') switchTab('bar');
             window.BarPersonalUI.start();

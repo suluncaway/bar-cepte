@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="tailwind.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="visual-refresh.css?v=45">
-    <link rel="stylesheet" href="vivid.css?v=32">
+    <link rel="stylesheet" href="vivid.css?v=33">
     <link rel="stylesheet" href="icons.css?v=1">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -106,7 +106,6 @@
                 <button id="tab-favorites" data-ui="ui-19" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-rose-400">Favoriler</button>
                 <button id="tab-more" type="button" aria-expanded="false" class="nav-more text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0">Daha fazla ▾</button>
                 <button data-nav-secondary id="tab-bar" data-ui="ui-16" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">Barım</button>
-                <button data-nav-secondary id="tab-mutfak" data-ui="ui-18" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">Mutfak</button>
                 <button data-nav-secondary id="tab-custom" data-ui="ui-20" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">+ Tarif ekle</button>
                 <button data-nav-secondary id="tab-my-recipes" data-ui="ui-21" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">Tariflerim</button>
                 <button data-nav-secondary id="tab-shop" data-ui="ui-22" class="text-slate-400 py-1.5 px-2.5 rounded-xl shrink-0 transition-all hover:text-white">Alışveriş</button>
@@ -131,7 +130,7 @@
         </section>
         <section id="home-daily" class="home-daily hidden" aria-labelledby="home-daily-title">
             <img id="home-daily-img" alt="" loading="lazy">
-            <div><span class="eyebrow" id="home-daily-eyebrow">BUGÜNÜN KOKTEYLİ</span><h2 id="home-daily-title" lang="en"></h2><p id="home-daily-meta"></p>
+            <div><h2 id="home-daily-title" lang="en"></h2><p id="home-daily-meta"></p>
             <button id="home-daily-open" type="button" class="text-action">Tarifi aç</button></div>
         </section>
         <section id="discovery-controls" class="hidden discovery-controls" aria-labelledby="discovery-heading">
@@ -255,7 +254,7 @@
                         <span><i class="bci bci-trash" aria-hidden="true"></i></span> Barı boşalt
                     </button>
                 </div>
-                <div id="selected-chips-container" class="flex flex-wrap gap-1.5 text-xs"></div>
+                <div class="tray-row"><div id="selected-chips-container" class="flex flex-wrap gap-1.5 text-xs"></div><button id="btn-tray-toggle" type="button" data-action="toggle-tray" aria-expanded="false" aria-controls="selected-chips-container">Tümünü gör</button></div>
             </div>
 
             <!-- Alkol Alt Kategori Çipleri (Alkol / Kokteyl sekmesinde otomatik açılır) -->
@@ -269,7 +268,7 @@
                 <button data-action="alcohol-subcat" data-value="mutfak" class="alcohol-subcat-btn pill-btn px-2.5 py-1 rounded-full bg-slate-900/80 text-emerald-400 border border-emerald-500/30 shrink-0 hover:text-white whitespace-nowrap">Mutfak & Garnitür</button>
             </div>
 
-            <!-- Mutfak Alt Kategori Çipleri (Mutfak sekmesinde otomatik açılır) -->
+            <!-- Mutfak Alt Kategori Çipleri (“Mutfak & Garnitür” seçilince açılır) -->
             <div id="kitchen-subcategories" class="hidden flex items-center gap-1.5 overflow-x-auto pb-1 px-2 text-[11px] font-medium no-scrollbar">
                 <button data-subcat="all" data-ui="ui-24" class="subcat-btn pill-btn px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 font-bold shrink-0 shadow-sm">Tümü</button>
                 <button data-subcat="meyve" data-ui="ui-25" class="subcat-btn pill-btn px-2.5 py-1 rounded-full bg-slate-900/80 text-slate-400 border border-white/10 shrink-0 hover:text-white">Meyve & Narenciye</button>
@@ -292,9 +291,12 @@
             <div class="acrylic-card p-5 rounded-3xl space-y-4">
                 <h2 class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="bci bci-sparkle" aria-hidden="true"></i> Yeni Kokteyl Tarifi Ekle</h2>
                 <div class="space-y-3 text-xs">
-                    <input type="text" id="custom-name" placeholder="Kokteyl Adı (Örn: Çilekli Margarita)" class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 text-white focus:border-amber-500 outline-none">
+                    <label for="custom-name" class="field-label">Kokteylin adı</label>
+                    <input type="text" id="custom-name" placeholder="Çilekli Margarita" class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 text-white focus:border-amber-500 outline-none">
 
-                    <div class="grid grid-cols-2 gap-2">
+                    <div class="field-pair">
+                        <label for="custom-alcoholic" class="field-label">Tür</label>
+                        <label for="custom-glass" class="field-label">Bardak</label>
                         <select id="custom-alcoholic" class="bg-black/40 border border-white/10 rounded-2xl p-3 text-white focus:border-amber-500 outline-none">
                             <option value="Alcoholic">Alkollü Kokteyl</option>
                             <option value="Non_Alcoholic">Alkolsüz (Mocktail)</option>
@@ -309,14 +311,17 @@
                         </select>
                     </div>
 
-                    <input type="text" id="custom-ingredients" placeholder="Malzemeler (Virgülle ayır: 50 ml Votka, 25 ml Limon Suyu, Buz)" class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 text-white focus:border-amber-500 outline-none">
+                    <label for="custom-ingredients" class="field-label">Malzemeler (virgülle ayır)</label>
+                    <input type="text" id="custom-ingredients" placeholder="50 ml Votka, 25 ml Limon Suyu, Buz" class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 text-white focus:border-amber-500 outline-none">
 
-                    <textarea id="custom-instructions" rows="3" placeholder="Hazırlanış Adımları (Örn: Shaker'a buz ekleyin, 15 saniye kuvvetlice çalkalayın...)" class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 resize-none text-white focus:border-amber-500 outline-none"></textarea>
+                    <label for="custom-instructions" class="field-label">Hazırlanışı</label>
+                    <textarea id="custom-instructions" rows="3" placeholder="Buzla 15 saniye çalkala, süz." class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 resize-none text-white focus:border-amber-500 outline-none"></textarea>
 
-                    <textarea id="custom-serving" rows="2" placeholder="Servis & Garnitür Önerisi (Örn: Tuzlu kenar ve misket limonu dilimi ile servis edin)..." class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 resize-none text-white focus:border-amber-500 outline-none"></textarea>
+                    <label for="custom-serving" class="field-label">Servis ve süs (isteğe bağlı)</label>
+                    <textarea id="custom-serving" rows="2" placeholder="Tuzlu kenar, misket limonu dilimi" class="w-full bg-black/40 border border-white/10 rounded-2xl p-3 resize-none text-white focus:border-amber-500 outline-none"></textarea>
 
                     <div class="border border-white/10 rounded-2xl p-3.5 bg-black/40">
-                        <label class="text-slate-400 block mb-2 font-medium text-xs"><i class="bci bci-camera" aria-hidden="true"></i> Kokteyl Fotoğrafı:</label>
+                        <label for="custom-image-input" class="field-label">Fotoğraf (isteğe bağlı)</label>
                         <input type="file" id="custom-image-input" accept="image/*" class="w-full text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-500/10 file:text-amber-400 hover:file:bg-amber-500/20">
                     </div>
 
@@ -350,9 +355,9 @@
                 <h2 class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="bci bci-gear" aria-hidden="true"></i> Veri Yedekleme & Aktarım</h2>
                 <p class="text-slate-400 text-xs">Barını, favorilerini ve kendi tariflerini başka bir cihaza taşımak için kodu kopyala ya da yapıştır.</p>
                 <div class="space-y-2.5 pt-2">
-                    <button data-ui="ui-34" class="w-full bg-slate-900 border border-white/10 text-white font-semibold py-2.5 rounded-xl hover:border-amber-500 transition-all">Yedekleme Kodunu Kopyala</button>
+                    <button data-ui="ui-34" class="w-full bg-amber-500 text-slate-950 font-bold py-2.5 rounded-xl hover:bg-amber-400 transition-all">Yedekleme Kodunu Kopyala</button>
                     <textarea id="sync-data-input" rows="3" aria-label="Yedekleme kodu" placeholder="Başka cihazdan aldığın yedekleme kodunu buraya yapıştır…" class="w-full bg-black/40 border border-white/10 rounded-xl p-2.5 text-white resize-none outline-none focus:border-amber-500"></textarea>
-                    <button data-ui="ui-35" class="w-full bg-amber-500 text-slate-950 font-bold py-2.5 rounded-xl hover:bg-amber-400 transition-all">Yedeği Geri Yükle</button>
+                    <button data-ui="ui-35" class="w-full bg-slate-900 border border-white/10 text-white font-semibold py-2.5 rounded-xl hover:border-amber-500 transition-all">Yedeği Geri Yükle</button>
                 </div>
 
                 <div class="border-t border-white/10 pt-3 mt-3 space-y-2">
@@ -465,7 +470,7 @@
             <!-- 18+ & Sorumlu Tüketim Yasal Uyarısı -->
             <div class="mt-4 p-3 rounded-2xl bg-amber-500/5 border border-amber-500/20 max-w-xl mx-auto text-center space-y-1">
                 <div class="flex items-center justify-center gap-1.5 text-amber-400 font-bold text-xs tracking-wider">
-                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-[10px] font-black border border-amber-500/40">18+</span>
+                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-xs font-black border border-amber-500/40">18+</span>
                     <span>Yasal bilgilendirme ve sorumlu tüketim</span>
                 </div>
                 <p class="text-[11px] leading-relaxed text-slate-400">
@@ -613,12 +618,12 @@
     <script src="security.js?v=45" defer></script>
     <script src="personal-bar.js?v=43" defer></script>
     <script src="inventory.js?v=43" defer></script>
-    <script src="game.js?v=73" defer></script>
+    <script src="game.js?v=74" defer></script>
     <script src="personal-ui.js?v=46" defer></script>
     <script src="tutorial.js?v=2" defer></script>
-    <script src="dynamic-ui.js?v=50" defer></script>
-    <script src="editorial-ui.js?v=45" defer></script>
-    <script src="ui-bindings.js?v=43" defer></script>
+    <script src="dynamic-ui.js?v=51" defer></script>
+    <script src="editorial-ui.js?v=46" defer></script>
+    <script src="ui-bindings.js?v=44" defer></script>
     <script src="support.js" defer></script>
     <script src="ads.js" defer></script>
     <script src="ai-assistant-ui.js?v=2" defer></script>

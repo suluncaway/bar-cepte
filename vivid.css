@@ -35,7 +35,7 @@ a { text-underline-offset:3px; text-decoration-thickness:1px; }
 :where(.app-main) h2,:where(.app-main) h3 { font-family:var(--font-display)!important; font-weight:800; letter-spacing:.005em; text-wrap:balance; }
 .hero-copy h2 span { font-style:normal; color:var(--citrus); background:none; -webkit-background-clip:border-box; background-clip:border-box; }
 /* Kickers above headings are dropped: headings carry their own weight. */
-.eyebrow:not(#home-daily-eyebrow), .eyebrow-line { display:none!important; }
+.eyebrow, .eyebrow-line { display:none!important; }
 
 /* Header */
 .app-header { background:var(--bg-main); border-bottom:2px solid var(--keyline); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
@@ -74,10 +74,9 @@ a { text-underline-offset:3px; text-decoration-thickness:1px; }
 .hero-video-control { background:rgba(6,26,30,.8); border-color:var(--keyline-strong); color:var(--ink); }
 .video-pulse-dot { background:var(--cherry); box-shadow:none; }
 .status-dot { background:var(--mint); } .note-divider { background:var(--keyline-strong); }
-#home-daily-eyebrow { display:inline-flex; align-items:center; min-height:26px; padding:0 12px; border-radius:999px; background:var(--clay); color:#092328; font-size:12px; font-weight:700; letter-spacing:.06em; }
 
 /* Buttons: citrus fill = can be pressed; outline = secondary */
-.primary-action,.btn-primary,#custom-recipe-panel [data-ui="ui-32"],#sync-panel [data-ui="ui-35"] { background:var(--citrus); color:var(--on-citrus); border:0; border-radius:var(--r-sm); box-shadow:none; font-weight:700; transition:background .15s,transform .15s var(--ease-out); }
+.primary-action,.btn-primary,#custom-recipe-panel [data-ui="ui-32"],#sync-panel [data-ui="ui-34"] { background:var(--citrus); color:var(--on-citrus); border:0; border-radius:var(--r-sm); box-shadow:none; font-weight:700; transition:background .15s,transform .15s var(--ease-out); }
 .primary-action:hover { background:#a8d0ae; filter:none; transform:translateY(-1px); }
 .primary-action:active { transform:translateY(1px); }
 .text-action { border:1.5px solid var(--keyline-strong); color:var(--ink); border-radius:var(--r-sm); }
@@ -298,7 +297,7 @@ dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
 
 /* Hue by section meaning, not by position */
 .main-navigation > #tab-home,.main-navigation > #tab-alkol,.main-navigation > #tab-custom,.main-navigation > #tab-my-recipes,.main-navigation > #tab-sync { --hue:var(--citrus); }
-.main-navigation > #tab-ingredients,.main-navigation > #tab-bar,.main-navigation > #tab-mutfak { --hue:var(--mint); }
+.main-navigation > #tab-ingredients,.main-navigation > #tab-bar { --hue:var(--mint); }
 .main-navigation > #tab-favorites { --hue:var(--cherry); }
 .main-navigation > #tab-shop { --hue:var(--clay); }
 .main-navigation > #tab-ai { --hue:var(--night); }
@@ -311,7 +310,7 @@ dialog::backdrop,#personal-dialog::backdrop { background:rgba(4,20,23,.84); }
   .main-navigation.show-more > [data-nav-secondary] { display:flex!important; align-items:center; grid-column:1 / -1; order:-1; min-height:48px!important; padding:0 14px!important; font-size:15px; text-align:left; justify-content:flex-start; color:var(--ink); border-bottom:1.5px solid var(--keyline)!important; border-radius:0!important; }
   .main-navigation.show-more > [data-nav-secondary][aria-current="page"] { border-radius:var(--r-sm)!important; border-bottom-color:transparent!important; }
   .main-navigation:not(.show-more):has(> [data-nav-secondary][aria-current="page"]) > .nav-more { --hue:var(--citrus); color:var(--on-citrus)!important; background:var(--hue)!important; font-weight:700; }
-  .main-navigation:not(.show-more):has(> #tab-bar[aria-current="page"],> #tab-mutfak[aria-current="page"]) > .nav-more { --hue:var(--mint); }
+  .main-navigation:not(.show-more):has(> #tab-bar[aria-current="page"]) > .nav-more { --hue:var(--mint); }
   .main-navigation:not(.show-more):has(> #tab-shop[aria-current="page"]) > .nav-more { --hue:var(--clay); }
   .main-navigation:not(.show-more):has(> #tab-ai[aria-current="page"]) > .nav-more { --hue:var(--night); }
 }
@@ -466,10 +465,10 @@ html[data-theme="light"] :is([class*="bg-emerald-950"],[class*="bg-emerald-500/"
 html[data-theme="light"] :is([class*="bg-amber-950"],[class*="bg-amber-500/"]):not([aria-current="page"]) { background-color:#d4e9d6!important; }
 html[data-theme="light"] .main-navigation > button[aria-current="page"],
 html[data-theme="light"] .main-navigation > button[aria-current="page"]:hover { background:var(--hue,var(--citrus))!important; color:#ffffff!important; }
-html[data-theme="light"] .main-navigation > :is(#tab-ingredients,#tab-bar,#tab-mutfak,#tab-shop)[aria-current="page"],
-html[data-theme="light"] .main-navigation > :is(#tab-ingredients,#tab-bar,#tab-mutfak,#tab-shop)[aria-current="page"]:hover { color:#092328!important; }
+html[data-theme="light"] .main-navigation > :is(#tab-ingredients,#tab-bar,#tab-shop)[aria-current="page"],
+html[data-theme="light"] .main-navigation > :is(#tab-ingredients,#tab-bar,#tab-shop)[aria-current="page"]:hover { color:#092328!important; }
 html[data-theme="light"] .main-navigation:not(.show-more):has(> [data-nav-secondary][aria-current="page"]) > .nav-more { color:#ffffff!important; }
-html[data-theme="light"] .main-navigation:not(.show-more):has(> #tab-bar[aria-current="page"],> #tab-mutfak[aria-current="page"],> #tab-shop[aria-current="page"]) > .nav-more { color:#092328!important; }
+html[data-theme="light"] .main-navigation:not(.show-more):has(> #tab-bar[aria-current="page"],> #tab-shop[aria-current="page"]) > .nav-more { color:#092328!important; }
 html[data-theme="light"] .cocktail-card > button.pill-btn { background:rgba(244,249,244,.92)!important; border-color:var(--keyline-strong)!important; color:var(--ink)!important; }
 html[data-theme="light"] .ai-message-bubble { color:var(--ink)!important; }
 @media (max-width:767px) { html[data-theme="light"] .main-navigation { box-shadow:0 10px 28px rgba(9,35,40,.18)!important; } }
@@ -509,7 +508,6 @@ body:has(.cocktail-card .details-section.open) .app-header { z-index:0; }
 [data-action="open-mix-mode"] { background:var(--citrus)!important; color:var(--on-citrus)!important; border:0!important; }
 
 /* Review fixes: kickers off, real section headings, striker signature, no card-in-card */
-#home-daily-eyebrow { display:none!important; }
 #ready-section h2,#missing-section h2 { font-size:1.6rem!important; letter-spacing:.01em!important; color:var(--ink)!important; text-transform:uppercase; }
 #smart-recommendation-banner > * { border-color:var(--keyline)!important; }
 #smart-recommendation-banner .text-emerald-300,#smart-recommendation-banner .text-emerald-400 { display:inline-block; padding:1px 10px 1px 12px; border-radius:999px 4px 4px 999px; background:var(--citrus); color:var(--on-citrus)!important; font-weight:700; box-shadow:inset 6px 0 0 var(--cherry); }
@@ -632,7 +630,7 @@ html[data-theme="light"] .hero-video-control { color:#f3ead8!important; }
 #shopping-list-panel [data-ui="ui-33"] { flex:none; min-height:40px; padding:0 14px; border:1.5px solid color-mix(in srgb,var(--cherry) 60%,transparent); border-radius:var(--r-sm); color:var(--cherry)!important; text-decoration:none!important; }
 #shopping-list-panel [data-ui="ui-33"]:hover { background:color-mix(in srgb,var(--cherry) 14%,transparent); }
 #shopping-list-container { display:flex; flex-direction:column; gap:0!important; }
-#shopping-list-container > div { background:transparent!important; border:0!important; border-bottom:2px solid var(--keyline)!important; border-radius:0!important; box-shadow:none!important; padding:14px 0!important; margin:0!important; }
+#shopping-list-container > div:not(.empty-state) { background:transparent!important; border:0!important; border-bottom:2px solid var(--keyline)!important; border-radius:0!important; box-shadow:none!important; padding:14px 0!important; margin:0!important; }
 #shopping-list-container > div .bci-cart { color:var(--clay); }
 #shopping-list-container > div span.capitalize { font-size:16px!important; color:var(--ink)!important; }
 #shopping-list-container [data-action="purchased"] { min-height:40px; padding:0 14px!important; border-radius:var(--r-sm)!important; background:var(--mint)!important; color:var(--on-mint)!important; border:0!important; font-size:13px!important; }
@@ -657,7 +655,6 @@ html[data-theme="light"] .hero-video-control { color:#f3ead8!important; }
 .personal-mini h4 { margin:12px 0 6px; font:800 24px/1 var(--font-display); text-transform:uppercase; }
 /* Inside Barım the inventory card speaks at the same size as its sibling panels */
 #bar-dashboard > .acrylic-card > div:first-child h2 { font-size:clamp(26px,2.6vw,32px)!important; text-transform:none!important; }
-#my-recipes-container > :only-child:not(.cocktail-card) { text-align:left!important; font-size:15px!important; padding:8px 0!important; color:var(--muted); }
 /* Tarif ekle: file picker matches the other fields */
 #custom-recipe-panel input[type=file] { background:var(--surface-sunk)!important; border:1.5px solid var(--keyline-strong)!important; color:var(--muted); }
 #custom-recipe-panel input[type=file]::file-selector-button { margin-right:12px; min-height:36px; padding:0 14px; border:1.5px solid var(--keyline-strong); border-radius:var(--r-sm); background:transparent; color:var(--ink); font:600 13px var(--font-body); cursor:pointer; }
@@ -726,15 +723,13 @@ html[data-theme="light"] #top-ingredients .flex-wrap > span, html[data-theme="li
   .app-header.tools-open .tools-toggle { background:var(--surface-raised)!important; border-color:var(--citrus)!important; }
 }
 
-/* Desktop home: headline across, copy + actions on the left, the user's bar on the right. */
+/* Desktop home: headline, copy and actions on the left, the user's bar on the right, both from the top. */
 @media (min-width:1024px) {
-  .hero-copy { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,560px); column-gap:56px; align-items:start; }
-  .hero-copy > h2 { grid-column:1 / -1; }
-  .hero-copy > p { grid-column:1; grid-row:2; }
-  .hero-copy > .hero-actions { grid-column:1; grid-row:3; align-self:start; }
-  .hero-copy > .home-bar { grid-column:2; grid-row:2 / span 3; margin:0; }
+  .hero-copy { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,560px); grid-template-rows:auto auto 1fr; column-gap:56px; align-items:start; }
+  .hero-copy > :is(h2,p,.hero-actions) { grid-column:1; }
+  .hero-copy > .home-bar { grid-column:2; grid-row:1 / -1; margin:0; }
   .hero-copy > .home-bar .home-tally { margin-top:0; padding-top:0; border-top:0; }
-  .hero-copy > .home-bar-empty, .hero-copy > .home-bar .home-bar-empty { max-width:none; }
+  .hero-copy > .home-bar .home-bar-empty { max-width:none; }
 }
 
 /* Very narrow phones (≤374px): the coaster mark alone carries the brand so the header actions never overlap it. */
@@ -768,3 +763,36 @@ html[data-theme="light"] #top-ingredients .flex-wrap > span, html[data-theme="li
 html[data-theme="light"] :is(#ready-count,#selected-ingredients-tray > div:first-child > span:first-child) { color:#1d6b4b!important; }
 html[data-theme="light"] #btn-fav-filter { color:#a3202d!important; }
 html[data-theme="light"] .cocktail-card :is(.measure-span,.rc-link) { color:#1d6b4b!important; }
+
+/* Backup: restoring replaces what is here, so it is the quiet button */
+#sync-panel [data-ui="ui-35"] { min-height:44px; background:transparent!important; border:1.5px solid var(--keyline-strong)!important; border-radius:var(--r-sm)!important; color:var(--ink)!important; box-shadow:none!important; }
+#sync-panel [data-ui="ui-35"]:hover { border-color:var(--ink)!important; }
+#sync-panel [data-ui="ui-34"] { min-height:44px; color:var(--on-citrus)!important; }
+
+/* Add-recipe form: labels stay visible while typing */
+.field-label { display:block; margin:0 0 6px; color:var(--ink); font-size:14px; font-weight:600; }
+#custom-recipe-panel .space-y-3 > * { margin-block:0; }
+#custom-recipe-panel .space-y-3 > .field-label { margin-bottom:6px; }
+#custom-recipe-panel .space-y-3 > :is(.field-label:not(:first-child),.field-pair,div,button) { margin-top:20px; }
+.field-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:10px; }
+
+/* The bar tray on phones: one scrolling line until opened */
+#btn-tray-toggle { display:none; }
+@media (max-width:767px) {
+  .tray-row { display:flex; align-items:center; gap:10px; }
+  #selected-ingredients-tray:not(.is-open) #selected-chips-container { flex:1 1 0; min-width:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+  #selected-chips-container::-webkit-scrollbar { display:none; }
+  #selected-chips-container > span { flex:none; }
+  #selected-ingredients-tray.is-open .tray-row { flex-direction:column; align-items:stretch; }
+  #btn-tray-toggle { display:block; flex:none; min-height:44px; padding:0 4px; color:var(--ink); font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+
+  /* Recipes start higher: the search panel loses its box and the repeated bar count */
+  #discovery-controls { padding:4px 0 0; border:0; background:transparent; }
+  #discovery-controls .section-intro { margin-bottom:12px; }
+  #discovery-controls .section-intro h2 { margin:0; font-size:28px; }
+  #discovery-controls .section-intro > .flex, #ingredients-section .section-aside { display:none; }
+  #ingredients-section .section-intro { margin-bottom:12px; }
+  #ing-search { min-height:48px; font-size:16px; }
+  #ingredients-section .relative:has(> #ing-search) > span { top:15px; }
+}
+html[data-theme="light"] .app-footer .mt-4.rounded-2xl > div:first-child > span:first-child { color:#a3263a!important; border-color:#a3263a!important; }

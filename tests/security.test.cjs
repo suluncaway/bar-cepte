@@ -94,6 +94,7 @@ test('Google AdSense integration and CSP exceptions are configured correctly', (
 test('editorial layout keeps all original UI bindings', () => {
     const html = fs.readFileSync('index.html', 'utf8');
     for (let i = 0; i < 46; i++) {
+        if (i === 18) continue; // Mutfak tab: merged into Malzemelerim as a filter
         assert.equal(html.split(`data-ui="ui-${i}"`).length - 1, 1, `ui-${i} must exist once`);
     }
     assert.match(html, /src="editorial-ui\.js(?:\?v=\d+)?"/);
