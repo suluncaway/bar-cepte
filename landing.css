@@ -1,4 +1,4 @@
-/* Bar Cepte landing: the intro page first-time visitors see (see DESIGN.md). */
+/* Bar Cepte landing: the intro page every visit opens with (see DESIGN.md). */
 :root{color-scheme:dark;--bg:#092328;--surface:#0e2f33;--disc:#12544f;--ink:#eef5ef;--muted:#a9c6b4;--line:rgba(139,187,146,.28);--line2:rgba(139,187,146,.5);--act:#8bbb92;--on:#092328;--mint:#5fb08a;--miss:#e6918a;--glass:#cfe4da;--counter:#061a1e}
 :root[data-theme=light]{color-scheme:light;--bg:#e7f0e8;--surface:#f4f9f4;--disc:#b9d8bd;--ink:#092328;--muted:#3d5a55;--line:rgba(9,35,40,.2);--line2:rgba(9,35,40,.42);--act:#2a835f;--on:#fff;--mint:#2a835f;--miss:#b8433d;--glass:#12544f;--counter:#8bbb92}
 *{box-sizing:border-box;min-width:0}

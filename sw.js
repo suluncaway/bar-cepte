@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bar-cepte-v103-shell';
+const CACHE_NAME = 'bar-cepte-v104-shell';
 const IMAGE_CACHE = 'bar-cepte-images-v2';
 const ASSETS = ['./intro.js', './landing.html', './landing.css', './inventory.js', './personal-bar.js', './personal-ui.js', './', './index.html', './privacy.html', './privacy.js', './style.css', './visual-refresh.css', './vivid.css', './icons.css', './tailwind.css', './game.js',
     './security.js', './ui-bindings.js', './dynamic-ui.js', './support.js',

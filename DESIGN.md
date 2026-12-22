@@ -70,7 +70,7 @@ Barım, Tarif ekle, Tariflerim, Alışveriş and Yedekleme share one 920px colum
 
 ## Landing (landing.html / landing.css)
 
-The intro page a new visitor sees once before the app (`intro.js`: skipped for installed apps, shared links, crawlers and anyone with saved data). One loud thing: the pinned opening scene, where scrolling pours gin, Campari and vermouth into a drawn glass until the Negroni gets its mint stamp. With reduced motion it is a plain page with the finished drink.
+The intro page every website visit opens with, before the app (`intro.js`: once per browser tab; skipped for installed apps, shared links, crawlers and links from other pages of the site). One loud thing: the pinned opening scene, where scrolling pours gin, Campari and vermouth into a drawn glass until the Negroni gets its mint stamp. With reduced motion it is a plain page with the finished drink.
 
 Cocktails here are cartoon drawings from the `art(id)` generator in landing.html: one 7–8px ink outline, flat fills, one shade on the right, one white shine, on a flat coloured ground. No photos, faces or gradients on this page. The shelf demo drives 11 real recipes (ice, sugar, garnish ignored): makeable = full colour, mint ring and check; missing = faded with a cherry dashed ring naming the gap. Feature fields are flat palette colours with dark ink in both themes. No eyebrows, testimonials or arrows in link text; only the opening and closing headlines are uppercase.
 
