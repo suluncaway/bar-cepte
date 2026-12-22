@@ -17,7 +17,7 @@ test('leaving Favourites turns the favourites-only filter off on every other pag
     const context = vm.createContext({
         onlyFavoritesFilter: false, currentTab: 'alkol', runs: [],
         document: { getElementById: () => element }, window: { scrollTo() {} },
-        track() {}, updateFavoritesFilterUI() {}, renderDashboard() {}, renderMyRecipes() {}, renderShoppingList() {}, renderIngredients() {}, refreshHomeDaily() {}
+        rememberPage() {}, track() {}, updateFavoritesFilterUI() {}, renderDashboard() {}, renderMyRecipes() {}, renderShoppingList() {}, renderIngredients() {}, refreshHomeDaily() {}
     });
     vm.runInContext('function filterCocktails() { runs.push(onlyFavoritesFilter); }\n' + fnSource('switchTab'), context);
     for (const page of ['bar', 'home', 'shop', 'ai', 'alkol', 'ingredients']) {

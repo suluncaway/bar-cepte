@@ -177,3 +177,9 @@ details p{max-width:62ch;margin:12px 0 0}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Touch: footer links, text links and questions are at least 44px tall */
+@media (max-width:767px), (pointer:coarse) {
+  .text-link,.site-footer nav a { display:inline-flex; align-items:center; min-height:44px; }
+  summary { min-height:44px; }
+}

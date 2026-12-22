@@ -134,7 +134,7 @@ const I18N = {
         availableCocktails: 'Yapılabilen Kokteyl',
         ingredientsInBar: 'Barındaki Malzemeler:',
         emptyBarBtn: 'Barı Boşalt',
-        affiliateLabel: 'ÖNERİ',
+        affiliateLabel: 'Öneri',
         affiliateTitle: 'Paslanmaz Shaker & Bar Seti',
         affiliateDesc: 'Evde kokteyl hazırlamak için gereken tüm temel ekipmanlar',
         affiliateBtn: 'İncele',
@@ -291,7 +291,7 @@ const I18N = {
         availableCocktails: 'Available Cocktails',
         ingredientsInBar: 'Ingredients in Your Bar:',
         emptyBarBtn: 'Empty Bar',
-        affiliateLabel: 'STAFF PICK',
+        affiliateLabel: 'Suggested',
         affiliateTitle: 'Stainless Steel Cocktail Shaker Set',
         affiliateDesc: 'Essential bar tools for crafting premium cocktails at home',
         affiliateBtn: 'View',
@@ -1553,9 +1553,45 @@ function enableIngredientWheelScroll() {
 }
 enableIngredientWheelScroll();
 
+// Back walks through the visited pages. Anything opened on top of a page closes first.
+let shownPage = 'home';
+function rememberPage(page) {
+    if (page === shownPage) return;
+    // A shared recipe link is used up once opened; keeping its hash would reopen the recipe on the way back.
+    history.replaceState({ page: shownPage, y: window.scrollY }, '', location.pathname + location.search);
+    history.pushState({ page }, '', location.pathname + location.search);
+    shownPage = page;
+}
+function closeTopLayer() {
+    const isOpen = id => !(document.getElementById(id)?.classList.contains('hidden') ?? true);
+    const dialog = document.querySelector('dialog[open]');
+    if (dialog) {
+        if (dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close();
+    } else if (isOpen('shaker-timer-modal')) closeTimerModal();
+    else if (isOpen('mix-mode-modal')) closeMixMode();
+    else if (isOpen('update-modal')) closeUpdateModal();
+    else {
+        const card = document.querySelector('.cocktail-card:has(.details-section.open) .toggle-icon');
+        if (!card) return false;
+        card.click();
+    }
+    return true;
+}
+window.addEventListener('popstate', event => {
+    const page = event.state?.page;
+    if (!page || page === shownPage) return;
+    // Stay on this page: undo the step instead of adding an entry, which browsers may skip.
+    if (closeTopLayer()) { history.forward(); return; }
+    shownPage = page;
+    switchTab(page);
+    window.scrollTo({ top: event.state.y || 0, behavior: 'instant' });
+});
+history.replaceState({ page: shownPage }, '');
+
 function switchTab(tab) {
     // "home" and "ingredients" are pages of the cocktail explorer; data logic keeps using the "alkol" tab.
     const page = tab;
+    rememberPage(page);
     track('tab', page);
     if (tab === 'home' || tab === 'ingredients') tab = 'alkol';
     currentTab = tab;
@@ -1821,7 +1857,7 @@ function renderDashboard() {
                                 return `
                                     <span class="bg-slate-900/90 text-amber-300 border border-amber-500/20 px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-2 font-medium break-words text-xs">
                                         <span><i class="bci bci-bottle" aria-hidden="true"></i> ${escapeHTML(ingDisplayName)} <span class="text-[10px] text-amber-400/70 font-semibold">(${escapeHTML(grpLabel)})</span></span>
-                                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-amber-400/60 hover:text-rose-400 font-bold text-xs ml-0.5 hover:scale-110 transition-transform" title="${titleLabel}"><i class="bci bci-x" aria-hidden="true"></i></button>
+                                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-amber-400/60 hover:text-rose-400 font-bold text-xs ml-0.5 hover:scale-110 transition-transform" title="${titleLabel}" aria-label="${escapeHTML(ingDisplayName)}: ${titleLabel}"><i class="bci bci-x" aria-hidden="true"></i></button>
                                     </span>
                                 `;
                             }).join('')}
@@ -1843,7 +1879,7 @@ function renderDashboard() {
                                 return `
                                     <span class="bg-slate-900/90 text-emerald-300 border border-emerald-500/20 px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-2 font-medium break-words text-xs">
                                         <span><i class="bci bci-citrus" aria-hidden="true"></i> ${escapeHTML(ingDisplayName)}</span>
-                                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-emerald-400/60 hover:text-rose-400 font-bold text-xs ml-0.5 hover:scale-110 transition-transform" title="${titleLabel}"><i class="bci bci-x" aria-hidden="true"></i></button>
+                                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-emerald-400/60 hover:text-rose-400 font-bold text-xs ml-0.5 hover:scale-110 transition-transform" title="${titleLabel}" aria-label="${escapeHTML(ingDisplayName)}: ${titleLabel}"><i class="bci bci-x" aria-hidden="true"></i></button>
                                     </span>
                                 `;
                             }).join('')}
@@ -2009,7 +2045,7 @@ function renderIngredients() {
                 return `
                     <span class="inline-flex items-center gap-1.5 bg-amber-500/15 text-amber-200 border border-amber-500/35 px-2.5 py-1 rounded-xl text-xs font-semibold shadow-sm transition-all hover:border-amber-400">
                         <span>${escapeHTML(name)}</span>
-                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-amber-400/80 hover:text-rose-400 font-bold ml-1 text-xs w-4 h-4 flex items-center justify-center rounded-full hover:bg-white/10" title="${currentLang === 'en' ? 'Remove from Bar' : 'Barından Çıkar'}"><i class="bci bci-x" aria-hidden="true"></i></button>
+                        <button data-action="remove-ingredient" data-value="${escapeHTML(encodedId)}" class="text-amber-400/80 hover:text-rose-400 font-bold ml-1 text-xs w-4 h-4 flex items-center justify-center rounded-full hover:bg-white/10" title="${currentLang === 'en' ? 'Remove from Bar' : 'Barından Çıkar'}" aria-label="${escapeHTML(name)}: ${currentLang === 'en' ? 'Remove from Bar' : 'Barından Çıkar'}"><i class="bci bci-x" aria-hidden="true"></i></button>
                     </span>
                 `;
             }).join('');
@@ -3474,7 +3510,7 @@ function createCocktailCardElement(item, isMissingList) {
                 ? `<img src="${escapeHTML(BarSecurity.displayImage(d.strDrinkThumb))}" class="w-full h-40 object-contain bg-black/30 rounded-2xl mb-3 shadow-inner" loading="lazy" data-image-fallback>`
                 : `<div class="w-full h-40 bg-black/30 rounded-2xl mb-3 flex items-center justify-center text-slate-600"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8-7-8ZM12 12v7M8 20h8"/></svg></div>`}
             
-            <button data-action="favorite" data-value="${escapeHTML(drinkIdEncoded)}" class="pill-btn absolute top-6 right-6 bg-slate-950/80 p-2 rounded-full border border-white/10 text-sm z-10 shadow-lg hover:border-rose-500/50" aria-pressed="${isFav ? 'true' : 'false'}">${isFav ? '<i class="bci bci-heart-fill" aria-hidden="true"></i>' : '<i class="bci bci-heart" aria-hidden="true"></i>'}</button>
+            <button data-action="favorite" data-value="${escapeHTML(drinkIdEncoded)}" class="pill-btn absolute top-6 right-6 bg-slate-950/80 p-2 rounded-full border border-white/10 text-sm z-10 shadow-lg hover:border-rose-500/50" aria-label="${currentLang === 'en' ? 'Favorite' : 'Favori'}: ${safeDrinkName}" aria-pressed="${isFav ? 'true' : 'false'}">${isFav ? '<i class="bci bci-heart-fill" aria-hidden="true"></i>' : '<i class="bci bci-heart" aria-hidden="true"></i>'}</button>
             
             ${d.isCustom ? `
             <button data-action="share" data-value="${escapeHTML(drinkIdEncoded)}" class="pill-btn absolute top-6 left-6 bg-slate-950/80 p-2 rounded-full border border-white/10 text-sm z-10 shadow-lg hover:border-amber-500"><i class="bci bci-share" aria-hidden="true"></i></button>
@@ -4368,7 +4404,7 @@ function applyLanguage() {
     if (btnCheckUpdate) btnCheckUpdate.innerHTML = `<span><i class="bci bci-rocket" aria-hidden="true"></i></span> ${t.checkUpdates} (v1.1.0)`;
 
     // Affiliate Card
-    const affLabel = document.querySelector('#affiliate-banner span.tracking-wider');
+    const affLabel = document.querySelector('#affiliate-banner .aff-label');
     if (affLabel) affLabel.innerText = t.affiliateLabel;
     const affTitle = document.querySelector('#affiliate-banner span.font-bold');
     if (affTitle) affTitle.innerText = t.affiliateTitle;

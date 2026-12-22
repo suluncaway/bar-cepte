@@ -22,7 +22,7 @@
     const PROMPTS = [
         [[' Barımla ne yapabilirim?', 'Barımdaki malzemelerle hemen yapabileceğim 3 tarif öner.'], [' What can I make?', 'Suggest 3 recipes I can make right now with the ingredients in my bar.']],
         [[' Bana özel tarif oluştur', 'Tatlı ve ferah, dengeli bir kokteyl tasarla.'], [' Create a recipe for me', 'Design a balanced cocktail that is sweet and refreshing.']],
-        [['↗ Malzeme alternatifi bul', 'Klasik bir kokteyl için elimdeki malzemelerle en iyi alternatifleri öner.'], ['↗ Find a substitute', 'Suggest the best substitutes for a classic cocktail using the ingredients I have.']]
+        [['Malzeme alternatifi bul', 'Klasik bir kokteyl için elimdeki malzemelerle en iyi alternatifleri öner.'], ['Find a substitute', 'Suggest the best substitutes for a classic cocktail using the ingredients I have.']]
     ];
 
     function setText(el, text) {
